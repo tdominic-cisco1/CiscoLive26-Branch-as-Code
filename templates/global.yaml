@@ -1,0 +1,135 @@
+meraki:
+  templates:
+    networks:
+      - name: global
+        product_types:
+          - appliance
+          - switch
+          - wireless
+          - cellularGateway
+        settings:
+          local_status_page_enabled: true
+          remote_status_page: true
+          secure_port: false
+          local_status_page_authentication:
+            username: admin
+            password: "mEraki123%"
+          named_vlans: true
+        snmp:
+          access: users
+          users:
+            - username: cisco
+              passphrase: Cisco123
+        syslog_servers:
+          - host: 1.2.3.4
+            port: 514
+            roles:
+              - Switch event log
+              - Air Marshal events
+              - Flows
+              - URLs
+              - Wireless event log
+              - Appliance event log
+        switch:
+          settings:
+            vlan: 99
+            use_combined_power: false
+            uplink_client_sampling: true
+            mac_blocklist: false
+          access_control_lists_rules:
+            - comment: tcp rules
+              policy: allow
+              ip_version: ipv4
+              protocol: tcp
+              source_cidr: any
+              source_port: any
+              destination_cidr: 1.1.1.1/24
+              destination_port: "443"
+              vlan: 100
+            - comment: Test Any rule
+              policy: allow
+              ip_version: ipv4
+              protocol: any
+              source_cidr: any
+              source_port: any
+              destination_cidr: 2.1.1.1/32
+              destination_port: any
+              vlan: any
+          routing_ospf:
+            enabled: true
+            hello_timer_in_seconds: 10
+            dead_timer_in_seconds: 30
+            areas:
+              - area_id: "0"
+                area_name: BACKBONE
+                area_type: normal
+              - area_id: "20"
+                area_name: branch
+                area_type: normal
+            md5_authentication: true
+            md5_authentication_key:
+              id: 1
+              passphrase: Cisco12345
+        wireless:
+          settings:
+            meshing: false
+            ipv6_bridge: true
+            location_analytics: true
+            led_lights_on: true
+            upgrade_strategy: minimizeClientDowntime
+            named_vlans_pool_dhcp_monitoring:
+              enabled: false
+              duration: 5
+          rf_profiles:
+            - name: Corp wireless rf profile
+              client_balancing: true
+              min_bitrate_type: band
+              band_selection_type: ssid
+              ap_band_settings:
+              two_four_ghz_settings:
+                max_power: 30
+                min_power: 10
+                min_bitrate: 11
+                valid_auto_channels:
+                  - 1
+                  - 6
+                  - 11
+                ax: true
+                rxsop: -80
+              five_ghz_settings:
+                max_power: 30
+                min_power: 10
+                min_bitrate: 9
+                valid_auto_channels:
+                  - 36
+                  - 40
+                  - 44
+                  - 48
+                  - 157
+                  - 161
+                channel_width: "80"
+                rxsop: -80
+              six_ghz_settings:
+                max_power: 30
+                min_power: 10
+                min_bitrate: 12
+                valid_auto_channels:
+                  - 1
+                  - 5
+                  - 13
+                channel_width: auto
+                rxsop: -80
+              transmission: true
+              per_ssid_settings:
+                - ssid_name: "Guest"
+                  min_bitrate: 11
+                  band_operation_mode: 5ghz
+                  bands:
+                    - "5"
+                  band_steering: true
+              flex_radios:
+                - model: MR34
+                  bands:
+                    - "5"
+              is_indoor_default: true
+              is_outdoor_default: true
