@@ -1,0 +1,24 @@
+meraki:
+  domains:
+    - name: EMEA
+      administrator:
+        name: admin
+      organizations:
+        - name: CX Meraki Lab
+          managed: false
+          networks:
+            - name: sb-test-01
+              templates: [claim, product_types, snmp, syslog, network_settings, nw_switch, devices, wireless]
+              variables:
+                snmp_username: user1
+                syslog_server: 3.4.5.6
+                local_status_page_username: admin
+                branch1-appliance-01: branch1-appliance-01
+                branch1-switch-01: branch1-switch-01
+                branch1-ap-01: branch1-switch-01
+                branch1-appliance-01-serial: Q2YN-XMR9-M48C
+                branch1-switch-01-serial: Q3EB-A28J-G23E
+                branch1-ap-01-serial: Q5BA-N24C-HKRL
+                lat: 37.41809510000001
+                lng: -122.098531
+                address: 500 Terry A Francois Blvd
