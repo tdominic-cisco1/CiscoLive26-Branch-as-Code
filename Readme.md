@@ -22,7 +22,7 @@ How To Run the setup:
 
 1. !!!! This step is needed ONLY ONLY when we use tempaltes. If you are working with simple config YAML files, PLEASE SKIP this step. !!!!
 
-Once the configs are prepared navigate to workspace/validate folder and run "terraform init" and then "terraform apply"
+Once the configs are prepared navigate to `workspace` folder and run "terraform init" and then "terraform apply"
 
 This will generate the yaml file called `merged_configuration.nac.yaml` in this folder. This file contains the resolved config (take variables / configs and templates and resolve them in one final config file = config that will be pushed to Meraki Dash).  
 
