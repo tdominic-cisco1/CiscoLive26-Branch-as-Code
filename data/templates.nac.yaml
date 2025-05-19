@@ -3,9 +3,10 @@ meraki:
     networks:
       - name: claim
         devices_claim:
-                - ${branch1-appliance-01}
-                - ${branch1-switch-01}
-                - ${branch1-ap-01}
+                - ${branch3-appliance-01}
+                - ${branch3-switch-01}
+                - ${branch3-ap-01}
+                - ${branch3-ap-02}
       - name: product_types
         product_types:
                 - appliance
@@ -157,6 +158,10 @@ meraki:
               broadcast_threshold: 30
               multicast_threshold: 30
               unknown_unicast_threshold: 30
+          stp:
+            rstp: true
+            stp_bridge_priority:
+              - stp_priority:  28672
           port_schedules:
                   - name: Weekend Only Port Schedule
                     port_schedule:
@@ -304,8 +309,8 @@ meraki:
                         use_splash_url: false 
       - name: devices
         devices:
-          - name: ${branch1-appliance-01}
-            serial: ${branch1-appliance-01-serial}
+          - name: ${branch3-appliance-01}
+            serial: ${branch3-appliance-01-serial}
             tags:
               - test
             lat: ${lat}
@@ -324,8 +329,8 @@ meraki:
                   svis:
                     ipv4:
                       assignment_mode: dynamic
-          - name: ${branch1-switch-01}
-            serial: ${branch1-switch-01-serial}
+          - name: ${branch3-switch-01}
+            serial: ${branch3-switch-01-serial}
             tags:
               - test
             lat: ${lat}
@@ -352,12 +357,20 @@ meraki:
                 link_negotiation: Auto negotiate
                 port_schedule_name: "Weekend Only Port Schedule"
                 storm_control: true
-          - name: ${branch1-ap-01}
-            serial: ${branch1-ap-01-serial}
+          - name: ${branch3-ap-01}
+            serial: ${branch3-ap-01-serial}
             tags:
               - test
             lat: ${lat}
             lng: ${lng}
             address: ${address}
             notes: Small Branch Notes Appliance
-
+          - name: ${branch3-ap-02}
+            serial: ${branch3-ap-02-serial}
+            tags:
+              - test
+            lat: ${lat}
+            lng: ${lng}
+            address: ${address}
+            notes: Small Branch Notes Appliance
+          

@@ -7,26 +7,26 @@ meraki:
         - name: CX Meraki Lab
           managed: false
           networks:
-            - name: sb-test-01
-              templates: [claim, product_types, snmp, syslog, network_settings, nw_switch, devices, wireless]
+            - name: sb-test-pod-3
+              templates: [claim, product_types, snmp, syslog, network_settings, nw_switch, devices, wireless, appliance_settings]
               variables:
                 snmp_username: user1
                 syslog_server: 3.4.5.6
                 local_status_page_username: admin
                 # Branch 1 Inventory
-                branch1-appliance-01: branch1-appliance-01
-                branch1-switch-01: branch1-switch-01
-                branch1-ap-01: branch1-ap-01
-                branch1-appliance-01-serial: Q2YN-XMR9-M48C
-                branch1-switch-01-serial: Q3EB-A28J-G23E
-                branch1-ap-01-serial: Q5BA-N24C-HKRL
-                # Branch 2 Inventory
-                branch2-appliance-01: branch2-appliance-01
-                branch2-switch-01: branch2-switch-01
-                branch2-switch-02: branch2-switch-02
-                branch2-appliance-01-serial: Q2YN-JMPR-7XFA
-                branch2-switch-01-serial: Q5UA-CBDA-47CS
-                branch2-switch-02-serial: Q5UA-8EJD-U9M9
+                # branch1-appliance-01: branch1-appliance-01
+                # branch1-switch-01: branch1-switch-01
+                # branch1-ap-01: branch1-ap-01
+                # branch1-appliance-01-serial: Q2YN-XMR9-M48C
+                # branch1-switch-01-serial: Q3EB-A28J-G23E
+                # branch1-ap-01-serial: Q5BA-N24C-HKRL
+                # # Branch 2 Inventory
+                # branch2-appliance-01: branch2-appliance-01
+                # branch2-switch-01: branch2-switch-01
+                # branch2-switch-02: branch2-switch-02
+                # branch2-appliance-01-serial: Q2YN-JMPR-7XFA
+                # branch2-switch-01-serial: Q5UA-CBDA-47CS
+                # branch2-switch-02-serial: Q5UA-8EJD-U9M9
                 # Branch 3 Inventory
                 branch3-appliance-01: branch3-appliance-01
                 branch3-switch-01: branch3-switch-01
