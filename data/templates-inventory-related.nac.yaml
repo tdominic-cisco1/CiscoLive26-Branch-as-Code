@@ -1,0 +1,76 @@
+meraki:
+  template:
+    networks:
+      # - name: claim  // This may not needed at all as devices calls claims in latest release
+        # devices_claim:
+        #         - ${branch3-appliance-01}
+        #         - ${branch3-switch-01}
+        #         - ${branch3-ap-01}
+        #         - ${branch3-ap-02}
+      - name: devices
+        devices:
+          - name: ${branch3-appliance-01}
+            serial: ${branch3-appliance-01-serial}
+            tags:
+              - test
+            lat: ${lat}
+            lng: ${lng}
+            address: ${address}
+            notes: Small Branch Notes Appliance
+            appliance:
+              uplinks_settings:
+                wan1:
+                  enabled: true
+                  svis:
+                    ipv4:
+                      assignment_mode: dynamic
+                wan2:
+                  enabled: true
+                  svis:
+                    ipv4:
+                      assignment_mode: dynamic
+          - name: ${branch3-switch-01}
+            serial: ${branch3-switch-01-serial}
+            tags:
+              - test
+            lat: ${lat}
+            lng: ${lng}
+            address: ${address}
+            notes: Small Branch Notes Appliance
+            switch:
+              ports:
+              - port_ids: 1-13
+                name: trunk port to router and AP
+                type: trunk
+                allowed_vlans: 1-100
+                port_schedule_name: "Weekend Only Port Schedule"
+              - port_ids: 14-24
+                name: User Port
+                tags:
+                  - tag1
+                enabled: true
+                type: access
+                vlan: 1
+                voice_vlan: 30
+                isolation: true
+                stp_guard: bpdu guard
+                link_negotiation: Auto negotiate
+                port_schedule_name: "Weekend Only Port Schedule"
+                storm_control: true
+          - name: ${branch3-ap-01}
+            serial: ${branch3-ap-01-serial}
+            tags:
+              - test
+            lat: ${lat}
+            lng: ${lng}
+            address: ${address}
+            notes: Small Branch Notes Appliance
+          - name: ${branch3-ap-02}
+            serial: ${branch3-ap-02-serial}
+            tags:
+              - test
+            lat: ${lat}
+            lng: ${lng}
+            address: ${address}
+            notes: Small Branch Notes Appliance
+          

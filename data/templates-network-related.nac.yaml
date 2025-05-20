@@ -1,12 +1,6 @@
 meraki:
   template:
     networks:
-      - name: claim
-        devices_claim:
-                - ${branch3-appliance-01}
-                - ${branch3-switch-01}
-                - ${branch3-ap-01}
-                - ${branch3-ap-02}
       - name: product_types
         product_types:
                 - appliance
@@ -50,29 +44,29 @@ meraki:
             mac_blocklist: false
           mtu:
             default_mtu_size: 9100
-          dhcp_server_policy:
-            default_policy: block
-            allowed_servers:
-            - 00:50:56:00:00:01
-            - 00:50:56:00:00:02
-            blocked_servers:
-            - 00:50:56:00:00:03
-            - 00:50:56:00:00:04
-            arp_inspection: true
-            alerts_email: true
-            arp_inspection_trusted_servers:
-              - mac: AA:BB:CC:DD:EE:FF
-                vlan: 10
-                ipv4_address: "1.2.3.4"
-                trusted_server_name: s1
-              - mac: BB:CC:DD:EE:FF:AA
-                vlan: 10
-                ipv4_address: "1.2.3.4"
-                trusted_server_name: s2
-              - mac: CC:DD:EE:FF:AA:BB
-                vlan: 10
-                ipv4_address: "10.20.30.40"
-                trusted_server_name: s3
+          # dhcp_server_policy:
+          #   default_policy: block
+          #   allowed_servers:
+          #   - 00:50:56:00:00:01
+          #   - 00:50:56:00:00:02
+          #   blocked_servers:
+          #   - 00:50:56:00:00:03
+          #   - 00:50:56:00:00:04
+          #   arp_inspection: true
+          #   alerts_email: true
+          #   arp_inspection_trusted_servers:
+          #     - mac: AA:BB:CC:DD:EE:FF
+          #       vlan: 10
+          #       ipv4_address: "1.2.3.4"
+          #       trusted_server_name: s1
+          #     - mac: BB:CC:DD:EE:FF:AA
+          #       vlan: 10
+          #       ipv4_address: "1.2.3.4"
+          #       trusted_server_name: s2
+          #     - mac: CC:DD:EE:FF:AA:BB
+          #       vlan: 10
+          #       ipv4_address: "10.20.30.40"
+          #       trusted_server_name: s3
           dscp_to_cos_mappings:
             - cos: 0
               dscp: 8
@@ -307,70 +301,4 @@ meraki:
                         splash_timeout: 1440
                         use_redirect_url: false
                         use_splash_url: false 
-      - name: devices
-        devices:
-          - name: ${branch3-appliance-01}
-            serial: ${branch3-appliance-01-serial}
-            tags:
-              - test
-            lat: ${lat}
-            lng: ${lng}
-            address: ${address}
-            notes: Small Branch Notes Appliance
-            appliance:
-              uplinks_settings:
-                wan1:
-                  enabled: true
-                  svis:
-                    ipv4:
-                      assignment_mode: dynamic
-                wan2:
-                  enabled: true
-                  svis:
-                    ipv4:
-                      assignment_mode: dynamic
-          - name: ${branch3-switch-01}
-            serial: ${branch3-switch-01-serial}
-            tags:
-              - test
-            lat: ${lat}
-            lng: ${lng}
-            address: ${address}
-            notes: Small Branch Notes Appliance
-            switch:
-              ports:
-              - port_ids: 1-13
-                name: trunk port to router and AP
-                type: trunk
-                allowed_vlans: 1-100
-                port_schedule_name: "Weekend Only Port Schedule"
-              - port_ids: 14-24
-                name: User Port
-                tags:
-                  - tag1
-                enabled: true
-                type: access
-                vlan: 1
-                voice_vlan: 30
-                isolation: true
-                stp_guard: bpdu guard
-                link_negotiation: Auto negotiate
-                port_schedule_name: "Weekend Only Port Schedule"
-                storm_control: true
-          - name: ${branch3-ap-01}
-            serial: ${branch3-ap-01-serial}
-            tags:
-              - test
-            lat: ${lat}
-            lng: ${lng}
-            address: ${address}
-            notes: Small Branch Notes Appliance
-          - name: ${branch3-ap-02}
-            serial: ${branch3-ap-02-serial}
-            tags:
-              - test
-            lat: ${lat}
-            lng: ${lng}
-            address: ${address}
-            notes: Small Branch Notes Appliance
-          
+                        

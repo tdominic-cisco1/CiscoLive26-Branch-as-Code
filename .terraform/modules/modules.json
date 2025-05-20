@@ -1,0 +1,1 @@
+{"Modules":[{"Key":"","Source":"","Dir":"."},{"Key":"meraki","Source":"git::https://github.com/netascode/terraform-meraki-nac-meraki.git?ref=feature-0.3.0-release","Dir":".terraform/modules/meraki"},{"Key":"meraki.model","Source":"./modules/model","Dir":".terraform/modules/meraki/modules/model"}]}
