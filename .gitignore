@@ -17,14 +17,13 @@ tramp
 .\#*
 clean_org.py
 pipe.sh
-validate_templates
-./terraform
-./terraform.tfstate
-terraform.tfstate.backup
-terraform.tfstate.lock.info
-terraform.tfplan
-# terraform plan
-
+validate_templates.py
+.terraform*
+terraform*
+workspaces/merged_configuration.nac.yaml
+merged_configuration.nac.yaml
+workspaces/.terraform*
+workspaces/terraform*
 # Org-mode
 .org-id-locations
 *_archive

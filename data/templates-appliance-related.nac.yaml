@@ -96,7 +96,7 @@ meraki:
                   comment: "Reserved"
               vpn_nat_subnet: ${vlan30_subnet}
               mandatory_dhcp: true
-      - name: app_firewall
+      - name: app_fw
         appliance:
           firewall:
                   l3_firewall_rules:

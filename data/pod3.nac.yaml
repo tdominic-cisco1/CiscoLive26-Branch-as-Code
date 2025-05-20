@@ -7,7 +7,7 @@ meraki:
         - name: CX Meraki Lab
           managed: false
           networks:
-            - name: sb-test-pod-3
+            - name: Unified Branch 3
               templates: [product_types, snmp, syslog, network_settings, nw_switch, devices, wireless, app_settings, app_vlans, app_fw, app_ts]
               variables:
                 snmp_username: user1

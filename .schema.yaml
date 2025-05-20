@@ -2043,7 +2043,7 @@ devices:
   name: str(min=1, max=127, required=False)
   tags: list(str(min=1, max=255, required=False), required=False)
   lat: regex('^-?\d+(\.\d+)?$', required=False)
-  lng: regex('^-?\d+(\.\d+)?$', required=False)
+  lng: regex('^-?\d+(\.\d+)?$', required=False) 
   address: str(min=1, max=1024, required=False)
   notes: str(min=1, max=1024, required=False)
   move_map_marker: bool(required=False)
