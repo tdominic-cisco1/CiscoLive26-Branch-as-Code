@@ -8,7 +8,7 @@ meraki:
           managed: false
           networks:
             - name: sb-test-pod-3
-              templates: [product_types, snmp, syslog, network_settings, nw_switch, devices, wireless, app_settings, app_vlans]
+              templates: [product_types, snmp, syslog, network_settings, nw_switch, devices, wireless, app_settings, app_vlans, app_fw, app_ts]
               variables:
                 snmp_username: user1
                 syslog_server: 3.4.5.6

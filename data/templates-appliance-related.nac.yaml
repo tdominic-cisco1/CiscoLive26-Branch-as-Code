@@ -96,3 +96,66 @@ meraki:
                   comment: "Reserved"
               vpn_nat_subnet: ${vlan30_subnet}
               mandatory_dhcp: true
+      - name: app_firewall
+        appliance:
+          firewall:
+                  l3_firewall_rules:
+                      rules:
+                      - comment: "Block Bad Traffic"
+                        policy: deny
+                        protocol: udp
+                        source_port: 1433
+                        source_cidr: Any
+                        destination_port: 1433
+                        destination_cidr: Any
+                      - comment: "Block SSH"
+                        policy: deny
+                        protocol: tcp
+                        source_port: 22
+                        source_cidr: Any
+                        destination_port: 22
+                        destination_cidr: Any
+                  firewalled_services:
+                      - service_name: "ICMP"
+                        access: "blocked"
+                      - service_name: "web"
+                        access: "restricted"
+                        allowed_ips:
+                          - "2.2.2.2"
+                          - "3.3.3.3"
+                      - service_name: "SNMP"
+                        access: "unrestricted"
+                  l7_firewall_rules:
+                      - policy: deny
+                        type: applicationCategory
+                        value: "meraki:layer7/category/27"
+                      - policy: deny
+                        type: application
+                        value: "meraki:layer7/application/106"
+                      - policy: deny
+                        type: host
+                        value: "abc.com"
+                      - policy: deny
+                        type: port
+                        value: "161"
+                      - policy: deny
+                        type: ipRange
+                        value: "192.168.0.1"
+                      - policy: deny
+                        type: ipRange
+                        value: "192.168.0.2:80"
+      - name: app_ts
+        appliance:
+            traffic_shaping:
+              # name: "Sample Traffic Shaping Config"
+              global_bandwidth_limits:
+                  limit_up: 5000
+                  limit_down: 9000
+              rules:
+                rules:
+                  - definitions:
+                      - type: "port"
+                        value: "6666"
+                      - type: "host"
+                        value: "example.com"
+                default_rules: false
