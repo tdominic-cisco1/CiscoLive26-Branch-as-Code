@@ -452,3 +452,13 @@ tests/results/
 /defaults.yaml
 .terraform.tfstate.lock.info
 .schema.yaml
+workspaces/.terraform.lock.hcl
+workspaces/.terraform.lock.hcl
+workspaces/merged_configuration.nac.yaml
+workspaces/.terraform/modules/modules.json
+workspaces/.terraform/modules/model
+workspaces/.terraform.lock.hcl
+workspaces/merged_configuration.nac.yaml
+workspaces/terraform.tfstate
+workspaces/.terraform/modules/model
+workspaces/.terraform/modules/modules.json
