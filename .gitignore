@@ -449,6 +449,7 @@ tests/results/
 .pabotsuitenames
 
 # defaults.yaml
+.terraform/
 /defaults.yaml
 .terraform.tfstate.lock.info
 .terraform*
