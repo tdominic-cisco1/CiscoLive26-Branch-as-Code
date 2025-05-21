@@ -462,3 +462,10 @@ workspaces/merged_configuration.nac.yaml
 workspaces/terraform.tfstate
 workspaces/.terraform/modules/model
 workspaces/.terraform/modules/modules.json
+workspaces/terraform.tfstate
+workspaces/terraform.tfstate
+workspaces/.terraform/modules/model
+workspaces/.terraform/modules/modules.json
+workspaces/merged_configuration.nac.yaml
+workspaces/.terraform.lock.hcl
+workspaces/merged_configuration.nac.yaml

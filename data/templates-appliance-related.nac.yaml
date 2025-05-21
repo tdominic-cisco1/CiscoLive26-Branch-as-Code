@@ -9,8 +9,24 @@ meraki:
                   dynamic_dns:
                     prefix: "my-network"
                     enabled: true
+      - name: app_ports
+        appliance:
+          ports:
+            - port_id: 3
+              enabled: true
+              type: trunk
+              allowed_vlans: "1,10,20,30"
+            - port_id: 4
+              enabled: true
+              type: trunk
+              allowed_vlans: "1,10,20,30"
+            - port_id: 5
+              enabled: true
+              type: trunk
+              allowed_vlans: "1,10,20,30"
       - name: app_vlans
         appliance:
+          vlans_settings: true
           vlans:
             # --- [ VLAN 1 ] --- VLAN 1 is created by default and uses 192.168.128.0/24. Cant be deleted but config may be overwritten
             # - vlan_id: 1
