@@ -451,6 +451,8 @@ tests/results/
 # defaults.yaml
 /defaults.yaml
 .terraform.tfstate.lock.info
+.terraform*
+terraform*
 .schema.yaml
 workspaces/.terraform.lock.hcl
 workspaces/.terraform.lock.hcl
