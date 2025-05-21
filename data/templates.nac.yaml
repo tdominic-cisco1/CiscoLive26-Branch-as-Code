@@ -264,6 +264,17 @@ meraki:
                       traffic_shaping_rules:
                           default_rules: false
                           traffic_shaping: false
+                      enabled: true
+                      ip_assignment_mode: Bridge mode
+                      use_vlan_tagging: true
+                      default_vlan_id: ${default-vlan-id-data}
+                      ap_tags_and_vlan_ids:
+                        - tags: 
+                          - ${ap-tag1}
+                          vlan_id: ${ap-tag1-vlan-id}
+                        - tags:
+                          - ${ap-tag2}
+                          vlan_id: ${ap-tag1-vlan-id}
                     - name: Voice
                       ssid_number: '1'
                       # No rate-limiting applied to the Voice SSID
@@ -275,6 +286,10 @@ meraki:
                       traffic_shaping_rules:
                           default_rules: false
                           traffic_shaping: false
+                      enabled: true
+                      ip_assignment_mode: Bridge mode
+                      use_vlan_tagging: true
+                      default_vlan_id: ${default-vlan-id-voice}
                     - name: Guest
                       ssid_number: '2'
                       # Rate-limiting applied to the Voice SSID
@@ -301,7 +316,9 @@ meraki:
                             guest_can_request_timeframe: false
                         splash_timeout: 1440
                         use_redirect_url: false
-                        use_splash_url: false 
+                        use_splash_url: false
+                      enabled: true
+                      ip_assignment_mode: NAT mode        
       - name: devices
         devices:
           - name: ${branch1-appliance-01}
