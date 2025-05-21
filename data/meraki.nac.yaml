@@ -39,3 +39,9 @@ meraki:
                 lat: 37.41809510000001
                 lng: -122.098531
                 address: 500 Terry A Francois Blvd
+                ap-tag1: ap-group1
+                ap-tag2: ap-group2
+                default-vlan-id-data: 10
+                default-vlan-id-voice: 20
+                ap-tag1-vlan-id: 11
+                ap-tag2-vlan-id: 12
