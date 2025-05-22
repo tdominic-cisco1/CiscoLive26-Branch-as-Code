@@ -148,6 +148,34 @@ meraki:
           # VLAN, protocol, source_port, source_port_range, destination_port, 
           # and destination_port range on switches.  No NBAR application-based
           # classification is currently supported.
+          qos_rules:
+              # Trust DSCP markings on Voice VLAN (VLAN 20).
+              - vlan: 20
+                protocol: ANY
+                # DSCP value of -1 indicates trust.
+                dscp: -1
+                qos_rule_name: Trust_DSCP_Voice_VLAN
+              # Remark all traffic to default on Guest VLAN (VLAN 30).
+              # Note that this may need to move to a Guest Services template.
+              - vlan: 30
+                protocol: ANY
+                dscp: 0
+                qos_rule_name: Remark_Guest_to_Default
+              # Identify voice traffic on Data VLAN (VLAN 10) via RTP port range
+              # and remark to EF.
+              - vlan: 10
+                protocol: UDP
+                # Note, separate RTP ranges would be needed to distinguish
+                # voice traffic from video traffic.  Example voice only.
+                source_port_range: 16384-32767
+                destination_port_range: 16385-32767
+                dscp: 46
+                qos_rule_name: Voice_to_EF_Data_VLAN
+              # Remark all other traffic on Data VLAN (VLAN 10) to default.
+              - vlan: 10
+                protocol: ANY
+                dscp: 0
+                qos_rule_name: Other_to_Default_Data_VLAN
           storm_control:
               broadcast_threshold: 30
               multicast_threshold: 30
