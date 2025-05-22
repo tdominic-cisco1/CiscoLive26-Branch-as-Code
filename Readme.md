@@ -1,3 +1,12 @@
+## Network as Code - nac-branch
+
+
+Configuration of a small branch based on the following topology
+
+
+![Small Branch](images/small-branch.png)
+
+
 How to use this repository
 
 1. configure the MERAKI API KEY for your own envoroment
@@ -20,7 +29,10 @@ workspaces: the pre-apply workspace to generate the config that will be pushed
 
 How To Run the setup:
 
-1. !!!! This step is needed ONLY ONLY when we use tempaltes. If you are working with simple config YAML files, PLEASE SKIP this step. !!!!
+1. > ⚠️ **Important Note:**  
+> This step is **only required when using templates**.  
+> If you are working with **simple configuration YAML files**, **please skip this step**.
+
 
 Once the configs are prepared navigate to `workspace` folder and run "terraform init" and then "terraform apply"
 
