@@ -31,3 +31,50 @@ meraki:
             v3_priv_mode: AES128
             v3_priv_pass: cde1cde1
             peer_ips: []
+          policy_objects:
+              - name: test cidr
+                category: network
+                type: cidr
+                cidr: 10.0.0.0/24
+              - name: test fqdn
+                category: network
+                type: fqdn
+                fqdn: www.cisco.com
+          policy_objects_groups:
+              - name: test cidr
+                category: NetworkObjectGroup
+                object_names:
+                  - test cidr  # This references the "test" policy object by name
+              - name: test fqdn
+                category: NetworkObjectGroup
+                object_names:
+                  - test fqdn  # This references the "test" policy object by name
+          appliance:
+            vpn_firewall_rules:
+              rules:
+                - comment: "Allow HTTPS"
+                  policy: allow
+                  protocol: tcp
+                  source_port: "Any"
+                  source_cidr: "192.168.1.0/24"
+                  destination_port: "443"
+                  # The CIDR Object must be created in Policy Objects in order to be applied.
+                  destination_cidr: "10.0.0.0/24"
+                  syslog: true
+                - comment: "Deny all UDP"
+                  policy: deny
+                  protocol: udp
+                  source_port: "Any"
+                  source_cidr: "Any"
+                  destination_port: "Any"
+                  destination_cidr: "Any"
+                  syslog: false
+                - comment: "Deny all TCP"
+                  policy: deny
+                  protocol: tcp
+                  source_port: "Any"
+                  source_cidr: "Any"
+                  destination_port: "Any"
+                  destination_cidr: "Any"
+                  syslog: false
+              syslog_default_rule: true

@@ -9,21 +9,48 @@ meraki:
                   dynamic_dns:
                     prefix: "my-network"
                     enabled: true
+                # vpn_site_to_site_vpn:
+                #   mode: spoke
+                #   subnet_nat: True
+                #   hubs:
+                #     - hub_network_name: Unified Branch Hub
+                #       use_default_route: true
+                #   subnets:
+                #     - local_subnet: ${vlan10_subnet}
+                #       use_vpn: true
+                #     - local_subnet: ${vlan20_subnet}
+                #       use_vpn: true
+      # - name: app_hub
+      #   appliance:
+      #           vpn_site_to_site_vpn:
+      #             mode: hub
+      #             subnet_nat: True
+      #             subnets:
+      #               - local_subnet: ${vlan10_subnet}
+      #                 use_vpn: true
+      #               - local_subnet: ${vlan20_subnet}
+      #                 use_vpn: true
       - name: app_ports
         appliance:
           ports:
-            - port_id: 3
-              enabled: true
-              type: trunk
-              allowed_vlans: "1,10,20,30"
-            - port_id: 4
-              enabled: true
-              type: trunk
-              allowed_vlans: "1,10,20,30"
             - port_id: 5
               enabled: true
               type: trunk
-              allowed_vlans: "1,10,20,30"              
+              allowed_vlans: "1,10,20,30"
+              vlan: 1
+            - port_id: 6
+              enabled: true
+              type: trunk
+              allowed_vlans: "1,10,20,30"
+              vlan: 1
+            - port_id: 13
+              enabled: true
+              type: trunk
+              allowed_vlans: "1,10,20,30"          
+            - port_id: 14
+              enabled: true
+              type: trunk
+              allowed_vlans: "1,10,20,30"         
       - name: app_vlans
         appliance:
           vlans_settings: true
@@ -175,3 +202,53 @@ meraki:
                       - type: "host"
                         value: "example.com"
                 default_rules: false
+      - name: app_content
+        appliance:
+            content_filtering:
+                allowed_url_patterns:
+                      - "www.cisco.com"
+                      - "*.meraki.com"
+                blocked_url_patterns:
+                      - www.porn.com
+                      - www.socialmedia.net
+                      - www.example.badsitehere.com
+                blocked_url_categories:
+                      - "meraki:contentFiltering/category/C6"    ## adult
+                      - "meraki:contentFiltering/category/C69"  # social_networking 
+                      - "meraki:contentFiltering/category/C55" # dating
+                      - "meraki:contentFiltering/category/C47" # drugs
+                      - "meraki:contentFiltering/category/C84" #illegal  downloads
+                      - "meraki:contentFiltering/category/C22" #illegal  activities
+                      - "meraki:contentFiltering/category/T01" #malware
+                      - "meraki:contentFiltering/category/T03" #phishing
+                      - "meraki:contentFiltering/category/T14" # proxy_anonymizer check if this is Open HTTP Proxy 
+                      - "meraki:contentFiltering/category/T05" #spam
+                      - "meraki:contentFiltering/category/T02" #spyware_adware
+                      - "meraki:contentFiltering/category/C36"
+                url_category_list_size: fullList
+      - name: app_intrusion
+        appliance:
+          security_intrusion:
+            mode: prevention
+            ids_rulesets: balanced
+            # Protected networks is valid configuration but can only be applied when appliance is in passthrough mode.
+            # protected_networks:
+            #   use_default: true
+            #   included_cidr:
+            #     - "192.168.20.0/24"
+            #   excluded_cidr:
+            #     - "192.168.10.0/24"tack"
+      - name: app_mal
+        appliance:
+          security_malware:
+                    mode: enabled
+                    allowed_urls:
+                      - url: "www.cisco.com"
+                        comment: "Cisco"
+                      - url: "*.meraki.com"
+                        comment: "Meraki"
+                    allowed_files:
+                      - sha256: "1234567890abcdef1234567890abcdef1234567890abcdef1234567890abcdef"
+                        comment: "Test File 1"
+                      - sha256: "abcdef1234567890abcdef1234567890abcdef1234567890abcdef1234567890"
+                        comment: "Test File 2"

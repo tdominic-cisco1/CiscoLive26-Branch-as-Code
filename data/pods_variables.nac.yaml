@@ -7,45 +7,57 @@ meraki:
         - name: CX Meraki Lab
           managed: false
           networks:
-            - name: Unified Branch 3
-              templates: [product_types, snmp, syslog, network_settings, nw_switch, sb112, wireless, app_settings, app_vlans, app_fw, app_ts]
+            - name: Unified Branch Hub
+              templates: [product_types, snmp, syslog, network_settings, hub, app_settings, app_vlans]
               variables:
                 snmp_username: user1
                 syslog_server: 3.4.5.6
                 local_status_page_username: admin
-                # Branch 1 Inventory
-                # branch1-appliance-01: branch1-appliance-01
-                # branch1-switch-01: branch1-switch-01
-                # branch1-ap-01: branch1-ap-01
-                # branch1-appliance-01-serial: Q2YN-XMR9-M48C
-                # branch1-switch-01-serial: Q3EB-A28J-G23E
-                # branch1-ap-01-serial: Q5BA-N24C-HKRL
-                # # Branch 2 Inventory
-                # branch2-appliance-01: branch2-appliance-01
-                # branch2-switch-01: branch2-switch-01
-                # branch2-switch-02: branch2-switch-02
-                # branch2-appliance-01-serial: Q2YN-JMPR-7XFA
-                # branch2-switch-01-serial: Q5UA-CBDA-47CS
-                # branch2-switch-02-serial: Q5UA-8EJD-U9M9
-                # Branch 3 Inventory
-                appliance-01: branch3-appliance-01
-                switch-01: branch3-switch-01
-                ap-01: branch3-ap-01
-                ap-02: branch3-ap-02
-                appliance-01-serial: Q2YN-FPUE-3S77
-                switch-01-serial: Q5TD-9CU5-633W
-                ap-01-serial: Q5BB-ZVLB-MBFJ
-                ap-02-serial: Q5BA-JHRM-74SE
+                appliance-01-serial: Q2KN-SRAN-CLSU
+                appliance-01: Hub-Branches
+                vlan10_subnet: 10.10.1.0/24
+                vlan10_appliance_ip: 10.10.1.1
+                vlan10_dhcp_start: 10.10.1.40
+                vlan10_dhcp_end: 10.10.1.50
+                vlan20_subnet: 10.1.2.0/24
+                vlan20_appliance_ip: 10.1.2.1
+                vlan20_dhcp_start: 10.1.2.40
+                vlan20_dhcp_end: 10.1.2.50
+                vlan30_subnet: 10.1.3.0/24
+                vlan30_appliance_ip: 10.1.3.1
+                vlan30_dhcp_start: 10.1.3.40
+                vlan30_dhcp_end: 10.1.3.50
                 lat: 37.41809510000001
                 lng: -122.098531
-                address: 500 Terry A Francois Blvd
-                ### Appliance Settings ###
-                ## VLAN 1 is enabled by default === uncoment if you want to use VLAN 1 with different settings than default
-                # vlan1_subnet: 192.168.128.0/24
-                # vlan1_appliance_ip: 192.168.128.1
-                # vlan1_dhcp_start: 192.168.128.40
-                # vlan1_dhcp_end: 192.168.128.50
-                ### VLAN 10 Data, 20 Voice, 30 Guest ###
+                address: Cary, N.C.
+            - name: Unified Branch 1
+              templates: [product_types, snmp, syslog, network_settings, nw_switch, sb122, wireless, app_settings, app_vlans, app_fw, app_ts,app_content, app_intrusion, app_mal]
+              variables:
+                snmp_username: user1
+                syslog_server: 3.4.5.6
+                local_status_page_username: admin
+                # Branch 1 Inventory            
+                appliance-01: Branch1-appliance-01
+                switch-01: Branch1-Cat9300-01
+                switch-02: Branch1-Cat9300-02
+                ap-01: Branch1-ap-01
+                ap-02: Branch1-ap-02
+                switch-stack-name: Branch1-Cat9300-Stack
+                appliance-01-serial: Q2YN-XMR9-M48C
+                switch-01-serial: Q5TT-NUBK-R29L
+                switch-02-serial: Q5TR-QKSY-MMLT
+                ap-01-serial: Q5BA-N24C-HKRL
+                ap-02-serial: Q5BB-7XAB-HAXZ
+                lat: 37.41809510000001
+                lng: -122.098531
+                address: Wake Forest, N.C.
+            # #     ### Appliance Settings ###
+            # #     ## VLAN 1 is enabled by default === uncoment if you want to use VLAN 1 with different settings than default
+            # #     # vlan1_subnet: 192.168.128.0/24
+            # #     # vlan1_appliance_ip: 192.168.128.1
+            # #     # vlan1_dhcp_start: 192.168.128.40
+            # #     # vlan1_dhcp_end: 192.168.128.50
+            # #     ### VLAN 10 Data, 20 Voice, 30 Guest ###
                 vlan10_subnet: 10.1.10.0/24
                 vlan10_appliance_ip: 10.1.10.1
                 vlan10_dhcp_start: 10.1.10.40
@@ -65,44 +77,33 @@ meraki:
                 ap-tag1-vlan-id: 11
                 ap-tag2-vlan-id: 12 
             - name: Unified Branch 2
-              templates: [product_types, snmp, syslog, network_settings, nw_switch, sb12, app_settings, app_vlans, app_fw, app_ts]
+              templates: [product_types, snmp, syslog, network_settings, nw_switch, sb122, app_settings, wireless, app_vlans, app_fw, app_ts, app_content, app_intrusion, app_mal]
               variables:
                 snmp_username: user1
                 syslog_server: 3.4.5.6
                 local_status_page_username: admin
-                # Branch 1 Inventory
-                # branch1-appliance-01: branch1-appliance-01
-                # branch1-switch-01: branch1-switch-01
-                # branch1-ap-01: branch1-ap-01
-                # branch1-appliance-01-serial: Q2YN-XMR9-M48C
-                # branch1-switch-01-serial: Q3EB-A28J-G23E
-                # branch1-ap-01-serial: Q5BA-N24C-HKRL
-                # # Branch 2 Inventory
-                appliance-01: branch2-appliance-01
-                switch-01: branch2-switch-01
-                switch-02: branch2-switch-02
+            #     # Branch 2 Inventory
+                appliance-01: Branch2-appliance-01
+                switch-01: Branch2-Cat9300-1
+                switch-02: Branch2-Cat9300-2
+                ap-01: Branch2-ap-01
+                ap-02: Branch2-ap-02
+                switch-stack-name: Branch2-Cat9300-Stack
                 appliance-01-serial: Q2YN-JMPR-7XFA
-                switch-01-serial: Q5UA-CBDA-47CS
-                switch-02-serial: Q5UA-8EJD-U9M9
-                # Branch 3 Inventory
-                # branch3-appliance-01: branch3-appliance-01
-                # branch3-switch-01: branch3-switch-01
-                # branch3-ap-01: branch3-ap-01
-                # branch3-ap-02: branch3-ap-02
-                # branch3-appliance-01-serial: Q2YN-FPUE-3S77
-                # branch3-switch-01-serial: Q5TD-9CU5-633W
-                # branch3-ap-01-serial: Q5BB-ZVLB-MBFJ
-                # branch3-ap-02-serial: Q5BA-JHRM-74SE
+                switch-01-serial: Q5TT-QRUC-EFGM
+                switch-02-serial: Q5TR-RXZY-M4PC
+                ap-01-serial: Q5BA-JHRM-74SE
+                ap-02-serial: Q5BB-ZVLB-MBFJ
                 lat: 37.41809510000001
                 lng: -122.098531
-                address: 500 Terry A Francois Blvd
-                ### Appliance Settings ###
-                ## VLAN 1 is enabled by default === uncoment if you want to use VLAN 1 with different settings than default
-                # vlan1_subnet: 192.168.128.0/24
-                # vlan1_appliance_ip: 192.168.128.1
-                # vlan1_dhcp_start: 192.168.128.40
-                # vlan1_dhcp_end: 192.168.128.50
-                ### VLAN 10 Data, 20 Voice, 30 Guest ###
+                address: Durham, N.C.
+            #     ### Appliance Settings ###
+            #     ## VLAN 1 is enabled by default === uncoment if you want to use VLAN 1 with different settings than default
+            #     # vlan1_subnet: 192.168.128.0/24
+            #     # vlan1_appliance_ip: 192.168.128.1
+            #     # vlan1_dhcp_start: 192.168.128.40
+            #     # vlan1_dhcp_end: 192.168.128.50
+            #     ### VLAN 10 Data, 20 Voice, 30 Guest ###
                 vlan10_subnet: 10.1.10.0/24
                 vlan10_appliance_ip: 10.1.10.1
                 vlan10_dhcp_start: 10.1.10.40
@@ -121,44 +122,27 @@ meraki:
                 default-vlan-id-voice: 20
                 ap-tag1-vlan-id: 11
                 ap-tag2-vlan-id: 12 
-            - name: Unified Branch 1
-              templates: [product_types, snmp, syslog, network_settings, nw_switch, sb111, app_settings, app_vlans, app_fw, app_ts]
+            - name: Unified Branch 3
+              templates: [product_types, snmp, syslog, network_settings, nw_switch, sb11, app_settings, app_vlans, app_fw, app_ts, app_content,app_intrusion, app_mal]
               variables:
                 snmp_username: user1
                 syslog_server: 3.4.5.6
                 local_status_page_username: admin
                 # Branch 1 Inventory
-                appliance-01: branch1-appliance-01
-                switch-01: branch1-switch-01
-                ap-01: branch1-ap-01
-                appliance-01-serial: Q2YN-XMR9-M48C
-                switch-01-serial: Q3EB-A28J-G23E
-                ap-01-serial: Q5BA-N24C-HKRL
-                # # Branch 2 Inventory
-                # appliance-01: branch2-appliance-01
-                # switch-01: branch2-switch-01
-                # switch-02: branch2-switch-02
-                # appliance-01-serial: Q2YN-JMPR-7XFA
-                # switch-01-serial: Q5UA-CBDA-47CS
-                # switch-02-serial: Q5UA-8EJD-U9M9
-                # Branch 3 Inventory
-                # branch3-appliance-01: branch3-appliance-01
-                # branch3-switch-01: branch3-switch-01
-                # branch3-ap-01: branch3-ap-01
-                # branch3-ap-02: branch3-ap-02
-                # branch3-appliance-01-serial: Q2YN-FPUE-3S77
-                # branch3-switch-01-serial: Q5TD-9CU5-633W
-                # branch3-ap-01-serial: Q5BB-ZVLB-MBFJ
-                # branch3-ap-02-serial: Q5BA-JHRM-74SE
+                appliance-01: Branch3-appliance-01
+                switch-01: Branch3-Cat9300-01
+                switch-stack-name: Branch3-Cat9300-Stack
+                appliance-01-serial: Q2YN-FPUE-3S77
+                switch-01-serial: Q5TD-9CU5-633W
                 lat: 37.41809510000001
                 lng: -122.098531
                 address: 500 Terry A Francois Blvd
-                ### Appliance Settings ###
-                ## VLAN 1 is enabled by default === uncoment if you want to use VLAN 1 with different settings than default
-                # vlan1_subnet: 192.168.128.0/24
-                # vlan1_appliance_ip: 192.168.128.1
-                # vlan1_dhcp_start: 192.168.128.40
-                # vlan1_dhcp_end: 192.168.128.50
+            #     ### Appliance Settings ###
+            #     ## VLAN 1 is enabled by default === uncoment if you want to use VLAN 1 with different settings than default
+            #     # vlan1_subnet: 192.168.128.0/24
+            #     # vlan1_appliance_ip: 192.168.128.1
+            #     # vlan1_dhcp_start: 192.168.128.40
+            #     # vlan1_dhcp_end: 192.168.128.50
                 ### VLAN 10 Data, 20 Voice, 30 Guest ###
                 vlan10_subnet: 10.1.10.0/24
                 vlan10_appliance_ip: 10.1.10.1

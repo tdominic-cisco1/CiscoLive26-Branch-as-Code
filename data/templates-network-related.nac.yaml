@@ -36,7 +36,18 @@ meraki:
               - Wireless event log
               - Appliance event log
       - name: nw_switch
+        # switch_stacks:
+        #           - name: ${switch-stack-name}
+        #             devices:
+        #             - ${switch-01}
+        #             - ${switch-02}
         switch:
+          # stp:
+          #   rstp: true
+          #   stp_bridge_priority:
+                # - stacks:
+                #   - '${switch-stack-name}'
+                  # stp_priority: 28672
           settings:
             vlan: 1
             use_combined_power: false
@@ -44,18 +55,19 @@ meraki:
             mac_blocklist: false
           mtu:
             default_mtu_size: 9100
-          # dhcp_server_policy:
-          #   default_policy: block
+          dhcp_server_policy:
+            default_policy: allow
+            # default_policy: deny   // Should be DENY as per CVD, enabling for now till find way to set the MAC addresses
           #   allowed_servers:
-          #   - 00:50:56:00:00:01
-          #   - 00:50:56:00:00:02
+          #   - 00:50:56:00:00:01  // MAC ADD of the APPLIANCE
+            # - 00:50:56:00:00:02  // MAC ADD of the APPLIANCE
           #   blocked_servers:
           #   - 00:50:56:00:00:03
           #   - 00:50:56:00:00:04
-          #   arp_inspection: true
-          #   alerts_email: true
+            # arp_inspection: true
+            # alerts_email: true
           #   arp_inspection_trusted_servers:
-          #     - mac: AA:BB:CC:DD:EE:FF
+          #     - mac: AA:BB:CC:DD:EE:FF // MAC ADD of the APPLIANCE
           #       vlan: 10
           #       ipv4_address: "1.2.3.4"
           #       trusted_server_name: s1
@@ -180,10 +192,6 @@ meraki:
               broadcast_threshold: 30
               multicast_threshold: 30
               unknown_unicast_threshold: 30
-          stp:
-            rstp: true
-            stp_bridge_priority:
-              - stp_priority:  28672
           port_schedules:
                   - name: Weekend Only Port Schedule
                     port_schedule:
@@ -273,10 +281,10 @@ meraki:
                           bands:
                             - "5"
                           band_steering: true
-                      flex_radios:
-                        - model: MR57
-                          bands:
-                            - '5'
+                      # flex_radios:
+                      #   - model: MR57
+                      #     bands:
+                      #       - '5'
                       is_indoor_default: true
                       is_outdoor_default: true
                   ssids:
@@ -288,9 +296,6 @@ meraki:
                       per_ssid_bandwidth_limit_down: 0
                       per_ssid_bandwidth_limit_up: 0
                       splash_page: None
-                      traffic_shaping_rules:
-                          default_rules: false
-                          traffic_shaping: false
                       enabled: true
                       ip_assignment_mode: Bridge mode
                       use_vlan_tagging: true
@@ -301,7 +306,34 @@ meraki:
                           vlan_id: ${ap-tag1-vlan-id}
                         - tags:
                           - ${ap-tag2}
-                          vlan_id: ${ap-tag1-vlan-id}    
+                          vlan_id: ${ap-tag1-vlan-id}
+                      # traffic_shaping_rules:
+                      #     default_rules: false
+                      #     traffic_shaping: true
+                      #     rules:
+                      #       # Up to 8 rules if default_rules set to 'false'.
+                      #       - definitions:
+                      #           # Define as many type/value pairs as needed.
+                      #           - type: 'applicationCategory'
+                      #             values: All VoIP & video conferencing
+                      #         per_client_bandwidth_limits:
+                      #           settings: 'custom'
+                      #           bandwidth_limits:
+                      #             limit_up:
+                      #             limit_down:
+                      #         dscp_tag_value: 46
+                      #         pcp_tag_value:  5
+                      #       # Remark all other traffic to default
+                      #       - definitions:
+                      #           - type: 'ipRange'
+                      #             value: 0.0.0.0/0
+                      #         # per_client_bandwidth_limits:
+                      #         #   settings: 'network default'
+                      #         #   bandwidth_limits:
+                      #         #     limit_up: 10000
+                      #         #     limit_down: 10000
+                      #         dscp_tag_value: 0
+                      #         pcp_tag_value:  0
                     - name: Voice
                       ssid_number: '1'
                       # No rate-limiting applied to the Voice SSID
@@ -310,9 +342,54 @@ meraki:
                       per_ssid_bandwidth_limit_down: 0
                       per_ssid_bandwidth_limit_up: 0
                       splash_page: None
-                      traffic_shaping_rules:
-                          default_rules: false
-                          traffic_shaping: false
+                      # traffic_shaping_rules:
+                      #   default_rules: false
+                      #   traffic_shaping: true
+                      #   rules:
+                      #     # Remark all IP Phone audio to EF (DSCP 46)
+                      #     - definitions:
+                      #         - type: 'application'
+                      #           value: cisco phone audio
+                      #       # per_client_bandwidth_limits:
+                      #       #   settings: 'network default'
+                      #       #   bandwidth_limits:
+                      #       #     limit_up: 10000
+                      #       #     limit_down: 10000
+                      #       dscp_tag_value: 46
+                      #       pcp_tag_value:  5
+                      #     # Remark all IP Phone video to AF41 (DSCP 34)
+                      #     - definitions:
+                      #         - type: 'application'
+                      #           value: cisco phone video
+                      #       per_client_bandwidth_limits:
+                      #         settings: 'network default'
+                      #         bandwidth_limits:
+                      #           limit_up:
+                      #           limit_down:
+                      #       dscp_tag_value: 34
+                      #       pcp_tag_value:  4
+                      #     # Remark all IP Phone signaling to CS3 (DSCP 24)
+                      #     - definitions:
+                      #         - type: 'application'
+                      #           value: cisco phone control
+                      #       per_client_bandwidth_limits:
+                      #         settings: 'network default'
+                      #         bandwidth_limits:
+                      #           limit_up:
+                      #           limit_down:
+                      #       dscp_tag_value: 24
+                      #       pcp_tag_value:  4
+                      #     # Remark all other traffic to default
+                      #     - definitions:
+                      #         - type: 'ipRange'
+                      #           value: 0.0.0.0/0
+                      #       per_client_bandwidth_limits:
+                      #         settings: 'network default'
+                      #         bandwidth_limits:
+                      #           limit_up:
+                      #           limit_down:
+                      #       dscp_tag_value: 0
+                      #       pcp_tag_value:  0
                       enabled: true
                       ip_assignment_mode: Bridge mode
                       use_vlan_tagging: true
@@ -333,9 +410,29 @@ meraki:
                       per_client_bandwidth_limit_up: 10000
                       per_ssid_bandwidth_limit_down: 100000
                       per_ssid_bandwidth_limit_up: 100000
-                      traffic_shaping_rules:
-                          default_rules: false
-                          traffic_shaping: false
+                      # traffic_shaping_rules:
+                      #     default_rules: false
+                      #     traffic_shaping: true
+                      #     rules:
+                      #       # Remark all incoming traffic on Guest SSID to default.
+                      #       - definitions:
+                      #           # All destination traffic on guest SSID.
+                      #           - type: 'ipRange'
+                      #             value:  0.0.0.0/0
+                      #           - type: 'applicationCategory'
+                      #             value:
+                      #         per_client_bandwidth_limits:
+                      #           settings: 'network default'
+                      #           # Bandwidth limits are not configured when selecting
+                      #           # 'network default'.  How does the customer know not
+                      #           # to configure them, and what does the model do if 
+                      #           # bandwidth limits are configured???
+                      #           bandwidth_limits:
+                      #             limit_up: 10000
+                      #             limit_down: 10000
+                      #         # Set DSCP and CoS values to default for guest traffic.
+                      #         dscp_tag_value: 0
+                      #         pcp_tag_value:  0
                       enabled: true
                       ip_assignment_mode: Bridge mode
                       use_vlan_tagging: true
