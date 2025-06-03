@@ -36,18 +36,7 @@ meraki:
               - Wireless event log
               - Appliance event log
       - name: nw_switch
-        # switch_stacks:
-        #           - name: ${switch-stack-name}
-        #             devices:
-        #             - ${switch-01}
-        #             - ${switch-02}
         switch:
-          # stp:
-          #   rstp: true
-          #   stp_bridge_priority:
-                # - stacks:
-                #   - '${switch-stack-name}'
-                  # stp_priority: 28672
           settings:
             vlan: 1
             use_combined_power: false
@@ -57,28 +46,6 @@ meraki:
             default_mtu_size: 9100
           dhcp_server_policy:
             default_policy: allow
-            # default_policy: deny   // Should be DENY as per CVD, enabling for now till find way to set the MAC addresses
-          #   allowed_servers:
-          #   - 00:50:56:00:00:01  // MAC ADD of the APPLIANCE
-            # - 00:50:56:00:00:02  // MAC ADD of the APPLIANCE
-          #   blocked_servers:
-          #   - 00:50:56:00:00:03
-          #   - 00:50:56:00:00:04
-            # arp_inspection: true
-            # alerts_email: true
-          #   arp_inspection_trusted_servers:
-          #     - mac: AA:BB:CC:DD:EE:FF // MAC ADD of the APPLIANCE
-          #       vlan: 10
-          #       ipv4_address: "1.2.3.4"
-          #       trusted_server_name: s1
-          #     - mac: BB:CC:DD:EE:FF:AA
-          #       vlan: 10
-          #       ipv4_address: "1.2.3.4"
-          #       trusted_server_name: s2
-          #     - mac: CC:DD:EE:FF:AA:BB
-          #       vlan: 10
-          #       ipv4_address: "10.20.30.40"
-          #       trusted_server_name: s3
           dscp_to_cos_mappings:
             - cos: 0
               dscp: 8
@@ -86,8 +53,6 @@ meraki:
             - cos: 0
               dscp: 10
               title: Bulk AF11
-            # AF12 & AF13 markings can be optionally deleted to simplify
-            # the QoS model, since most customers do not mark-down internally.
             - cos: 0
               dscp: 12
               title: Bulk AF12
@@ -103,8 +68,6 @@ meraki:
             - cos: 2
               dscp: 18
               title: Transactional Data AF21
-            # AF22 & A213 markings can be optionally deleted to simplify
-            # the QoS model, since most customers do not mark-down internally.
             - cos: 2
               dscp: 20
               title: Transactional Data AF22
@@ -119,8 +82,6 @@ meraki:
               title: Multimedia Streaming AF31
             - cos: 3
               dscp: 28
-            # AF32 & AF33 markings can be optionally deleted to simplify
-            # the QoS model, since most customers do not mark-down internally.
               title: Multimedia Streaming AF32
             - cos: 3
               dscp: 30
@@ -134,8 +95,6 @@ meraki:
             - cos: 4
               dscp: 34
               title: Multimedia Conferencing AF41
-            # AF42 & AF43 markings can be optionally deleted to simplify
-            # the QoS model, since most customers do not mark-down internally.
             - cos: 4
               dscp: 36
               title: Multimedia Conferencing AF42
@@ -151,39 +110,24 @@ meraki:
             - cos: 5
               dscp: 48
               title: Internetwork Control CS6
-            # CS7 marking can be optionally deleted to simplify
-            # the QoS model, since most customers do not use it.
             - cos: 5
               dscp: 56
               title: Network Control CS7
-          # Dashboard only supports the ability to identify traffic based on 
-          # VLAN, protocol, source_port, source_port_range, destination_port, 
-          # and destination_port range on switches.  No NBAR application-based
-          # classification is currently supported.
           qos_rules:
-              # Trust DSCP markings on Voice VLAN (VLAN 20).
               - vlan: 20
                 protocol: ANY
-                # DSCP value of -1 indicates trust.
                 dscp: -1
                 qos_rule_name: Trust_DSCP_Voice_VLAN
-              # Remark all traffic to default on Guest VLAN (VLAN 30).
-              # Note that this may need to move to a Guest Services template.
               - vlan: 30
                 protocol: ANY
                 dscp: 0
                 qos_rule_name: Remark_Guest_to_Default
-              # Identify voice traffic on Data VLAN (VLAN 10) via RTP port range
-              # and remark to EF.
               - vlan: 10
                 protocol: UDP
-                # Note, separate RTP ranges would be needed to distinguish
-                # voice traffic from video traffic.  Example voice only.
                 source_port_range: 16384-32767
                 destination_port_range: 16385-32767
                 dscp: 46
                 qos_rule_name: Voice_to_EF_Data_VLAN
-              # Remark all other traffic on Data VLAN (VLAN 10) to default.
               - vlan: 10
                 protocol: ANY
                 dscp: 0
@@ -263,16 +207,6 @@ meraki:
                             - 161
                         channel_width: "80"
                         rxsop: -80
-                      # six_ghz_settings:
-                      #   max_power: 30
-                      #   min_power: 10
-                      #   min_bitrate: 12
-                      #   valid_auto_channels:
-                      #       - 1
-                      #       - 5
-                      #       - 13
-                      #   channel_width: auto
-                      #   rxsop: -80
                       transmission: true
                       per_ssid_settings:
                         - ssid_name: "Guest"
@@ -281,16 +215,14 @@ meraki:
                           bands:
                             - "5"
                           band_steering: true
-                      # flex_radios:
-                      #   - model: MR57
-                      #     bands:
-                      #       - '5'
                       is_indoor_default: true
                       is_outdoor_default: true
                   ssids:
                     - name: Data
                       ssid_number: '0'
-                      # No rate-limiting applied to the Data SSID
+                      traffic_shaping_rules:
+                        default_rules: true
+                        traffic_shaping: true
                       per_client_bandwidth_limit_down: 0
                       per_client_bandwidth_limit_up: 0
                       per_ssid_bandwidth_limit_down: 0
@@ -307,89 +239,16 @@ meraki:
                         - tags:
                           - ${ap-tag2}
                           vlan_id: ${ap-tag1-vlan-id}
-                      # traffic_shaping_rules:
-                      #     default_rules: false
-                      #     traffic_shaping: true
-                      #     rules:
-                      #       # Up to 8 rules if default_rules set to 'false'.
-                      #       - definitions:
-                      #           # Define as many type/value pairs as needed.
-                      #           - type: 'applicationCategory'
-                      #             values: All VoIP & video conferencing
-                      #         per_client_bandwidth_limits:
-                      #           settings: 'custom'
-                      #           bandwidth_limits:
-                      #             limit_up:
-                      #             limit_down:
-                      #         dscp_tag_value: 46
-                      #         pcp_tag_value:  5
-                      #       # Remark all other traffic to default
-                      #       - definitions:
-                      #           - type: 'ipRange'
-                      #             value: 0.0.0.0/0
-                      #         # per_client_bandwidth_limits:
-                      #         #   settings: 'network default'
-                      #         #   bandwidth_limits:
-                      #         #     limit_up: 10000
-                      #         #     limit_down: 10000
-                      #         dscp_tag_value: 0
-                      #         pcp_tag_value:  0
                     - name: Voice
                       ssid_number: '1'
-                      # No rate-limiting applied to the Voice SSID
+                      traffic_shaping_rules:
+                        default_rules: true
+                        traffic_shaping: true
                       per_client_bandwidth_limit_down: 0
                       per_client_bandwidth_limit_up: 0
                       per_ssid_bandwidth_limit_down: 0
                       per_ssid_bandwidth_limit_up: 0
                       splash_page: None
-                      # traffic_shaping_rules:
-                      #   default_rules: false
-                      #   traffic_shaping: true
-                      #   rules:
-                      #     # Remark all IP Phone audio to EF (DSCP 46)
-                      #     - definitions:
-                      #         - type: 'application'
-                      #           value: cisco phone audio
-                      #       # per_client_bandwidth_limits:
-                      #       #   settings: 'network default'
-                      #       #   bandwidth_limits:
-                      #       #     limit_up: 10000
-                      #       #     limit_down: 10000
-                      #       dscp_tag_value: 46
-                      #       pcp_tag_value:  5
-                      #     # Remark all IP Phone video to AF41 (DSCP 34)
-                      #     - definitions:
-                      #         - type: 'application'
-                      #           value: cisco phone video
-                      #       per_client_bandwidth_limits:
-                      #         settings: 'network default'
-                      #         bandwidth_limits:
-                      #           limit_up:
-                      #           limit_down:
-                      #       dscp_tag_value: 34
-                      #       pcp_tag_value:  4
-                      #     # Remark all IP Phone signaling to CS3 (DSCP 24)
-                      #     - definitions:
-                      #         - type: 'application'
-                      #           value: cisco phone control
-                      #       per_client_bandwidth_limits:
-                      #         settings: 'network default'
-                      #         bandwidth_limits:
-                      #           limit_up:
-                      #           limit_down:
-                      #       dscp_tag_value: 24
-                      #       pcp_tag_value:  4
-                      #     # Remark all other traffic to default
-                      #     - definitions:
-                      #         - type: 'ipRange'
-                      #           value: 0.0.0.0/0
-                      #       per_client_bandwidth_limits:
-                      #         settings: 'network default'
-                      #         bandwidth_limits:
-                      #           limit_up:
-                      #           limit_down:
-                      #       dscp_tag_value: 0
-                      #       pcp_tag_value:  0
                       enabled: true
                       ip_assignment_mode: Bridge mode
                       use_vlan_tagging: true
@@ -403,36 +262,13 @@ meraki:
                           vlan_id: ${ap-tag1-vlan-id}    
                     - name: Guest
                       ssid_number: '2'
-                      # Rate-limiting applied to the Voice SSID
-                      # Guest SSID is limited to 100 Mbps bidirectionally(20% of the BW of WAN).
-                      # Each Guest is limited to 10 Mbps bidirectionally.
+                      traffic_shaping_rules:
+                        default_rules: true
+                        traffic_shaping: true
                       per_client_bandwidth_limit_down: 10000
                       per_client_bandwidth_limit_up: 10000
                       per_ssid_bandwidth_limit_down: 100000
                       per_ssid_bandwidth_limit_up: 100000
-                      # traffic_shaping_rules:
-                      #     default_rules: false
-                      #     traffic_shaping: true
-                      #     rules:
-                      #       # Remark all incoming traffic on Guest SSID to default.
-                      #       - definitions:
-                      #           # All destination traffic on guest SSID.
-                      #           - type: 'ipRange'
-                      #             value:  0.0.0.0/0
-                      #           - type: 'applicationCategory'
-                      #             value:
-                      #         per_client_bandwidth_limits:
-                      #           settings: 'network default'
-                      #           # Bandwidth limits are not configured when selecting
-                      #           # 'network default'.  How does the customer know not
-                      #           # to configure them, and what does the model do if 
-                      #           # bandwidth limits are configured???
-                      #           bandwidth_limits:
-                      #             limit_up: 10000
-                      #             limit_down: 10000
-                      #         # Set DSCP and CoS values to default for guest traffic.
-                      #         dscp_tag_value: 0
-                      #         pcp_tag_value:  0
                       enabled: true
                       ip_assignment_mode: Bridge mode
                       use_vlan_tagging: true
@@ -443,7 +279,7 @@ meraki:
                           vlan_id: ${ap-tag1-vlan-id}
                         - tags:
                           - ${ap-tag2}
-                          vlan_id: ${ap-tag1-vlan-id}    
+                          vlan_id: ${ap-tag1-vlan-id}   
                       splash_page: Click-through splash page
                       splash_settings:
                         allow_simultaneous_logins: true
@@ -459,4 +295,131 @@ meraki:
                         splash_timeout: 1440
                         use_redirect_url: false
                         use_splash_url: false 
-                        
+      - name: nw_switch1
+        switch:
+          settings:
+            vlan: 1
+            use_combined_power: false
+            uplink_client_sampling: true
+            mac_blocklist: false
+          mtu:
+            default_mtu_size: 9100
+          dhcp_server_policy:
+            default_policy: allow
+          dscp_to_cos_mappings:
+            - cos: 0
+              dscp: 8
+              title: Scavenger CS1
+            - cos: 0
+              dscp: 10
+              title: Bulk AF11
+            - cos: 0
+              dscp: 12
+              title: Bulk AF12
+            - cos: 0
+              dscp: 14
+              title: Bulk AF13
+            - cos: 1
+              dscp: 0
+              title: Default CS0
+            - cos: 2
+              dscp: 16
+              title: Network Mgmt CS2
+            - cos: 2
+              dscp: 18
+              title: Transactional Data AF21
+            - cos: 2
+              dscp: 20
+              title: Transactional Data AF22
+            - cos: 2
+              dscp: 22
+              title: Transactional Data AF23
+            - cos: 2
+              dscp: 24
+              title: Signaling CS3
+            - cos: 3
+              dscp: 26
+              title: Multimedia Streaming AF31
+            - cos: 3
+              dscp: 28
+              title: Multimedia Streaming AF32
+            - cos: 3
+              dscp: 30
+              title: Multimedia Streaming AF33
+            - cos: 3
+              dscp: 40
+              title: Broadcast Video CS5
+            - cos: 4
+              dscp: 32
+              title: Realtime Interactive CS4
+            - cos: 4
+              dscp: 34
+              title: Multimedia Conferencing AF41
+            - cos: 4
+              dscp: 36
+              title: Multimedia Conferencing AF42
+            - cos: 4
+              dscp: 38
+              title: Multimedia Conferencing AF43
+            - cos: 5
+              dscp: 44
+              title: Admission-Controlled Voice EF
+            - cos: 5
+              dscp: 46
+              title: Voice EF
+            - cos: 5
+              dscp: 48
+              title: Internetwork Control CS6
+            - cos: 5
+              dscp: 56
+              title: Network Control CS7
+          qos_rules:
+              - vlan: 20
+                protocol: ANY
+                dscp: -1
+                qos_rule_name: Trust_DSCP_Voice_VLAN
+              - vlan: 30
+                protocol: ANY
+                dscp: 0
+                qos_rule_name: Remark_Guest_to_Default
+              - vlan: 10
+                protocol: UDP
+                source_port_range: 16384-32767
+                destination_port_range: 16385-32767
+                dscp: 46
+                qos_rule_name: Voice_to_EF_Data_VLAN
+              - vlan: 10
+                protocol: ANY
+                dscp: 0
+                qos_rule_name: Other_to_Default_Data_VLAN
+          port_schedules:
+                  - name: Weekend Only Port Schedule
+                    port_schedule:
+                        friday:
+                            active: true
+                            from: 00:00
+                            to: '24:00'
+                        monday:
+                            active: true
+                            from: 00:00
+                            to: '24:00'
+                        saturday:
+                            active: true
+                            from: 00:00
+                            to: '24:00'
+                        sunday:
+                            active: true
+                            from: 00:00
+                            to: '24:00'
+                        thursday:
+                            active: true
+                            from: 00:00
+                            to: '24:00'
+                        tuesday:
+                            active: true
+                            from: 00:00
+                            to: '24:00'
+                        wednesday:
+                            active: true
+                            from: 00:00
+                            to: '24:00'
