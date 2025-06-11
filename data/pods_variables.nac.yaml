@@ -35,7 +35,7 @@ meraki:
                 lng: -122.098531
                 address: Cary, N.C.
             - name: Unified Branch 1
-              templates: [product_types, snmp, syslog, network_settings, nw_switch, sb122, wireless, app_settings, app_spoke,  app_vlans, app_fw, app_ts,app_content, app_intrusion, app_mal, tfsteering]
+              templates: [product_types, snmp, syslog, network_settings, nw_switch, sb122, wireless, app_settings, app_spoke,  app_vlans, app_fw, app_ts,app_content, app_intrusion, app_mal, tfsteering, app_static_routes]
               variables:
                 snmp_username: user1
                 syslog_server: 3.4.5.6
@@ -75,9 +75,18 @@ meraki:
                 default-vlan-id-data: 10
                 default-vlan-id-voice: 20
                 ap-tag1-vlan-id: 11
-                ap-tag2-vlan-id: 12 
+                ap-tag2-vlan-id: 12
+                data_ssid_schedules_enabled: true
+                voice_ssid_schedules_enabled: true
+                guest_ssid_schedules_enabled: true
+                static_route1_subnet: 10.101.10.0/24
+                static_route1_gw: 10.1.10.2
+                # static_route1_enabled: true
+                static_route2_subnet: 10.101.20.0/24
+                static_route2_gw: 10.1.20.2
+                # static_route2_enabled: true
             - name: Unified Branch 2
-              templates: [product_types, snmp, syslog, network_settings, nw_switch, sb122, app_settings , wireless, app_spoke, app_vlans, app_fw, app_ts, app_content, app_intrusion, app_mal, tfsteering]
+              templates: [product_types, snmp, syslog, network_settings, nw_switch, sb122, app_settings , wireless, app_spoke, app_vlans, app_fw, app_ts, app_content, app_intrusion, app_mal, tfsteering, app_static_routes]
               variables:
                 snmp_username: user1
                 syslog_server: 3.4.5.6
@@ -112,14 +121,14 @@ meraki:
                 vlan344_appliance_ip: 192.168.244.1
                 vlan344_dhcp_start: 192.168.244.40
                 vlan344_dhcp_end: 192.168.244.50
-                ap-tag1: ap-group1
-                ap-tag2: ap-group2
-                default-vlan-id-data: 10
-                default-vlan-id-voice: 20
-                ap-tag1-vlan-id: 11
-                ap-tag2-vlan-id: 12 
+                static_route1_subnet: 10.102.10.0/24
+                static_route1_gw: 10.2.10.2
+                # static_route1_enabled: true
+                static_route2_subnet: 10.102.20.0/24
+                static_route2_gw: 10.2.20.2
+                # static_route2_enabled: true
             - name: Unified Branch 3
-              templates: [product_types, snmp, syslog, network_settings, nw_switch, sb11, app_settings, app_vlans, app_spoke, app_fw, app_ts, app_content,app_intrusion, app_mal, tfsteering]
+              templates: [product_types, snmp, syslog, network_settings, nw_switch, sb11, app_settings, app_vlans, app_spoke, app_fw, app_ts, app_content,app_intrusion, app_mal, tfsteering, app_static_routes]
               variables:
                 snmp_username: user1
                 syslog_server: 3.4.5.6
@@ -154,6 +163,15 @@ meraki:
                 default-vlan-id-voice: 20
                 ap-tag1-vlan-id: 11
                 ap-tag2-vlan-id: 12
+                data_ssid_schedules_enabled: true
+                voice_ssid_schedules_enabled: true
+                guest_ssid_schedules_enabled: true
+                static_route1_subnet: 10.103.10.0/24
+                static_route1_gw: 10.3.10.2
+                # static_route1_enabled: true
+                static_route2_subnet: 10.103.20.0/24
+                static_route2_gw: 10.3.20.2
+                # static_route2_enabled: true
             - name: Unified Branch 4
               templates: [product_types, snmp, syslog, network_settings]
               variables:

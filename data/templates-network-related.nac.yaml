@@ -239,6 +239,17 @@ meraki:
                         - tags:
                           - ${ap-tag2}
                           vlan_id: ${ap-tag1-vlan-id}
+                      schedules:
+                        enabled: ${data_ssid_schedules_enabled}
+                        ranges:
+                          - start_day: Sunday
+                            start_time: 00:00:00
+                            end_time: 06:00:00
+                            end_day: Sunday
+                          - start_day: Saturday
+                            start_time: 00:00:00
+                            end_time: 06:00:00
+                            end_day: Saturday
                     - name: Voice
                       ssid_number: '1'
                       traffic_shaping_rules:
@@ -259,7 +270,18 @@ meraki:
                           vlan_id: ${ap-tag1-vlan-id}
                         - tags:
                           - ${ap-tag2}
-                          vlan_id: ${ap-tag1-vlan-id}    
+                          vlan_id: ${ap-tag1-vlan-id}
+                      schedules:
+                        enabled: ${voice_ssid_schedules_enabled}
+                        ranges:
+                          - start_day: Sunday
+                            start_time: 00:00:00
+                            end_time: 06:00:00
+                            end_day: Sunday
+                          - start_day: Saturday
+                            start_time: 00:00:00
+                            end_time: 06:00:00
+                            end_day: Saturday  
                     - name: Guest
                       ssid_number: '2'
                       traffic_shaping_rules:
@@ -294,7 +316,18 @@ meraki:
                             guest_can_request_timeframe: false
                         splash_timeout: 1440
                         use_redirect_url: false
-                        use_splash_url: false 
+                        use_splash_url: false
+                      schedules:
+                        enabled: ${guest_ssid_schedules_enabled}
+                        ranges:
+                          - start_day: Sunday
+                            start_time: 00:00:00
+                            end_time: 06:00:00
+                            end_day: Sunday
+                          - start_day: Saturday
+                            start_time: 00:00:00
+                            end_time: 06:00:00
+                            end_day: Saturday
       - name: nw_switch1
         switch:
           settings:
