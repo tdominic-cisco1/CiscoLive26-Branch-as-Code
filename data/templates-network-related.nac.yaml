@@ -221,8 +221,38 @@ meraki:
                     - name: Data
                       ssid_number: '0'
                       traffic_shaping_rules:
-                        default_rules: true
+                        default_rules: false
                         traffic_shaping: true
+                        rules:
+                          - definitions:
+                              - type: application
+                                value: meraki:layer7/application/332
+                              - type: application
+                                value: meraki:layer7/application/2249
+                              - type: application
+                                value: meraki:layer7/application/351
+                              - type: application
+                                value: meraki:layer7/application/2248
+                              - type: application
+                                value: meraki:layer7/application/2542
+                            per_client_bandwidth_limits:
+                              settings: custom
+                              bandwidth_limits:
+                                limit_up: 1000
+                                limit_down: 1000
+                            dscp_tag_value: 16
+                          - definitions:
+                              - type: host
+                                value: nms.example.com
+                              - type: ipRange
+                                value: 158.43.128.0/24
+                              - type: localNet
+                                value: 192.168.0.0/16
+                              - type: port
+                                value: "161"
+                            per_client_bandwidth_limits:
+                              settings: network default
+                            dscp_tag_value: 24
                       per_client_bandwidth_limit_down: 0
                       per_client_bandwidth_limit_up: 0
                       per_ssid_bandwidth_limit_down: 0
@@ -239,11 +269,30 @@ meraki:
                         - tags:
                           - ${ap-tag2}
                           vlan_id: ${ap-tag1-vlan-id}
+                      schedules:
+                        enabled: ${data_ssid_schedules_enabled}
+                        ranges:
+                          - start_day: Sunday
+                            start_time: 00:00:00
+                            end_time: 06:00:00
+                            end_day: Sunday
+                          - start_day: Saturday
+                            start_time: 00:00:00
+                            end_time: 06:00:00
+                            end_day: Saturday
                     - name: Voice
                       ssid_number: '1'
                       traffic_shaping_rules:
-                        default_rules: true
+                        default_rules: false
                         traffic_shaping: true
+                        rules:
+                          - definitions:
+                              - type: applicationCategory
+                                value: "meraki:layer7/category/16"
+                            per_client_bandwidth_limits:
+                              settings: ignore
+                            dscp_tag_value: 46
+                            pcp_tag_value: 7
                       per_client_bandwidth_limit_down: 0
                       per_client_bandwidth_limit_up: 0
                       per_ssid_bandwidth_limit_down: 0
@@ -259,7 +308,18 @@ meraki:
                           vlan_id: ${ap-tag1-vlan-id}
                         - tags:
                           - ${ap-tag2}
-                          vlan_id: ${ap-tag1-vlan-id}    
+                          vlan_id: ${ap-tag1-vlan-id}
+                      schedules:
+                        enabled: ${voice_ssid_schedules_enabled}
+                        ranges:
+                          - start_day: Sunday
+                            start_time: 00:00:00
+                            end_time: 06:00:00
+                            end_day: Sunday
+                          - start_day: Saturday
+                            start_time: 00:00:00
+                            end_time: 06:00:00
+                            end_day: Saturday  
                     - name: Guest
                       ssid_number: '2'
                       traffic_shaping_rules:
@@ -294,7 +354,18 @@ meraki:
                             guest_can_request_timeframe: false
                         splash_timeout: 1440
                         use_redirect_url: false
-                        use_splash_url: false 
+                        use_splash_url: false
+                      schedules:
+                        enabled: ${guest_ssid_schedules_enabled}
+                        ranges:
+                          - start_day: Sunday
+                            start_time: 00:00:00
+                            end_time: 06:00:00
+                            end_day: Sunday
+                          - start_day: Saturday
+                            start_time: 00:00:00
+                            end_time: 06:00:00
+                            end_day: Saturday
       - name: nw_switch1
         switch:
           settings:

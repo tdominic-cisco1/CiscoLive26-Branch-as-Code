@@ -401,3 +401,12 @@ meraki:
                 type: builtin
                 builtin_performance_class_name: VoIP
                 custom_performance_class_id: "123456"
+      - name: app_static_routes
+        appliance:
+          static_routes:
+            - name: Static Route 01
+              subnet: ${static_route1_subnet}
+              gateway_ip: ${static_route1_gw}
+            - name: Static Route 02
+              subnet: ${static_route2_subnet}
+              gateway_ip: ${static_route2_gw}
