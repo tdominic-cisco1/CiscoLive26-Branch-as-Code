@@ -1245,7 +1245,7 @@ networks_settings:
 networks_settings_local_status_page_authentication:
   enabled: bool(required=False)
   username: str(min=1, max=127, required=False)
-  password: str(min=5, max=64, required=False)
+  password: str(min=14, max=64, required=False)
 networks_snmp:
   access: enum('community', 'none', 'users', required=False)
   community_string: str(min=1, max=127, required=False)
