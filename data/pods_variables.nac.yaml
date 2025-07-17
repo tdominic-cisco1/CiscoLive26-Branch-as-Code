@@ -35,7 +35,7 @@ meraki:
                 lng: -122.098531
                 address: Cary, N.C.
             - name: Unified Branch 1
-              templates: [product_types, snmp, syslog, network_settings, nw_switch, sb122, wireless, app_settings, app_spoke,  app_vlans, app_fw, app_ts,app_content, app_intrusion, app_mal, tfsteering, app_static_routes]
+              templates: [product_types, snmp, syslog, network_settings, nw_switch, sb122, wireless, app_settings, app_spoke,  app_vlans, app_fw, app_ts,app_content, app_intrusion, app_mal, tfsteering, app_static_routes, app_bgp]
               variables:
                 snmp_username: user1
                 syslog_server: 3.4.5.6
@@ -85,6 +85,11 @@ meraki:
                 static_route2_subnet: 10.101.20.0/24
                 static_route2_gw: 10.1.20.2
                 # static_route2_enabled: true
+                enable_bgp: true
+                bgp_as_number: 64512
+                bgp_neighbor1_ip: 172.16.31.251
+                bgp_neighbor1_as_number: 64590
+                bgp_neighbor1_source_interface: wan1
             - name: Unified Branch 2
               templates: [product_types, snmp, syslog, network_settings, nw_switch, sb122, app_settings , wireless, app_spoke, app_vlans, app_fw, app_ts, app_content, app_intrusion, app_mal, tfsteering, app_static_routes]
               variables:

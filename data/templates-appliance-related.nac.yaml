@@ -410,3 +410,15 @@ meraki:
             - name: Static Route 02
               subnet: ${static_route2_subnet}
               gateway_ip: ${static_route2_gw}
+      - name: app_bgp
+        appliance:
+          vpn_bgp:
+            enabled: ${enable_bgp}
+            as_number: ${bgp_as_number}
+            ibgp_hold_timer: 240
+            neighbors:
+              - ip: ${bgp_neighbor1_ip}
+                remote_as_number: ${bgp_neighbor1_as_number}
+                source_interface: ${bgp_neighbor1_source_interface}
+                ebgp_hold_timer: 240
+                ebgp_multihop: 1
