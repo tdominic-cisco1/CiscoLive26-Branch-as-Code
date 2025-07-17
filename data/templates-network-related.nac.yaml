@@ -268,7 +268,7 @@ meraki:
                           vlan_id: ${ap-tag1-vlan-id}
                         - tags:
                           - ${ap-tag2}
-                          vlan_id: ${ap-tag1-vlan-id}
+                          vlan_id: ${ap-tag2-vlan-id}
                       schedules:
                         enabled: ${data_ssid_schedules_enabled}
                         ranges:
@@ -308,7 +308,7 @@ meraki:
                           vlan_id: ${ap-tag1-vlan-id}
                         - tags:
                           - ${ap-tag2}
-                          vlan_id: ${ap-tag1-vlan-id}
+                          vlan_id: ${ap-tag2-vlan-id}
                       schedules:
                         enabled: ${voice_ssid_schedules_enabled}
                         ranges:
@@ -339,7 +339,7 @@ meraki:
                           vlan_id: ${ap-tag1-vlan-id}
                         - tags:
                           - ${ap-tag2}
-                          vlan_id: ${ap-tag1-vlan-id}   
+                          vlan_id: ${ap-tag2-vlan-id}   
                       splash_page: Click-through splash page
                       splash_settings:
                         allow_simultaneous_logins: true
