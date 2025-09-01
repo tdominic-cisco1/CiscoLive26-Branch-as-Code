@@ -246,20 +246,20 @@ Connected Devices:
 
 3. **Validation**
 
-   # Verify management connectivity for all device types either by pinging there address from the central NMS or by logging into the dashboard and pinging the management IP.
+   - Verify management connectivity for all device types either by pinging there address from the central NMS or by logging into the dashboard and pinging the management IP.
    Navigate to: Inventory > [Select Device] > Management IP
    
-   # Check Auto VPN status in Dashboard
+   - Check Auto VPN status in Dashboard
    Navigate to: Security & SD-WAN > Monitor > VPN status
    
-   # Validate DHCP leases in central server
+   - Validate DHCP leases in central server
    Check DHCP server for all active device leases
    
-   # Device-specific validation
-   # Switches: Check port status and VLAN assignments
-   # APs: Verify wireless network broadcasting
-   # Cameras: Confirm video streaming functionality
-   # Sensors: Check environmental data reporting
+   - Device-specific validation
+   - Switches: Check port status and VLAN assignments
+   - APs: Verify wireless network broadcasting
+   - Cameras: Confirm video streaming functionality
+   - Sensors: Check environmental data reporting
    This assumes that all additional configuration has been completed.
    ```
 
