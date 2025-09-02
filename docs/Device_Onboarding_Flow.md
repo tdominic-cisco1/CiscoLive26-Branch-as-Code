@@ -67,7 +67,7 @@ Connected Devices:
 2. **IP Address Assignment**
    - Central DHCP server (in DC) assigns management IP to device
    - DHCP reservation based on device MAC address
-   - Device maintains connectivity to Dashboard via VLAN 2. Note although DHC address is obtained from central DHCP server, the route to dashboard can either be via the Auto-VPN or via local breakout of the MX internet interface.
+   - Device maintains connectivity to Dashboard via VLAN 2. Note although DHCP address is obtained from central DHCP server, the route to dashboard can either be via the Auto-VPN or via local breakout of the MX internet interface.
 
 3. **Operational State**
    - Device management now operates exclusively on VLAN 2
