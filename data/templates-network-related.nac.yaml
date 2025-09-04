@@ -504,7 +504,7 @@ meraki:
                         - tags:
                           - ${ap-tag2}
                           vlan_id: ${ap-tag1-vlan-id}
-                      schedules:
+                      unavailability_schedules:
                         enabled: ${data_ssid_schedules_enabled}
                         ranges:
                           - start_day: Sunday
@@ -544,7 +544,7 @@ meraki:
                         - tags:
                           - ${ap-tag2}
                           vlan_id: ${ap-tag1-vlan-id}
-                      schedules:
+                      unavailability_schedules:
                         enabled: ${voice_ssid_schedules_enabled}
                         ranges:
                           - start_day: Sunday
@@ -590,7 +590,7 @@ meraki:
                         splash_timeout: 1440
                         use_redirect_url: false
                         use_splash_url: false
-                      schedules:
+                      unavailability_schedules:
                         enabled: ${guest_ssid_schedules_enabled}
                         ranges:
                           - start_day: Sunday
