@@ -3,6 +3,7 @@
 # Generated on: 2025-03-18 10:53:41
 ---
 meraki: include('meraki')
+defaults: any(required=False)
 ---
 meraki:
   domains: list(include('domains'), required=False)
