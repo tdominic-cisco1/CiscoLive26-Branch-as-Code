@@ -351,7 +351,6 @@ networks:
   tags: list(str(min=1, max=255, required=False), required=False)
   enrollment_string: str(min=1, max=1024, required=False)
   notes: str(min=1, max=1024, required=False)
-  devices_claim: list(any(str(matches='^[A-Z0-9]{4}-[A-Z0-9]{4}-[A-Z0-9]{4}$'), str(min=1,max=127), required=False), required=False)
   product_types: list(enum('appliance', 'camera', 'cellularGateway', 'secureConnect', 'sensor', 'switch', 'systemsManager', 'wireless', 'wirelessController'), required=False)
   templates: list(str(min=1, max=127), required=False)
   variables: map(key=str(), required=False)
