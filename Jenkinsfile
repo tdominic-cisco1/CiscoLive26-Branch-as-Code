@@ -144,10 +144,12 @@ pipeline {
                 stage('Idempotency') {
                     steps {
                         script {
-                            sh "terraform init -input=false"
-                            sh "terraform plan -input=false -out=idempotency.tfplan -detailed-exitcode || exit_code=$?"
-                            sh "terraform show -no-color idempotency.tfplan > idempotency_plan.txt"
                             sh """
+                                terraform init -input=false
+                                exit_code=0
+                                terraform plan -input=false -out=idempotency.tfplan -detailed-exitcode || exit_code=\$?
+                                terraform show -no-color idempotency.tfplan > idempotency_plan.txt
+                                
                                 if [ "\$exit_code" -eq 2 ]; then
                                     echo "❌ Terraform plan detected changes! Idempotency test failed."
                                     echo "🗜️ Showing plan output:"
