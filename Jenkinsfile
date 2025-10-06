@@ -3,6 +3,8 @@ pipeline {
         docker {
             image 'danischm/nac:0.1.5-beta0'
             args '-v /var/run/docker.sock:/var/run/docker.sock' // If you need Docker in Docker
+            label 'digidev'
+            args '-u root'
         }
     }
 
