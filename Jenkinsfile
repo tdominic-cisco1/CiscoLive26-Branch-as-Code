@@ -13,6 +13,11 @@ pipeline {
         Switch1 = credentials('SWITCH1_SERIAL')
         Switch2 = credentials('SWITCH2_SERIAL')
         org_name = 'CX Meraki Lab'
+        domain = 'EMEA'
+        org = 'netascode'
+        org_admin = 'netascode-admin'
+        org_admin_email = 'admin-branch@netascode.cisco.com'
+        network_name = 'Unified Branch 2'
         MERAKI_API_KEY_BRANCH = credentials('MERAKI_API_KEY_BRANCH')
         DD_GITHUB_TOKEN = credentials('DD_GITHUB_TOKEN')
         DD_INTERNAL_GITHUB_TOKEN = credentials('DD_INTERNAL_GITHUB_TOKEN')
