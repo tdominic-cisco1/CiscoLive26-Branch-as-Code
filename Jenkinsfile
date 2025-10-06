@@ -12,6 +12,7 @@ pipeline {
         AP2 = credentials('AP2_SERIAL')
         Switch1 = credentials('SWITCH1_SERIAL')
         Switch2 = credentials('SWITCH2_SERIAL')
+        org_name = 'CX Meraki Lab'
         MERAKI_API_KEY_BRANCH = credentials('MERAKI_API_KEY_BRANCH')
         DD_GITHUB_TOKEN = credentials('DD_GITHUB_TOKEN')
         DD_INTERNAL_GITHUB_TOKEN = credentials('DD_INTERNAL_GITHUB_TOKEN')
