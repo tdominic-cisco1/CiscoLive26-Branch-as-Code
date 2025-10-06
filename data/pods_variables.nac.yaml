@@ -125,20 +125,22 @@ meraki:
             #  - static_route2_subnet
             #  - static_route2_gw
             #
-            - name: Unified Branch 1
+            - name: Unified Branch 2
               templates: [product_types, snmp, syslog, network_settings, nw_switch, sb112, wireless, app_settings, app_spoke,  app_vlans, app_fw, app_ts,app_content, app_intrusion, app_mal, tfsteering, app_static_routes, appl_comonitoring]
               variables:
                 snmp_username: user1
                 syslog_server: 3.4.5.6
                 local_status_page_username: admin
-                appliance-01: Branch1-appliance-01
-                switch-01: Branch1-Cat9300-01
-                ap-01: Branch1-ap-01
-                ap-02: Branch1-ap-02
-                appliance-01-serial: ABCD-EFGH-IJKL
-                switch-01-serial: ABCD-EFGH-IJKL
-                ap-01-serial: ABCD-EFGH-IJKL
-                ap-02-serial: ABCD-EFGH-IJKL
+                appliance-01: Branch2-appliance-01
+                switch-01: Branch2-Cat9300-01
+                switch-02: Branch2-Cat9300-01
+                ap-01: Branch2-ap-01
+                ap-02: Branch2-ap-02
+                appliance-01-serial: !env Appliance
+                switch-01-serial: !env Switch1
+                switch-02-serial: !env Switch2
+                ap-01-serial: !env AP
+                ap-02-serial: !env AP2
                 lat: 37.41809510000001
                 lng: -122.098531
                 address: Wake Forest, N.C.

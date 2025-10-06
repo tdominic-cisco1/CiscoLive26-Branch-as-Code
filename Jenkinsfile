@@ -9,11 +9,11 @@ pipeline {
     }
 
     environment {
-        Appliance = credentials('APPLIANCE_SERIAL')
-        AP = credentials('AP_SERIAL')
-        AP2 = credentials('AP2_SERIAL')
-        Switch1 = credentials('SWITCH1_SERIAL')
-        Switch2 = credentials('SWITCH2_SERIAL')
+        Appliance = credentials('Appliance')
+        AP = credentials('AP')
+        AP2 = credentials('AP2')
+        Switch1 = credentials('Switch1')
+        Switch2 = credentials('Switch2')
         org_name = 'CX Meraki Lab'
         domain = 'EMEA'
         org = 'netascode'
