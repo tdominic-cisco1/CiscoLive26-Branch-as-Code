@@ -21,8 +21,6 @@ pipeline {
         org_admin_email = 'admin-branch@netascode.cisco.com'
         network_name = 'Unified Branch 2'
         MERAKI_API_KEY_BRANCH = credentials('MERAKI_API_KEY_BRANCH')
-        DD_GITHUB_TOKEN = credentials('DD_GITHUB_TOKEN')
-        DD_INTERNAL_GITHUB_TOKEN = credentials('DD_INTERNAL_GITHUB_TOKEN')
         WEBEX_TOKEN = credentials('WEBEX_TOKEN')
         WEBEX_ROOM_ID = 'Y2lzY29zcGFyazovL3VzL1JPT00vNTFmMGNmODAtYjI0My0xMWU5LTljZjUtNWY0NGQ2ZTlmYWY0'
         GIT_COMMIT_MESSAGE = sh(script: 'git config --global --add safe.directory "*" && git log -1 --pretty=%B ${GIT_COMMIT}', returnStdout: true).trim()
