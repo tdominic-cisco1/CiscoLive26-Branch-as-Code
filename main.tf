@@ -19,6 +19,6 @@ variable "meraki_api_key" {
 }
 
 module "meraki" {
-  source   source           = "github.com/netascode/terraform-meraki-nac-meraki?ref=managed_networks"        = "github.com/netascode/terraform-meraki-nac-meraki?ref=managed_networks"
+  source            = "github.com/netascode/terraform-meraki-nac-meraki?ref=managed_networks"
   yaml_directories = ["data/"]
 }
