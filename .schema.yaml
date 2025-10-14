@@ -381,6 +381,7 @@ networks:
   webhooks_payload_templates: list(include('networks_webhooks_payload_templates'),required=False)
   wireless: include('networks_wireless',required=False)
   devices: list(include('devices'),required=False)
+  managed: bool(required=False)
 networks_alerts_settings:
   default_destinations: include('networks_alerts_settings_default_destinations', required=False)
   alerts: list(include('networks_alerts_settings_alerts'), required=False)
