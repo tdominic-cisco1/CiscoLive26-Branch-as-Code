@@ -18,6 +18,8 @@ tramp
 clean_org.py
 pipe.sh
 validate_templates.py
+copy_robot_tests.sh
+set_env_vars.sh
 .terraform*
 terraform*
 workspaces/merged_configuration.nac.yaml

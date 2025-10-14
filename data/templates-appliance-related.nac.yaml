@@ -94,7 +94,11 @@ meraki:
       - name: app_ports
         appliance:
           ports:
-            - port_id: 5
+            - port_id_ranges:
+                          - from: 5
+                            to: 6
+                          - from: 13
+                            to: 14
               enabled: true
               type: trunk
               allowed_vlans: "1,10,20,30"
@@ -137,7 +141,6 @@ meraki:
       #      
       - name: app_vlans
         appliance:
-          vlans_settings: true
           vlans:
             - vlan_id: 10
               name: "Data"
@@ -382,9 +385,9 @@ meraki:
                         wan2:
                             limit_up: 700000
                             limit_down: 700000
-                        # cellular:
-                        #     limit_up: 0
-                        #     limit_down: 0
+                        cellular:
+                            limit_up: 0
+                            limit_down: 0
                     uplink_selection:
                         default_uplink: wan1
                         active_active_auto_vpn: true
@@ -422,15 +425,15 @@ meraki:
                             - type: application
                               value:
                                 id: meraki:layer7/application/375
-                            # - type: "custom"
-                            #   value:
-                            #     protocol: any
-                            #     source:
-                            #         port: any
-                            #         cidr: any
-                            #     destination:
-                            #         port: any
-                            #         cidr: any
+                            - type: "custom"
+                              value:
+                                protocol: any
+                                source:
+                                    port: any
+                                    cidr: any
+                                destination:
+                                    port: any
+                                    cidr: any
                           fail_over_criterion: poorPerformance
                           performance_class:
                             type: builtin
@@ -441,15 +444,15 @@ meraki:
                             - type: application
                               value:
                                 id: meraki:layer7/application/4
-                            # - type: "custom"
-                            #   value:
-                            #     protocol: any
-                            #     source:
-                            #         port: any
-                            #         cidr: any
-                            #     destination:
-                            #         port: any
-                            #         cidr: any
+                            - type: "custom"
+                              value:
+                                protocol: any
+                                source:
+                                    port: any
+                                    cidr: any
+                                destination:
+                                    port: any
+                                    cidr: any
                           fail_over_criterion: poorPerformance
                           performance_class:
                             type: builtin
@@ -581,7 +584,6 @@ meraki:
               performance_class:
                 type: builtin
                 builtin_performance_class_name: VoIP
-                custom_performance_class_id: "123456"
             - name: policy 2
               traffic_filters:
                 - type: majorApplication
@@ -600,7 +602,6 @@ meraki:
               performance_class:
                 type: builtin
                 builtin_performance_class_name: VoIP
-                custom_performance_class_id: "123456"
       #
       # The below code does the following:
       #

@@ -24,28 +24,28 @@
 meraki:
   template:
     networks:
-       - name: hub
-         devices:
-          - name: ${appliance-01}
-            serial: ${appliance-01-serial}
-            tags:
-              - test
-            lat: ${lat}
-            lng: ${lng}
-            address: ${address}
-            notes: Small Branch Notes Appliance
-            appliance:
-              uplinks_settings:
-                wan1:
-                  enabled: true
-                  svis:
-                    ipv4:
-                      assignment_mode: dynamic
-                wan2:
-                  enabled: true
-                  svis:
-                    ipv4:
-                      assignment_mode: dynamic       
+      #  - name: hub
+      #    devices:
+      #     - name: ${appliance-01}
+      #       serial: ${appliance-01-serial}
+      #       tags:
+      #         - test
+      #       lat: ${lat}
+      #       lng: ${lng}
+      #       address: ${address}
+      #       notes: Small Branch Notes Appliance
+      #       appliance:
+      #         uplinks_settings:
+      #           wan1:
+      #             enabled: true
+      #             svis:
+      #               ipv4:
+      #                 assignment_mode: dynamic
+                # wan2:
+                #   enabled: true
+                #   svis:
+                #     ipv4:
+                #       assignment_mode: dynamic       
        # 
        # The below code does the following:
        #
@@ -88,11 +88,11 @@ meraki:
                   svis:
                     ipv4:
                       assignment_mode: dynamic
-                wan2:
-                  enabled: true
-                  svis:
-                    ipv4:
-                      assignment_mode: dynamic
+                # wan2:
+                #   enabled: true
+                #   svis:
+                #     ipv4:
+                #       assignment_mode: dynamic
           # 
           # The below code does the following:
           #
@@ -131,12 +131,16 @@ meraki:
             notes: Small Branch Notes Switch
             switch:
               ports:
-              - port_ids: 1-13
+              - port_id_ranges:
+                - from: 1
+                  to: 13
                 name: trunk port to router and AP
                 type: trunk
                 allowed_vlans: 1-100
                 port_schedule_name: "Weekend Only Port Schedule"
-              - port_ids: 14-24
+              - port_id_ranges:
+                - from: 14
+                  to: 24  
                 name: User Port
                 tags:
                   - tag1
@@ -149,6 +153,38 @@ meraki:
                 link_negotiation: Auto negotiate
                 port_schedule_name: "Weekend Only Port Schedule"
                 storm_control: true
+          - name: ${switch-02}
+            serial: ${switch-02-serial}
+            tags:
+              - test
+            lat: ${lat}
+            lng: ${lng}
+            address: ${address}
+            notes: Small Branch Notes Switch
+            switch:
+              ports:
+              - port_id_ranges:
+                - from: 1
+                  to: 13
+                name: trunk port to router and AP
+                type: trunk
+                allowed_vlans: 1-100
+                port_schedule_name: "Weekend Only Port Schedule"
+              - port_id_ranges:
+                - from: 14
+                  to: 24
+                name: User Port
+                tags:
+                  - tag1
+                enabled: true
+                type: access
+                vlan: 1
+                voice_vlan: 30
+                isolation: true
+                stp_guard: bpdu guard
+                link_negotiation: Auto negotiate
+                port_schedule_name: "Weekend Only Port Schedule"
+                storm_control: true       
           # 
           # The below code does the following:
           #
