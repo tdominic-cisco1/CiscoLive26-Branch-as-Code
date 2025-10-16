@@ -2,7 +2,7 @@
 #
 # This YAML file defines an organization named
 # "CX Meraki Lab".  It further defines/creates a
-# network named "Unified Branch 1", representing a 
+# network named "Unified Branch 1", representing a
 # single small branch, under the organization:
 #
 # For the network created, it assigns values to variables
@@ -16,7 +16,7 @@
 # Note that these templates are not related to templates
 # configured within the Cisco (formerly Meraki) dashboard.
 #
-# Finally, for the network created, it assigns values 
+# Finally, for the network created, it assigns values
 # to the variables which were defined within the template
 # definitions in the YAML files.
 #
@@ -26,23 +26,49 @@ meraki:
       administrator:
         name: admin
       organizations:
-        # 
+        #
         # The below code does the following:
         #
-        # Defines / creates an organization named with 
-        # hardcoded name of "CX Meraki Lab", along with 
+        # Defines / creates an organization named with
+        # hardcoded name of "CX Meraki Lab", along with
         # a single branch network.
         #
         - name: !env org_name
           managed: false
           networks:
-            # 
+            #
             # The below code does the following:
             #
             # Defines/creates the spoke network named "Unified Branch 1".
             #
+            # =====================================================================
+            # HOW TO USE THESE TEMPLATES
+            # =====================================================================
+            #
+            # 1. SELECT A TEMPLATE:
+            #    Choose the appropriate template from templates-xxx-related.nac.yaml
+            #    based on your configuration needs.
+            #
+            # 2. REFERENCE THE TEMPLATE:
+            #    In your network configuration, reference the template name:
+            #    networks:
+            #      - name: "Your-Network"
+            #        templates:
+            #          - name: wan_dhcp_dhcp  # Or whichever template you need
+            #
+            # 3. DEFINE VARIABLES:
+            #    Create a pod with the necessary variables as shown in these examples
+            #    Only include the variables required by your selected template
+            #
+            # 4. APPLY CONFIGURATION:
+            #    The terraform provider will merge the template with your variables
+            #    to create the final configuration
+            #
+            # =====================================================================
+            # VARIABLES AND TEMPLATES USED
             # Assigns the following templates from the associated YAML
             # files as follows:
+            # =====================================================================
             #
             #  From templates-appliance-related.nac.yaml
             #  - app_settings
@@ -67,7 +93,7 @@ meraki:
             #  - nw_switch
             #  - wireless
             #
-            # Assigns values to the variables defined within the 
+            # Assigns values to the variables defined within the
             # associated templates as follows:
             #
             #  From snmp
@@ -92,6 +118,46 @@ meraki:
             #  - lng
             #  - address
             #
+            # ------------------------------------------------------------------
+            #  From wan-uplinks templates:
+            #
+            #  APPLIANCE:
+            #  - appliance_01_serial: String - Device serial number (format: QXXX-XXXX-XXXX)
+            #  - appliance_01_name: String - Descriptive device name
+            #
+            #  WAN1 CONFIGURATION:
+            #  - wan1_enabled: Boolean - Enable/disable WAN1 (default: true)
+            #  - wan1_vlan_enabled: Boolean - Enable VLAN tagging (default: false)
+            #  - wan1_vlan_id: Integer - VLAN ID (1-4094)
+            #  - wan1_pppoe_enabled: Boolean - Enable PPPoE (default: false)
+            #  - wan1_pppoe_auth_enabled: Boolean - Enable PPPoE authentication (default: true)
+            #  - wan1_pppoe_username: String - PPPoE username
+            #  - wan1_pppoe_password: String - PPPoE password (5-64 characters)
+            #  - wan1_ipv4_mode: String - "dynamic" or "static"
+            #  - wan1_ipv4_address: String - IPv4 address with CIDR (e.g., "192.168.1.10/24")
+            #  - wan1_ipv4_gateway: String - IPv4 gateway address
+            #  - wan1_ipv4_dns: List - DNS servers (e.g., ["8.8.8.8", "8.8.4.4"])
+            #  - wan1_ipv6_address: String - IPv6 address with prefix (e.g., "2001:db8::10/64")
+            #  - wan1_ipv6_gateway: String - IPv6 gateway address
+            #  - wan1_ipv6_dns: List - IPv6 DNS servers
+            #
+            #  WAN2 CONFIGURATION:
+            #  - wan2_enabled: Boolean - Enable/disable WAN2 (default: true)
+            #  - wan2_vlan_enabled: Boolean - Enable VLAN tagging (default: false)
+            #  - wan2_vlan_id: Integer - VLAN ID (1-4094)
+            #  - wan2_pppoe_enabled: Boolean - Enable PPPoE (default: false)
+            #  - wan2_pppoe_auth_enabled: Boolean - Enable PPPoE authentication (default: true)
+            #  - wan2_pppoe_username: String - PPPoE username
+            #  - wan2_pppoe_password: String - PPPoE password (5-64 characters)
+            #  - wan2_ipv4_mode: String - "dynamic" or "static"
+            #  - wan2_ipv4_address: String - IPv4 address with CIDR
+            #  - wan2_ipv4_gateway: String - IPv4 gateway address
+            #  - wan2_ipv4_dns: List - DNS servers
+            #  - wan2_ipv6_address: String - IPv6 address with prefix
+            #  - wan2_ipv6_gateway: String - IPv6 gateway address
+            #  - wan2_ipv6_dns: List - IPv6 DNS servers
+            #
+            # ------------------------------------------------------------------
             #  From app_spoke & app_vlans
             #  - vlan10_subnet
             #  - vlan20_subnet
@@ -131,31 +197,34 @@ meraki:
             #  - voice_vlan_group_policy
             #  - default-vlan-id-data
             #  - default-vlan-id-voice
-            # 
+            #
             #  From app_static_routes
             #  - static_route1_subnet
             #  - static_route1_gw
             #  - static_route2_subnet
             #  - static_route2_gw
             #
+            #
             - name: Unified Branch 2
-              templates: [product_types, snmp, syslog, network_settings, nw_switch, sb112, wireless, app_settings, app_spoke,  app_vlans, app_fw, app_ts,app_content, app_intrusion, app_mal, tfsteering, app_static_routes, appl_comonitoring, group_policies]
+              templates: [product_types, snmp, syslog, network_settings, nw_switch, sb112, wan_dhcp_dhcp, wireless, app_settings, app_spoke,  app_vlans, app_fw, app_ts, app_content, app_intrusion, app_mal, tfsteering, app_static_routes, group_policies]
               variables:
                 snmp_username: user1
                 syslog_server: 3.4.5.6
                 local_status_page_username: admin
-                appliance-01: Branch2-appliance-01
+                appliance_01_name: Branch2-appliance-01
                 switch-01: Branch2-Cat9300-01
                 switch-02: Branch2-Cat9300-02
                 ap-01: Branch2-ap-01
                 ap-02: Branch2-ap-02
-                appliance-01-serial: !env Appliance
+                appliance_01_serial: !env Appliance
                 switch-01-serial: !env Switch1
                 switch-02-serial: !env Switch2
                 ap-01-serial: !env AP
                 ap-02-serial: !env AP2
                 lat: 37.41809510000001
                 lng: -122.098531
+                wan1_enabled: true
+                wan2_enabled: true
                 address: Wake Forest, N.C.
                 vlan10_subnet: 10.2.10.0/24
                 vlan10_appliance_ip: 10.2.10.1
@@ -201,6 +270,12 @@ meraki:
                 static_route2_gw: 10.2.20.2
                 # static_route2_enabled: true
                 splash_reply_to_email_address: example@example.com
+                wan_limit_down: 2000 ## JMB to  confirm the value
+                wan_limit_up: 2000  ## JMB to confirm the value
+                wan1_limit_down: 1000 ## JMB to  confirm the value
+                wan1_limit_up: 1000 ## JMB to  confirm the value
+                wan2_limit_down: 1000 ## JMB to  confirm the value
+                wan2_limit_up: 1000 ## JMB to  confirm the value
 
             # The below code does the following:
             #
