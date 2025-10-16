@@ -147,6 +147,12 @@ pipeline {
                 script {
                     sh "terraform init -input=false"
                     sh "terraform apply -input=false -auto-approve plan.tfplan"
+                    
+                    // Archive the terraform state for potential cleanup
+                    archiveArtifacts artifacts: 'terraform.tfstate, .terraform.lock.hcl', allowEmptyArchive: true
+                    
+                    // Store terraform state as a stash for cleanup
+                    stash includes: 'terraform.tfstate, .terraform.lock.hcl, .terraform/**/*', name: 'terraformState'
                 }
             }
         }
@@ -210,11 +216,21 @@ pipeline {
             echo '🧹 Running terraform destroy to clean up resources...'
             script {
                 try {
-                    sh "terraform init -input=false"
-                    sh "terraform destroy -auto-approve"
+                    // Restore terraform state from stash to handle ephemeral containers
+                    unstash 'terraformState'
+                    
+                    echo "Current working directory: ${pwd()}"
+                    sh "ls -la terraform.tfstate || echo 'No terraform.tfstate found'"
+                    sh "ls -la .terraform/ || echo 'No .terraform directory found'"
+                    
+                    // Set the same environment variable used during apply
+                    withEnv(["TF_VAR_meraki_api_key=${MERAKI_API_KEY_BRANCH}"]) {
+                        sh "terraform init -input=false"
+                        sh "terraform destroy -auto-approve"
+                    }
                 } catch (Exception e) {
                     echo "⚠️ Terraform destroy failed: ${e.getMessage()}"
-                    echo "Attempting to clean up any remaining resources..."
+                    echo "This may be due to ephemeral containers. State archived for manual cleanup if needed."
                 }
             }
             cleanWs()
@@ -223,11 +239,21 @@ pipeline {
             script {
                 echo "❌ Pipeline did not succeed. Sending notification and cleaning up..."
                 try {
-                    sh "terraform init -input=false"
-                    sh "terraform destroy -auto-approve"
+                    // Restore terraform state from stash to handle ephemeral containers
+                    unstash 'terraformState'
+                    
+                    echo "Current working directory: ${pwd()}"
+                    sh "ls -la terraform.tfstate || echo 'No terraform.tfstate found'"
+                    sh "ls -la .terraform/ || echo 'No .terraform directory found'"
+                    
+                    // Set the same environment variable used during apply
+                    withEnv(["TF_VAR_meraki_api_key=${MERAKI_API_KEY_BRANCH}"]) {
+                        sh "terraform init -input=false"
+                        sh "terraform destroy -auto-approve"
+                    }
                 } catch (Exception e) {
                     echo "⚠️ Terraform destroy failed: ${e.getMessage()}"
-                    echo "Pipeline failed and cleanup also failed. Manual cleanup may be required."
+                    echo "Pipeline failed and cleanup also failed. State archived for manual cleanup."
                 }
                 cleanWs()
             }
