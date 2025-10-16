@@ -205,14 +205,30 @@ pipeline {
     post {
         success {
             echo '✅ Pipeline succeeded. Sending notification...'
+            echo '⏳ Waiting 3 minutes before cleanup to allow review of successful deployment...'
+            sleep 180
             echo '🧹 Running terraform destroy to clean up resources...'
-            sh "terraform destroy -auto-approve"
+            script {
+                try {
+                    sh "terraform init -input=false"
+                    sh "terraform destroy -auto-approve"
+                } catch (Exception e) {
+                    echo "⚠️ Terraform destroy failed: ${e.getMessage()}"
+                    echo "Attempting to clean up any remaining resources..."
+                }
+            }
             cleanWs()
         }
         unsuccessful {
             script {
                 echo "❌ Pipeline did not succeed. Sending notification and cleaning up..."
-                sh "terraform destroy -auto-approve"
+                try {
+                    sh "terraform init -input=false"
+                    sh "terraform destroy -auto-approve"
+                } catch (Exception e) {
+                    echo "⚠️ Terraform destroy failed: ${e.getMessage()}"
+                    echo "Pipeline failed and cleanup also failed. Manual cleanup may be required."
+                }
                 cleanWs()
             }
         }
