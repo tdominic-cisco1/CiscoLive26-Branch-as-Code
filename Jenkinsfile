@@ -27,6 +27,8 @@ pipeline {
         v3_auth_pass = 'Cisco12345'
         v3_priv_pass = 'Cisco12345'
         local_status_page_password = 'Cisco!12345C60972A'
+        radius_accounting_server1_secret = 'Cisco12345!'
+        radius_server1_secret = 'Cisco12345!'
         snmp_passphrase = 'Cisco12345'
         MERAKI_API_KEY_BRANCH = credentials('MERAKI_API_KEY_BRANCH')
         MERAKI_API_KEY = credentials('MERAKI_API_KEY_BRANCH')
