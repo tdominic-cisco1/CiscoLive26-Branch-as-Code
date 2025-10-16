@@ -205,6 +205,8 @@ pipeline {
     post {
         success {
             echo '✅ Pipeline succeeded. Sending notification...'
+            echo '🧹 Running terraform destroy to clean up resources...'
+            sh "terraform destroy -auto-approve"
             cleanWs()
         }
         unsuccessful {
