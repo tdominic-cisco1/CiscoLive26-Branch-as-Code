@@ -86,24 +86,22 @@ meraki:
             #  - sb112
             #
             #  From templates-network-related.nac.yaml
-            #  - product_types
-            #  - snmp
-            #  - syslog
-            #  - network_settings
-            #  - nw_switch
+            #  - nw_setup
+            #  - nw_management
+            #  - switch
             #  - wireless
             #
             # Assigns values to the variables defined within the
             # associated templates as follows:
             #
-            #  From snmp
-            #  - snmp_username
-            #
-            #  From syslog
+            #  From nw_management
             #  - syslog_server
+            #  - syslog_port
             #
-            #  From network_settings
-            #  - local_status_page_username
+            #  From switch
+            #  - stack_name
+            #  - access_stack_01
+
             #
             #  From sb112
             #  - appliance-01
@@ -206,21 +204,21 @@ meraki:
             #
             #
             - name: Unified Branch 2
-              templates: [product_types, snmp, syslog, network_settings, nw_switch, sb112, wan_dhcp_dhcp, wireless, app_settings, app_spoke,  app_vlans, app_fw, app_ts, app_content, app_intrusion, app_mal, tfsteering, app_static_routes, group_policies]
+              templates: [nw_setup, nw_management, switch, sb112, wireless, app_settings, app_spoke,  app_vlans, app_fw, app_ts,app_content, app_intrusion, app_mal, tfsteering, app_static_routes, appl_comonitoring, group_policies]
               variables:
-                snmp_username: user1
                 syslog_server: 3.4.5.6
-                local_status_page_username: admin
-                appliance_01_name: Branch2-appliance-01
-                switch-01: Branch2-Cat9300-01
-                switch-02: Branch2-Cat9300-02
-                ap-01: Branch2-ap-01
-                ap-02: Branch2-ap-02
+                syslog_port: 514
+                appliance_01: Branch2-appliance-01
+                access_switch_01: Branch2-Cat9300-01
+                access_switch_02: Branch2-Cat9300-02
+                access_stack_01: Access-Stack-01
+                ap_01: Branch2-ap-01
+                ap_02: Branch2-ap-02
                 appliance_01_serial: !env Appliance
-                switch-01-serial: !env Switch1
-                switch-02-serial: !env Switch2
-                ap-01-serial: !env AP
-                ap-02-serial: !env AP2
+                access_switch_01_serial: !env Switch1
+                access_switch_02_serial: !env Switch2
+                ap_01_serial: !env AP
+                ap_02_serial: !env AP2
                 lat: 37.41809510000001
                 lng: -122.098531
                 wan1_enabled: true
@@ -238,6 +236,8 @@ meraki:
                 vlan30_appliance_ip: 10.2.30.1
                 vlan30_dhcp_start: 10.2.30.40
                 vlan30_dhcp_end: 10.2.30.50
+                vlan999_appliance_ip: 10.2.255.1
+                vlan999_subnet: 10.2.255.0/24
                 hub_network_name: Unified Hub
                 data_wireless_ssid_name: Data
                 default-vlan-id-data: 10
@@ -258,11 +258,9 @@ meraki:
                 radius_accounting_server1_host: 172.16.2.1
                 radius_accounting_server1_port: 1813
                 radius_accounting_server2_host: 172.16.2.2
-                radius_accounting_server2_port: 1813
                 radius_server1_host: 172.16.2.1
                 radius_server1_port: 1812
                 radius_server2_host: 172.16.2.2
-                radius_server2_port: 1812
                 static_route1_subnet: 10.101.10.0/24
                 static_route1_gw: 10.2.10.2
                 # static_route1_enabled: true
@@ -270,6 +268,9 @@ meraki:
                 static_route2_gw: 10.2.20.2
                 # static_route2_enabled: true
                 splash_reply_to_email_address: example@example.com
+                switch_mtu_size: 9176
+                time_zone: America/New_York
+                network_notes: This is a small branch network created via Netascode.
                 wan_limit_down: 2000 ## JMB to  confirm the value
                 wan_limit_up: 2000  ## JMB to confirm the value
                 wan1_limit_down: 1000 ## JMB to  confirm the value

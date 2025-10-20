@@ -1,103 +1,73 @@
-# The below code does the following:
+# This template defines comprehensive network configuration templates for Meraki infrastructure.
+# Templates are applied at the network/site level and configure device behaviors across the deployment.
 #
-# This YAML file defines the following network related templates: 
-#
-# - product_types
-# - network_settings
-# - snmp
-# - syslog
-# - nw_switch
-# - wireless
-#
-# Each template defines services configuration which is
-# applicable to devices within the network / site to which 
-# the template is applied.
-#
-# Note that these templates are not related to templates
-# configured within the Cisco (formerly Meraki) dashboard.
+# Note: These are NetasCode templates for infrastructure-as-code, not Meraki Dashboard templates.
+# Variables use ${variable_name} syntax and sensitive data uses !env for environment variables.
+# 
+#Last updated: 2025-10-20
 #
 meraki:
   template:
     networks:
+      # Template: nw_setup
+      # Purpose: Defines fundamental network configuration including product types and elements
+      # for site creation, such as timezones and descriptions.
       # 
-      # The below code does the following:
+      # This template establishes the base network configuration by:
+      # - Enabling specific Meraki product types (appliance, switch, wireless, cellularGateway)
+      # - Setting location-specific time zone for accurate logging and scheduling
+      # - Adding operational notes for site-specific requirements or constraints
+      # - Applying metadata tags for categorization, reporting, and search operations
       #
-      # product_types configuration template.
       #
-      # The product_types configuration template defines the 
-      # devices (appliance, switch, wireless, camera, sensor,
-      # cellularGateway) within the network / site to  which
-      # the template is applied.
-      #
-      - name: product_types
+      - name: nw_setup
         product_types:
                 - appliance
                 - switch
                 - wireless
-                - camera
-                - sensor
                 - cellularGateway
-      # 
+        time_zone: ${time_zone}
+        notes: ${network_notes}
+        tags:
+          - small branch
+      #
       # The below code does the following:
+      # 
+      # Configures network-wide management plane settings for monitoring and access control
       #
-      # network_settings configuration template.
+      # This template establishes management configurations:
+      # - Local and remote status page access for troubleshooting the device directly
+      # - SNMPv3 with user-based authentication for secure monitoring of MIBs
+      # - Centralized syslog collection for compliance and troubleshooting
+      # - Named VLAN support for dynamic RADIUS-based VLAN assignment
       #
-      # The network_settings template enables both
-      # the local and remote status pages for devices within
-      # network / site to which the template is applied. 
-      # Additionally, it sets the credentials for access
-      # to the local status page of the devices.  Note: this
-      # configuration is for example only.  As a general 
-      # recommendation - DO NOT hardcode sensitive
-      # information such as credentials within any file which 
-      # is checked into a version control system. 
-      #  
-      - name: network_settings
+      # Security Considerations:
+      # - Credentials use !env to reference environment variables (never hardcode)
+      # - SNMPv3 provides encryption and authentication vs SNMPv2 community strings
+      # - Local status page should use strong credentials and the password is a minimum 12 chars
+      #
+      # Integration Requirements:
+      # - Syslog server must be reachable from management VLAN
+      # - SNMP collector must support SNMPv3 with matching credentials, default encryption is DES
+      # - Named VLANs require coordination with RADIUS server configuration
+      #
+      - name: nw_management
         settings:
           local_status_page_enabled: true
           remote_status_page: true
           secure_port: false
           local_status_page_authentication:
-            username: ${local_status_page_username}
-            password: !env local_status_page_password
-          named_vlans: true  
-      # 
-      # The below code does the following:
-      #
-      # snmp configuration template.
-      #
-      # The snmp template configures SNMPv3 access (username
-      # and password) to devices within the site / netwwork 
-      # to which the template is applied.  This does not 
-      # configure any firewall settings restricting SNMP access,
-      # which may be required based on the security policy of 
-      # the organization.  Note: this configuraiton is for example
-      # only.  As a general recommendation - DO NOT hardcode
-      # sensitive information such as credentials within any file
-      # which is checked into a version control system. 
-      #      
-      - name: snmp
+            username: !env local_page_username
+            password: !env local_page_password
+          named_vlans: true
         snmp:
           access: users
           users:
-            - username: ${snmp_username}
+            - username: !env snmp_username
               passphrase: !env snmp_passphrase
-      # 
-      # The below code does the following:
-      #
-      # syslog configuration template.
-      #
-      # The syslog template configures a single remote
-      # syslog server, defined as a variable.  UDP port 514
-      # is configured as port on which syslog traffic is 
-      # sent.  The configuration enables sending of all 
-      # message categories / roles for all types of devices
-      # in the site / network to which the template is applied.
-      #     
-      - name: syslog
         syslog_servers:
           - host: ${syslog_server}
-            port: 514
+            port: ${syslog_port}
             roles:
               - Switch event log
               - Air Marshal events
@@ -105,55 +75,83 @@ meraki:
               - URLs
               - Wireless event log
               - Appliance event log
-      # 
+      #
       # The below code does the following:
-      #
-      # nw_switch configuration template.
-      #
-      # The nw_switch template configures the following
-      # for the switch within the network to which the
-      # template is applied:
-      #
-      # - Sets the management VLAN to VLAN 1.
-      #
-      # - Sets any secondary power supply to be redundant
-      #   power for the switch only.
-      #
-      # - Enables sampling of clients and traffic on the 
-      #   detected uplink interface.
-      #
-      # - Sets the default MTU size of switch ports to 
-      #   9100 bytes.
-      #
-      # - Sets the DHCP server policy of the switch to
-      #   allow DHCP traffic. 
-      #
-      # - Defines the DSCP to CoS queue mapping assuming
-      #   a 12-class QoS model, using all 8 CoS queues.
-      #
-      # - Defines an example set of QoS classification
-      #   and marking rules for different VLANs on the switch.
       # 
-      # - Restricts broadcast, multicast, and unknown unicast
-      #   traffic to 30% of the available bandwidth of the 
-      #   switch ports (storm control).
+      # Switch configuration including switch heirachy and setup, access control, QoS
+      # and network policies
       #
-      # - Defines an esample port schedule named "Weekend Only
-      #   Port Schedule". Configures ports to which the schedule
-      #   is applied to be available at all hours for all days
-      #   of the week.
-      #   
-      - name: nw_switch
+      # This template configures the complete switching infrastructure:
+      #
+      # Access Policies: - Configures a wired radius policy for authentication endpoints to the wire.
+      #
+      # - 802.1x hybrid authentication with RADIUS for wired network access control
+      # - RADIUS accounting for audit trails and session tracking
+      # - Change of Authorization (CoA) support for dynamic policy updates
+      # - Multi-host mode allowing multiple devices per port
+      # - Voice VLAN domain support for IP phones
+      # - Filter-Id attribute (11) maps to Meraki group policies for policy assignment
+      #
+      # Switch Settings:
+      # - Management VLAN 999 for out-of-band management (migrates from VLAN 1 after onboarding)
+      # - Uplink client sampling for traffic analytics
+      # - Jumbo frame support with MTU configuration configured at 9176
+      # - IGMP snooping for multicast optimization
+      #
+      # Quality of Service:
+      # - 12-class QoS model mapped to 8 CoS queues
+      # - DSCP to CoS mappings following RFC 4594 recommendations
+      # - Per-VLAN QoS rules for traffic classification and marking
+      # - Voice traffic marked as EF (DSCP 46) for priority handling
+      #
+      # Network Protection:
+      # - Storm control limiting broadcast/multicast/unknown unicast to 30%
+      # - Rapid Spanning Tree Protocol (RSTP) with tuned priorities
+      # - Switch stack configuration for redundancy
+      #
+      # Variables:
+      # - ${radius_server1_host/port}: Primary RADIUS server details
+      # - !env radius_server1_secret: RADIUS shared secret (from environment)
+      # - ${radius_accounting_server1_host/port}: RADIUS accounting server
+      # - ${switch_mtu_size}: Maximum transmission unit size (default 9176)
+      # - ${access_stack_01}: Switch stack identifier
+      # - ${access_switch_01/02}: Individual switch serial numbers
+      #
+      #
+      - name: switch
         switch:
+          access_policies:
+            - name: "Wired Access Policy"
+              radius_servers:
+                - host: ${radius_server1_host}
+                  port: ${radius_server1_port}
+                  secret: !env radius_server1_secret
+              radius_accounting_servers:
+                - host: ${radius_accounting_server1_host}
+                  port: ${radius_accounting_server1_port}
+                  secret: !env radius_accounting_server1_secret
+              radius_accounting: true
+              radius_coa_support: true
+              radius_testing: true
+              radius_group_attribute: "11"
+              host_mode: Multi-Host
+              voice_vlan_clients: true
+              access_policy_type: Hybrid authentication
+              radius:
+                re_authentication_interval: 86400
+              dot1x_control_direction: both
+              url_redirect_walled_garden: false
           settings:
-            vlan: 1
+            vlan: 999
             use_combined_power: false
             uplink_client_sampling: true
             mac_blocklist: false
           mtu:
-            default_mtu_size: 9100
-          dhcp_server_policy:
-            default_policy: allow
+            default_mtu_size: ${switch_mtu_size}
+          routing_multicast:
+            default_settings:
+              igmp_snooping: true
+              flood_unknown_multicast_traffic: false
           dscp_to_cos_mappings:
             - cos: 0
               dscp: 8
@@ -228,7 +226,7 @@ meraki:
                 qos_rule_name: Trust_DSCP_Voice_VLAN
               - vlan: 30
                 protocol: ANY
-                dscp: 0
+                dscp: -1
                 qos_rule_name: Remark_Guest_to_Default
               - vlan: 10
                 protocol: UDP
@@ -238,43 +236,23 @@ meraki:
                 qos_rule_name: Voice_to_EF_Data_VLAN
               - vlan: 10
                 protocol: ANY
-                dscp: 0
+                dscp: -1
                 qos_rule_name: Other_to_Default_Data_VLAN
           storm_control:
               broadcast_threshold: 30
               multicast_threshold: 30
               unknown_unicast_threshold: 30
-          port_schedules:
-                  - name: Weekend Only Port Schedule
-                    port_schedule:
-                        friday:
-                            active: true
-                            from: 00:00
-                            to: '24:00'
-                        monday:
-                            active: true
-                            from: 00:00
-                            to: '24:00'
-                        saturday:
-                            active: true
-                            from: 00:00
-                            to: '24:00'
-                        sunday:
-                            active: true
-                            from: 00:00
-                            to: '24:00'
-                        thursday:
-                            active: true
-                            from: 00:00
-                            to: '24:00'
-                        tuesday:
-                            active: true
-                            from: 00:00
-                            to: '24:00'
-                        wednesday:
-                            active: true
-                            from: 00:00
-                            to: '24:00'
+          stp:
+            stp_bridge_priority:
+              - stp_priority: 8192
+                stacks:
+                  - ${access_stack_01}
+            rstp: true
+        switch_stacks:
+          - name: ${access_stack_01}
+            devices:
+              - ${access_switch_01}
+              - ${access_switch_02}
       # 
       # The below code does the following:
       #

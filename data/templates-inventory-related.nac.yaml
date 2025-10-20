@@ -26,8 +26,8 @@ meraki:
     networks:
       #  - name: hub
       #    devices:
-      #     - name: ${appliance-01}
-      #       serial: ${appliance-01-serial}
+      #     - name: ${appliance_01}
+      #       serial: ${appliance_01_serial}
       #       tags:
       #         - test
       #       lat: ${lat}
@@ -68,7 +68,12 @@ meraki:
           # security appliance within the site to which the template
           # is applied.
           #
-          - name: ${appliance_01_name}
+          # Enables both WAN uplinks (WAN 1 and WAN 2) for the security 
+          # appliance and specifies IPv4 dynamic (DHCP) address assignment 
+          # for the security appliance within the site to which the 
+          # template is applied.
+          #
+          - name: ${appliance_01}
             serial: ${appliance_01_serial}
             tags:
               - test
@@ -99,13 +104,9 @@ meraki:
           # Link negotiation (speed and duplex) is explicitely set to auto
           # negotiate.
           #
-          # A port schedule named "Weekend Only Port Schedule" has been
-          # assigned to all switch ports as an example only.  The schedule
-          # itself is defined within the "nw_switch" template found within
-          # the templates-network-related.nac.yaml file.
           #
-          - name: ${switch-01}
-            serial: ${switch-01-serial}
+          - name: ${access_switch_01}
+            serial: ${access_switch_01_serial}
             tags:
               - test
             lat: ${lat}
@@ -117,27 +118,34 @@ meraki:
               - port_id_ranges:
                 - from: 1
                   to: 13
-                name: trunk port to router and AP
+                name: Uplink Trunk Port
+                enabled: true
                 type: trunk
-                allowed_vlans: 1-100
-                port_schedule_name: "Weekend Only Port Schedule"
+                tags:
+                  - uplink
+                  - trunk
+                vlan: 1
+                allowed_vlans: 1,10,20,30,40,50,999
+                link_negotiation: Auto negotiate
+                udld: Alert only
+                storm_control: true
+                rstp: true
               - port_id_ranges:
                 - from: 14
-                  to: 24
-                name: User Port
-                tags:
-                  - tag1
+                  to: 24  
+                name: Access Port
                 enabled: true
                 type: access
-                vlan: 1
+                tags:
+                  - access
+                vlan: 10
                 voice_vlan: 30
-                isolation: true
-                stp_guard: bpdu guard
                 link_negotiation: Auto negotiate
-                port_schedule_name: "Weekend Only Port Schedule"
                 storm_control: true
-          - name: ${switch-02}
-            serial: ${switch-02-serial}
+                rstp: true
+                stp_guard: bpdu guard
+          - name: ${access_switch_02}
+            serial: ${access_switch_02_serial}
             tags:
               - test
             lat: ${lat}
@@ -149,26 +157,33 @@ meraki:
               - port_id_ranges:
                 - from: 1
                   to: 13
-                name: trunk port to router and AP
+                name: Uplink Trunk Port
+                enabled: true
                 type: trunk
-                allowed_vlans: 1-100
-                port_schedule_name: "Weekend Only Port Schedule"
+                tags:
+                  - uplink
+                  - trunk
+                vlan: 1
+                allowed_vlans: 1,10,20,30,40,50,999
+                link_negotiation: Auto negotiate
+                udld: Alert only
+                storm_control: true
+                rstp: true
               - port_id_ranges:
                 - from: 14
-                  to: 24
-                name: User Port
-                tags:
-                  - tag1
+                  to: 24  
+                name: Access Port
                 enabled: true
                 type: access
-                vlan: 1
+                tags:
+                  - access
+                vlan: 10
                 voice_vlan: 30
-                isolation: true
-                stp_guard: bpdu guard
                 link_negotiation: Auto negotiate
-                port_schedule_name: "Weekend Only Port Schedule"
                 storm_control: true
-          #
+                rstp: true
+                stp_guard: bpdu guard      
+          # 
           # The below code does the following:
           #
           # First access point configuration
@@ -177,9 +192,11 @@ meraki:
           # (latitude & longitude), and address variables for the
           # first access point within the site to which the template
           # is applied.
-          #
-          - name: ${ap-01}
-            serial: ${ap-01-serial}
+          #   
+          - name: ${ap_01}
+            serial: ${ap_01_serial}
+            tags:
+              - test
             lat: ${lat}
             lng: ${lng}
             address: ${address}
@@ -193,9 +210,11 @@ meraki:
           # (latitude & longitude), and address variables for the
           # second access point within the site to which the template
           # is applied.
-          #
-          - name: ${ap-02}
-            serial: ${ap-02-serial}
+          #            
+          - name: ${ap_02}
+            serial: ${ap_02_serial}
+            tags:
+              - test
             lat: ${lat}
             lng: ${lng}
             address: ${address}
