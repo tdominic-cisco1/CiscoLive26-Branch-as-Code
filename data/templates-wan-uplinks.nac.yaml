@@ -6,14 +6,16 @@
 #
 meraki:
   template:
-    networks:
+    networks:      
       # =====================================================================
       # WAN UPLINKS TEMPLATES
       # =====================================================================
+      # The below code does the following:
+      #
       # These templates cover multiple possible WAN1 and WAN2 configuration scenarios
       # Each template represents a specific use case
       # =====================================================================
-
+      # 
       # ---------------------------------------------------------------------
       # TEMPLATE 1: WAN1 DHCP, WAN2 DHCP (Most Common - Auto-configuration)
       # ---------------------------------------------------------------------
