@@ -348,7 +348,7 @@ organizations_splash_themes_assets:
 networks:
   name: str(min=1, max=127)
   time_zone: str(min=1, max=127, required=False)
-  tags: list(str(min=1, max=255, required=False), required=False)
+  tags: list(str(min=1, max=255, regex=r'^[A-Za-z0-9._-]+$', required=False), required=False)
   enrollment_string: str(min=1, max=1024, required=False)
   notes: str(min=1, max=1024, required=False)
   product_types: list(enum('appliance', 'camera', 'cellularGateway', 'secureConnect', 'sensor', 'switch', 'systemsManager', 'wireless', 'wirelessController'), required=False)
