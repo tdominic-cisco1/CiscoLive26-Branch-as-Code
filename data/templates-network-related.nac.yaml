@@ -29,7 +29,7 @@ meraki:
         time_zone: ${time_zone}
         notes: ${network_notes}
         tags:
-          - "small branch"
+          - small_branch
       #
       # The below code does the following:
       # 
