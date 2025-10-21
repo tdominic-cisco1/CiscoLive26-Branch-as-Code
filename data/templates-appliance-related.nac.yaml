@@ -282,7 +282,6 @@ meraki:
                         type: ipRange
                         value: "192.168.0.2:80"
       #
-
       #
       # The below code does the following:
       #
@@ -365,69 +364,6 @@ meraki:
                         comment: "Test File 1"
                       - sha256: "abcdef1234567890abcdef1234567890abcdef1234567890abcdef1234567890"
                         comment: "Test File 2"
-      #
-      # The below code does the following:
-      #
-      # Security appliance traffic steering configuration template.
-      #
-      # This template provides an example of how to configure SD-WAN policies for
-      # Internet traffic (SD-Internet).  The SD-Interent function is to steer customer
-      # traffic to SaaS or public cloud-based applications (outside of any transport
-      # tunnel) over the best-performing WAN connection at the time the traffic is forwarded.
-      # The policies are configured as examples only. Network administrators should configure
-      # Internet traffic-steering policies based on the requirements the of their individual
-      # organizations.
-      #
-      # The first policy is a custom policy matching on any TCP traffic from any source
-      # IP address with source port in the range of 1 - 1024, to any destination and any
-      # destination port.  The policy uses the built-in performance class named "VoIP" to
-      # preferred the WAN 1 uplink and failover if the performance is outside the SLA of the
-      # performance class.
-      #
-      # The second policy is a policy in which the major application specified by the ID
-      # "meraki:layer7/application/1" - which happens to be the Office 365 Suite - is
-      # configured to use the built-in performance class named "VoIP" to prefer the WAN 1
-      # uplink and failover if the performance is outside the SLA of the performance class.
-      # (Note that the major application must be specified  by ID currently. Work to translate
-      # the IDs into user-friendly names is ongoing.)
-      #
-      - name: tfsteering
-        appliance:
-          sdwan_internet_policies:
-            - name: policy 1
-              traffic_filters:
-                - type: custom
-                  value:
-                    protocol: "tcp"
-                    source:
-                      port: "1-1024"
-                      cidr: "any"
-                    destination:
-                      port: "any"
-                      cidr: "any"
-              preferred_uplink: "wan1"
-              fail_over_criterion: "poorPerformance"
-              performance_class:
-                type: builtin
-                builtin_performance_class_name: VoIP
-            - name: policy 2
-              traffic_filters:
-                - type: majorApplication
-                  value:
-                    protocol: "udp"
-                    source:
-                      port: "1-1024"
-                      cidr: "any"
-                    destination:
-                      applications:
-                        - id: "meraki:layer7/application/1"
-                          name: "Office 365 Suite"
-                          type: "major"
-              preferred_uplink: "wan1"
-              fail_over_criterion: "poorPerformance"
-              performance_class:
-                type: builtin
-                builtin_performance_class_name: VoIP
       #
       # The below code does the following:
       #
