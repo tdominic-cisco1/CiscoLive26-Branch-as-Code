@@ -29,6 +29,7 @@ pipeline {
         local_status_page_username = 'admin'
         local_page_username = 'admin'
         local_status_page_password = 'Cisco!12345C60972A'
+        local_page_password = 'Cisco!12345C60972A'
         radius_accounting_server1_secret = 'Cisco12345!'
         radius_server1_secret = 'Cisco12345!'
         snmp_username = 'admin'
