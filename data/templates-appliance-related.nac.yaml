@@ -451,9 +451,3 @@ meraki:
             - name: Static Route 02
               subnet: ${static_route2_subnet}
               gateway_ip: ${static_route2_gw}
-      - name: appl_comonitoring
-        appliance:
-          connectivity_monitoring_destinations:
-                  - ip: "1.1.1.1"
-                    description: Cloudflare DNS
-                    default: true

@@ -204,7 +204,7 @@ meraki:
             #
             #
             - name: Unified Branch 2
-              templates: [nw_setup, nw_management, switch, sb112, wireless, app_settings, app_spoke,  app_vlans, app_fw, app_ts,app_content, app_intrusion, app_mal, tfsteering, app_static_routes, appl_comonitoring, group_policies]
+              templates: [nw_setup, nw_management, switch, sb112, wireless, app_settings, app_spoke,  app_vlans, app_fw, app_ts,app_content, app_intrusion, app_mal, tfsteering, app_static_routes, group_policies]
               variables:
                 syslog_server: 3.4.5.6
                 syslog_port: 514
