@@ -1,46 +1,42 @@
-      # The below code does the following:
-      #
-      # Security appliance traffic shaping configuration template.
-      #
-      # This template applies to VPN (tunneled) traffic across the WAN
-      # interfaces of the security appliance.  It consists of the following
-      # 4 sections:
-      #
-      # - global_bandwidth_limits
-      # - custom_performance_classes
-      # - rules
-      # - uplink_bandwidth_limits
-      # - uplink_selection
-      #
-
-      #
-      # The custom_performance_classes section defines an example custom
-      # (non-builtin) performance class named "Radius", and sets the max
-      # latency and max jitter tolerances at 30 milliseconds, and the
-      # max loss percentage at 5% in order for traffic to be within the
-      # SLA of the performance class.  Note that performance classes defined
-      # here can apply to either VPN or non-VPN (Internet) traffic across
-      # WAN uplinks.
-      #
-      # The uplink_bandwidth_limits section sets the uplink and downlink
-      # bandwidth limits for all traffic from all clients on each WAN uplink.
-      # This is essentially equivalent to sub-line rate limiting to the
-      # speed of carrier, even though the physical connection may be 1 Gbps
-      # Ethernet.  The example configuration sets the rate-limit to 700,000 Kbps
-      # (700 Mbps) upstream and downstream for both WAN uplinks.
-      #
-      # Last updated: 2025-10-16
-      #
+# ===============================================================
+# WAN TRAFFIC SHAPPING
+# ===============================================================
+#
+# The below code does the following:
+#
+# Security appliance traffic shaping configuration template.
+#
+# This template applies to VPN (tunneled) traffic across the WAN
+# interfaces of the security appliance.  It consists of the following
+# 4 sections:
+#
+# - global_bandwidth_limits
+# - custom_performance_classes
+# - rules
+# - uplink_bandwidth_limits
+# - uplink_selection
+#
+# The custom_performance_classes section defines an example custom
+# (non-builtin) performance class named "Radius", and sets the max
+# latency and max jitter tolerances at 30 milliseconds, and the
+# max loss percentage at 5% in order for traffic to be within the
+# SLA of the performance class.  Note that performance classes defined
+# here can apply to either VPN or non-VPN (Internet) traffic across
+# WAN uplinks.
+#
+# The uplink_bandwidth_limits section sets the uplink and downlink
+# bandwidth limits for all traffic from all clients on each WAN uplink.
+# This is essentially equivalent to sub-line rate limiting to the
+# speed of carrier, even though the physical connection may be 1 Gbps
+# Ethernet.  The example configuration sets the rate-limit to 700,000 Kbps
+# (700 Mbps) upstream and downstream for both WAN uplinks.
+#
 meraki:
   template:
     networks:
       - name: app_ts
         appliance:
-          #
-          # ===============================================================
-          # 1. TRAFFIC SHAPPING
-          # ===============================================================
-          #
+
             traffic_shaping:
                     #
                     #  ==============================================================
@@ -139,7 +135,7 @@ meraki:
                         load_balancing: true
                         failover_and_failback_immediate: true
                         #
-                        #  ==============================================================
+                        # ==============================================================
                         # Non-VPN (Internet) traffic uplink preferences
                         #
                         # See note below about using either wan_traffic_uplink_preferences
@@ -216,99 +212,3 @@ meraki:
                           performance_class:
                             type: builtin
                             builtin_performance_class_name: VoIP
-          #
-          # ===============================================================
-          # 2. SD-WAN INTERNET TRAFFIC POLICIES
-          # ===============================================================
-          #
-          # Don't use wan_traffic_uplink_preferences together with networks[].appliance.sdwan_internet_policies:
-          # the latter is a strictly better version of the former, though it requires a license.
-          # The 2 resources share the same set of data in the API,
-          # and preferences/policies with e.g. matching source get overridden by the resource created last.
-          # Also, deletion of any of the resources deletes the data from the otheras well.
-          # Examples below. Adjust as needed.
-          # Documentation:
-          # https://netascode.cisco.com/docs/data_models/meraki/networks_appliance/sdwan_internet_policies/
-          #
-            sdwan_internet_policies:
-              # Policy 1 implements custom traffic classification by matching TCP protocol traffic
-              # originating from vlan10 subnet
-              - name: policy 1
-                traffic_filters:
-                  - type: custom
-                    value:
-                      protocol: "tcp"
-                      source:
-                        port: any
-                        cidr: ${vlan10_subnet}
-                      destination:
-                        port: "any"
-                        cidr: "any"
-                preferred_uplink: "wan1"
-                fail_over_criterion: "poorPerformance"
-                performance_class:
-                  type: builtin
-                  builtin_performance_class_name: VoIP
-                # Policy 1 implements custom traffic classification by matching TCP protocol traffic
-                # originating from vlan20 subnet
-              - name: policy 2
-                traffic_filters:
-                  - type: custom
-                    value:
-                      protocol: "tcp"
-                      source:
-                        port: any
-                        cidr: ${vlan20_subnet}
-                      destination:
-                        port: "any"
-                        cidr: "any"
-                preferred_uplink: "wan1"
-                fail_over_criterion: "poorPerformance"
-                performance_class:
-                  type: builtin
-                  builtin_performance_class_name: VoIP
-              # policy 3 leverages majorApplication filtering to identify and prioritize
-              # Office 365 Suite traffic using UDP protocol
-              - name: policy 3
-                traffic_filters:
-                  - type: majorApplication
-                    value:
-                      protocol: udp
-                      source:
-                        port: any
-                        cidr: any
-                      destination:
-                        applications:
-                          - id: "meraki:layer7/application/1"
-                            name: "Office 365 Suite"
-                            type: "major"
-                preferred_uplink: "wan1"
-                fail_over_criterion: "poorPerformance"
-                performance_class:
-                  type: custom
-                  custom_performance_class_name: Radius
-              # “policy 3” employs granular application-based filtering targeting specific email services
-              # (Rackspace Hosted Exchange and Hotmail) from the 192.168.20.0/24 subnet
-              # using NBAR (Network-Based Application Recognition) technology
-              # for precise application identification and traffic steering
-              # with builtin VoIP performance class treatment.
-              - name: policy 4
-                traffic_filters:
-                  - type: application
-                    value:
-                      protocol: "any"
-                      source:
-                        cidr: ${vlan10_subnet}
-                      destination:
-                        applications:
-                          - id: "meraki:layer7/application/7"
-                            name: "Rackspace Hosted Exchange"
-                            type: "nbar"
-                          - id: "meraki:layer7/application/39"
-                            name: "Hotmail"
-                            type: "nbar"
-                preferred_uplink: "wan1"
-                fail_over_criterion: "poorPerformance"
-                performance_class:
-                  type: builtin
-                  builtin_performance_class_name: VoIP
