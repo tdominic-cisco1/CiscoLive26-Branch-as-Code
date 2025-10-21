@@ -103,19 +103,6 @@ meraki:
               type: trunk
               allowed_vlans: "1,10,20,30"
               vlan: 1
-            - port_id: 6
-              enabled: true
-              type: trunk
-              allowed_vlans: "1,10,20,30"
-              vlan: 1
-            - port_id: 13
-              enabled: true
-              type: trunk
-              allowed_vlans: "1,10,20,30"
-            - port_id: 14
-              enabled: true
-              type: trunk
-              allowed_vlans: "1,10,20,30"
       #
       # The below code does the following:
       #
@@ -464,3 +451,9 @@ meraki:
             - name: Static Route 02
               subnet: ${static_route2_subnet}
               gateway_ip: ${static_route2_gw}
+      - name: appl_comonitoring
+        appliance:
+          connectivity_monitoring_destinations:
+                  - ip: "1.1.1.1"
+                    description: Cloudflare DNS
+                    default: true
