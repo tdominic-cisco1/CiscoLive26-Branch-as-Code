@@ -9,6 +9,7 @@
 # configured within the Cisco (formerly Meraki) dashboard.
 #
 # NOTE: uncomment the below code to enable connectivity monitoring configuration
+# and add appl_comonitoring template to your pods_variables.nac.yaml file to apply to desired network.
 # ===========================================================================
 #
 # meraki:
