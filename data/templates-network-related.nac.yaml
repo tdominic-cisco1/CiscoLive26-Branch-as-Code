@@ -490,7 +490,6 @@ meraki:
                 coa: false
                 # failover_policy: Deny access #There seems to be no Dashboard, Terraform Provider, or API setting for this.
                 # load_balancing_policy: Round robin #There seems to be no Dashboard, Terraform Provider, or API setting for this.
-                name: radius_name #This name doesn't seem to be used for the wireless configuration.
                 override: true
                 servers: #How do we account for multiple servers
                   - host: ${radius_server1_host}
