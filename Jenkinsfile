@@ -41,6 +41,7 @@ pipeline {
         GIT_COMMIT_MESSAGE = sh(script: 'git config --global --add safe.directory "*" && git log -1 --pretty=%B ${GIT_COMMIT}', returnStdout: true).trim()
         GIT_COMMIT_AUTHOR = sh(script: 'git show -s --pretty=%an', returnStdout: true).trim()
         GIT_EVENT = "${env.CHANGE_ID != null ? 'Pull Request' : 'Push'}"
+        TF_TOKEN_app_terraform_io = credentials('TF_TOKEN_app_terraform_io_branch')
         TF_VAR_meraki_api_key = "${MERAKI_API_KEY_BRANCH}"
     }
 
@@ -136,7 +137,7 @@ pipeline {
                     sh "terraform plan -out=plan.tfplan -input=false"
                     sh "terraform show -no-color plan.tfplan > plan.txt"
                     sh "terraform show -json plan.tfplan | jq > plan.json"
-                    echo "Skipping GitLab comment script in Jenkins."
+                    echo "✅ Plan completed and stored in Terraform Cloud."
                 }
             }
             post {
