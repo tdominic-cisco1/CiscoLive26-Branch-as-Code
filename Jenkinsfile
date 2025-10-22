@@ -216,36 +216,28 @@ pipeline {
     }
 
     post {
-        success {
-            echo '✅ Pipeline succeeded. Sending notification...'
-            echo '⏳ Waiting 3 minutes before cleanup to allow review of successful deployment...'
-            sleep 180
-            echo '🧹 Cleaning up ...'
-            script {
-                try {
-                    withEnv(["MERAKI_API_KEY=${MERAKI_API_KEY_BRANCH}"]) {
-                        sh "python3 .scripts/.clear_network.py"
-                    }
-                } catch (Exception e) {
-                    echo "⚠️ Network cleanup failed: ${e.getMessage()}"
-                    echo "Manual cleanup may be required."
-                }
-            }
-            cleanWs()
-        }
-        unsuccessful {
-            script {
-                echo "❌ Pipeline did not succeed. Sending notification and cleaning up..."
-                try {
-                    withEnv(["MERAKI_API_KEY=${MERAKI_API_KEY_BRANCH}"]) {
-                        sh "python3 .scripts/.clear_network.py"
-                    }
-                } catch (Exception e) {
-                    echo "⚠️ Network cleanup failed: ${e.getMessage()}"
-                    echo "Pipeline failed and cleanup also failed. Manual cleanup may be required."
-                }
-                cleanWs()
-            }
-        }
+    success {
+        echo '✅ Pipeline succeeded. Sending notification...'
+        // Send notification
+        sh "BUILD_STATUS=${currentBuild.currentResult} python3 .scripts/webex-notification-jenkins.py"
+
+        // Clean local workspace only; Terraform Cloud state preserved
+        cleanWs()
+    }
+
+    unsuccessful {
+        echo "❌ Pipeline did not succeed. Sending notification and cleaning up..."
+
+        // Send failure notification
+        sh "BUILD_STATUS=${currentBuild.currentResult} python3 .scripts/webex-notification-jenkins.py"
+
+        // Destroy all Terraform-managed resources from root
+        sh '''
+            terraform init -input=false
+            terraform destroy -auto-approve || true
+        '''
+
+        // Clean local workspace
+        cleanWs()
     }
 }
