@@ -1,12 +1,12 @@
-terraform { 
-  cloud { 
-    
-    organization = "CX-Branch" 
+terraform {
+  cloud {
 
-    workspaces { 
-      name = "cx-branch" 
-    } 
-  } 
+    organization = "CX-Branch"
+
+    workspaces {
+      name = "cx-branch"
+    }
+  }
 }
 
 
