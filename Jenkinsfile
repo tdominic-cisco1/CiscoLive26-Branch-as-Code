@@ -62,6 +62,14 @@ pipeline {
                             }
                         """
 
+                        echo "🔍 Checking Terraform Cloud connectivity..."
+                        sh """
+                            curl -v https://app.terraform.io/.well-known/terraform.json || {
+                                echo '⚠️ Terraform Cloud connectivity check failed.'
+                                echo 'Continuing with deployment...'
+                            }
+                        """
+
                         echo "⚙️ Running terraform apply..."
                         sh """
                             terraform apply -auto-approve || {
