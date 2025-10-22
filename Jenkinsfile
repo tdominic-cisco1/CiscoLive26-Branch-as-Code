@@ -216,28 +216,29 @@ pipeline {
     }
 
     post {
-    success {
-        echo '✅ Pipeline succeeded. Sending notification...'
-        // Send notification
-        sh "BUILD_STATUS=${currentBuild.currentResult} python3 .scripts/webex-notification-jenkins.py"
+        success {
+            echo '✅ Pipeline succeeded. Sending notification...'
+            // Send notification
+            sh "BUILD_STATUS=${currentBuild.currentResult} python3 .scripts/webex-notification-jenkins.py"
 
-        // Clean local workspace only; Terraform Cloud state preserved
-        cleanWs()
-    }
+            // Clean local workspace only; Terraform Cloud state preserved
+            cleanWs()
+        }
 
-    unsuccessful {
-        echo "❌ Pipeline did not succeed. Sending notification and cleaning up..."
+        unsuccessful {
+            echo "❌ Pipeline did not succeed. Sending notification and cleaning up..."
 
-        // Send failure notification
-        sh "BUILD_STATUS=${currentBuild.currentResult} python3 .scripts/webex-notification-jenkins.py"
+            // Send failure notification
+            sh "BUILD_STATUS=${currentBuild.currentResult} python3 .scripts/webex-notification-jenkins.py"
 
-        // Destroy all Terraform-managed resources from root
-        sh '''
-            terraform init -input=false
-            terraform destroy -auto-approve || true
-        '''
+            // Destroy all Terraform-managed resources from root
+            sh '''
+                terraform init -input=false
+                terraform destroy -auto-approve || true
+            '''
 
-        // Clean local workspace
-        cleanWs()
+            // Clean local workspace
+            cleanWs()
+        }
     }
 }
