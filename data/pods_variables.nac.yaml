@@ -209,12 +209,12 @@ meraki:
               variables:
                 syslog_server: 3.4.5.6
                 syslog_port: 514
-                appliance_01: Branch2-appliance-01
-                access_switch_01: Branch2-Cat9300-01
-                access_switch_02: Branch2-Cat9300-02
-                access_stack_01: Access-Stack-01
-                ap_01: Branch2-ap-01
-                ap_02: Branch2-ap-02
+                appliance_01_name: Branch2-appliance-01
+                access_switch_01_name: Branch2-Cat9300-01
+                access_switch_02_name: Branch2-Cat9300-02
+                access_stack_01_name: Access-Stack-01
+                ap_01_name: Branch2-ap-01
+                ap_02_name: Branch2-ap-02
                 appliance_01_serial: !env Appliance
                 access_switch_01_serial: !env Switch1
                 access_switch_02_serial: !env Switch2

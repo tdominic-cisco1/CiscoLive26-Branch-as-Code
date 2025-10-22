@@ -47,8 +47,8 @@ meraki:
       # - !env radius_server1_secret: RADIUS shared secret (from environment)
       # - ${radius_accounting_server1_host/port}: RADIUS accounting server
       # - ${switch_mtu_size}: Maximum transmission unit size (default 9176)
-      # - ${access_stack_01}: Switch stack identifier
-      # - ${access_switch_01/02}: Individual switch serial numbers
+      # - ${access_stack_01_name}: Switch stack identifier
+      # - ${access_switch_01_name/02_name}: Individual switch serial numbers
       #
       #
       - name: switch
@@ -179,10 +179,10 @@ meraki:
             stp_bridge_priority:
               - stp_priority: 8192
                 stacks:
-                  - ${access_stack_01}
+                  - ${access_stack_01_name}
             rstp: true
         switch_stacks:
-          - name: ${access_stack_01}
+          - name: ${access_stack_01_name}
             devices:
-              - ${access_switch_01}
-              - ${access_switch_02}
+              - ${access_switch_01_name}
+              - ${access_switch_02_name}
