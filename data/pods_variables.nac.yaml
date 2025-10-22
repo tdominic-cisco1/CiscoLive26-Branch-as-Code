@@ -1,17 +1,22 @@
 # The below code does the following:
 #
-# This YAML file defines an organization named
-# "CX Meraki Lab".  It further defines/creates a
-# network named "Unified Branch 1", representing a
-# single small branch, under the organization:
+# This YAML file defines an organization.
+# It further defines/creates a network,
+# representing a single small branch, under the organization:
 #
 # For the network created, it assigns values to variables
 # previously defined in templates within the following
 # YAML files:
 #
-# - templates-appliance-related.nac.yaml
-# - templates-appliance-related.nac.yaml
+# - templates-appliance.nac.yaml
+# - templates-inventory.nac.yaml
 # - templates-network-related.nac.yaml
+# - templates-switch.nac.yaml
+# - templates-wireless.nac.yaml
+# - templates-wan-uplinks.nac.yaml
+# - templates-wan-ts.nac.yaml
+# - templates-wan-connectivity.nac.yaml
+# - templates-internet-policies.nac.yaml
 #
 # Note that these templates are not related to templates
 # configured within the Cisco (formerly Meraki) dashboard.
@@ -91,9 +96,6 @@ meraki:
             #  - switch
             #  - wireless
             #
-            # Assigns values to the variables defined within the
-            # associated templates as follows:
-            #
             #  From nw_management
             #  - syslog_server
             #  - syslog_port
@@ -101,7 +103,6 @@ meraki:
             #  From switch
             #  - stack_name
             #  - access_stack_01
-
             #
             #  From sb112
             #  - appliance-01
@@ -204,7 +205,7 @@ meraki:
             #
             #
             - name: Unified Branch 2
-              templates: [nw_setup, nw_management, switch, sb112, wireless, app_settings, app_spoke,  app_vlans, app_fw, app_ts,app_content, app_intrusion, app_mal, group_policies, app_static_routes, group_policies]
+              templates: [nw_setup, nw_management, switch, sb112, wan_dhcp_dhcp, wireless, app_settings, app_spoke,  app_vlans, app_fw, app_ts,app_content, app_intrusion, app_mal, internet_policies, app_static_routes, group_policies]
               variables:
                 syslog_server: 3.4.5.6
                 syslog_port: 514
