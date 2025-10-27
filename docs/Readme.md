@@ -1,36 +1,42 @@
-# Unified Branch - Branch as Code Design Guide: Release 1 - Early Availability #
+# Cisco Unified Branch - Branch as Code Design Guide
 
 ## Overview ##
-This initial release of Unified Branch - Branch as Code (referred to as Release 1, Early Availability), is intended to introduce the provisioning of branch network infrastructure (security appliances, switches, and Wi-Fi access points) wholistically using Network as Code (NAC) concepts, practices, and procedures.  To ease the amount of learning involved in adopting Network as Code as a means of configuring branch network infrastructure, a very basic and highly prescriptive branch network design has been developed, tested, and documented for this initial release.    
+Branch as Code and Workflows are both part of the overall automation toolkit for Cisco Unified Branch. Please refer to the [Cisco Unified Branch Release 1 CVD](https://www.cisco.com/c/en/us/solutions/design-zone/campus-branch.html) for an in-depth discussion of initial release of Cisco Unified Branch.  This document focuses on the automation of Cisco Unified branch through Branch as Code.
 
-The intent of Release 1 - Early Availability is to allow Cisco customers and partners to utilize this repository to rapidly become familiar with the concepts, practices, and procedures necessary to adopt Network as Code - in a non-production test environment - and to provide feedback to Cisco. 
+Branch as Code is intended to introduce the provisioning of branch network infrastructure (security appliances, switches, and Wi-Fi access points) wholistically using Network as Code (NAC) concepts, practices, and procedures.  To ease the amount of learning involved in adopting Network as Code as a means of configuring branch network infrastructure, a standardized network design has been developed, tested, and documented.
 
 ## Network Design ##
-Release 1 - Early Availability supports a single network design for small branch sites only. The small branch network design consists of the following components: 
+Cisco Unified Branch - Branch as Code supports a standard network design for small branch sites. The small branch network design consists of the following components: 
 
-- 1 x MX-85 security appliance
-- 1 x C9300L-24P-4X or C9300L-48P-4X switch
-- 2 x CW-9176I Wi-Fi Access Points (APs)
+- 1 x Secure Router - *MX67/MX68/MX85/MX95/MX105 security appliance
+
+- 1 x switch or switch stack - C9300/X/L (-M versions), C9200/L (-M versions), or MS150/MS130
+
+- N x Wi-Fi Access Points (APs) - CW9172 or CW9176
+
+*Only base MX67/MX68 (non-W/CW versions) are supported.
+
+Please refer to the [Cisco Unified Branch Release 1 CVD](https://www.cisco.com/c/en/us/solutions/design-zone/campus-branch.html) for specific software versions supported. 
 
 The physical layout of the small branch design is shown below.
 
 **Figure 1. Small Branch Design**
 
-![Small Branch](images/small-branch.png)
+![Small Branch](images/unified_branch_architecture_small_branch.png)
 
-### Small Branch Security Appliance ###
-For Release 1 - Early Availability, the small branch network supports a single MX-85 security appliance for WAN connectivity.  The physical connectivity of the MX-85 ports is shown in the following table.
+### Small Branch Secure Router ###
+The small branch network supports a single MX67, MX68, MX85, MX95, or MX105 secure router (also referred to as an appliance or secure appliance within the files and templates within this repository) for WAN connectivity.  The physical connectivity of each of the  ports for each model is shown in the following table.
 
-**Table 1. MX-85 Security Appliance Physical Ports**
+**Table 1. MX Secure Router Physical Ports**
 
-![MX-85 Ports](images/mx-85-ports.png)
+![MX Secure Router Ports](images/mx-secure-router-ports.png)
 
 #### WAN Connectivity ####
-The physical ports which map to the logical WAN 1 and WAN 2 interfaces depend upon whether SFP modules are inserted into the appliance, as discussed in the [WAN Behavior on MX75/85/95/105](https://documentation.meraki.com/MX/MX_Overviews_and_Specifications/WAN_Behavior_on_MX75%2F%2F85%2F%2F95%2F%2F105) document.
+For the MX85/95/105 platforms, the physical ports which map to the logical WAN 1 and WAN 2 interfaces depend upon whether SFP modules are inserted into the secure router, as discussed in the [WAN Behavior on MX75/85/95/105](https://documentation.meraki.com/MX/MX_Overviews_and_Specifications/WAN_Behavior_on_MX75%2F%2F85%2F%2F95%2F%2F105) document.
 
-When SFP modules are inserted into the MX-85 security appliance for WAN connectivity, the logical WAN 1 and WAN 2 interfaces correspond to physical ports 1 and 2, respectively.  When SFP modules are not inserted into the appliance, the WAN 1 and WAN 2 interfaces correspond to physical ports 3 and 4, respectively.  Hence for small branch deployments, network administrators must first determine whether they will be using SFP modules for WAN connectivity.  Once that decision is made, physically connect port 1 (SFP) or port 3 (RJ45) to the first WAN service provider network (WAN 1) and either port 2 (SFP) or port 4 (RJ45) to the second WAN service provider network (WAN 2).  Note that the MX-85 supports only 1 Gbps Ethernet SFP or RJ45 WAN connections.
+When SFP modules are inserted into the MX85/95/105 security router for WAN connectivity, the logical WAN 1 and WAN 2 interfaces correspond to physical ports 1 and 2, respectively.  When SFP modules are not inserted into the appliance, the WAN 1 and WAN 2 interfaces correspond to physical ports 3 and 4, respectively.  Hence for small branch deployments, network administrators must first determine whether they will be using SFP modules for WAN connectivity.  Once that decision is made, physically connect port 1 (SFP) or port 3 (RJ45) to the first WAN service provider network (WAN 1) and either port 2 (SFP) or port 4 (RJ45) to the second WAN service provider network (WAN 2).
 
-For Release 1 - Early Availability, a single WAN uplink connected to port 3 of the MX-85 security appliance was configured and tested.  The WAN 1 interface was configured for IPv4 only (no IPv6) with dynamic IP addressing (DHCP).
+The MX67/68 platforms do not support SFP modules.  The MX68 supports up to two Ethernet RJ45 WAN connections (Ports 1 & 2).  The MX67 supports the conversion of Port 2 from a LAN to a WAN port, for up to two Ethernet RJ45 WAN connections (Ports 1 & 2).
 
 #### LAN Connectivity ####
 The range of LAN ports on the MX-85 security appliance is from Port 5 - 14.  Ports 5 - 12 support 1 Gbps Ethernet RJ45 connectivity, while Ports 13 & 14 support 1 Gbps Ethernet SFP (optical) connectivity.
