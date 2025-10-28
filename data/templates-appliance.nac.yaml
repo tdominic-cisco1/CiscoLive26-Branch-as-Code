@@ -130,99 +130,98 @@ meraki:
       #
       # Security appliance VLAN configuration template.
       #
-      # This template hardcodes the configuration for 5 VLANs - VLAN 10 (Data),
-      # VLAN 20 (Voice), VLAN 30 (Iot), VLAN 50 (Guest), and VLAN 999 (Infra).
-      # The default VLAN (VLAN 1) is automatically configured by the 
-      # MX and does not appear within the YAML below.  For each VLAN, the IPv4
-      # subnet and address of the secure router are defined as variables.
-      # IPv6 is disabled for each VLAN.
+      # This template hardcodes the configuration for 5 VLANs - VLAN 10 (Data)
+      # VLAN 20 (Voice), VLAN 30 (IoT), VLAN 50 (Guest), and VLAN 999 (infra).
+      # For each VLAN, the IPv4 subnet and address of the security appliance 
+      # are defined as variables.  The VLAN names are also specified as
+      # variables, although the suggested names above indicate their function.
+      # IPv6 is disabled for each VLAN. 
       #
-      # For VLAN 10 (Data), VLAN 20 (Voice), and VLAN 30 (Iot) DHCP is across the
-      # Auto VPN tunnel to centralized DHCP servers.  For VLAN 50 (Guest) and VLAN 999
-      # (Infra) a separate DHCP server instance is configured within each VLAN to
-      # assign IP addresses to client devices for the VLAN.
-      
-      , with the following
-      # example configuration:
+      # For VLANs 10 (Data), 20 (Voice), and 30 (IoT) the configuration specifies
+      # relaying DHCP back to centralized corporate DHCP servers, configured as 
+      # variables.  
       #
-      # - Mandatory IP address assignment via the security appliance
-      # - PXE boot disabled
-      # - Custom DNS server specified via the domain name "upstream_dns"
+      # For VLANs 30 (Guest), and 999 (Infra), a separate DHCP server instance is
+      # configured within each VLAN to assign IP addresses to client devices for the VLAN, 
+      # with the following example configuration:
+      #
+      # - Mandatory IP address assignment for VLAN 30 (Guest) only
+      # - DNS server specified as openDNS
+      # - No DHCP boot options specified
       # - DHCP lease time of 1 day
-      # - Reserved IP addresses (start and end) specified defined as variables
-      # - DHCP options 66 (tftp server) and 67 (bootfile) configured as examples
-      #   (even though PXE boot is disabled via the dhcp_boot_options setting)
-      # - No fixed IP address assignments
-      #
+      # - Fixed IP address assignments for VLAN 999 (Infra) corresponding to the
+      #   management interfaces of the switch and AP. This is to ensure these 
+      #   devices have a consistent IP address for sourcing syslog, Netflow, snmp, etc.
+      #      
       - name: app_vlans
         appliance:
+          vlans_settings: true
           vlans:
             - vlan_id: 10
-              name: "Data"
-              subnet:  ${vlan10_subnet}
+              name: ${data_vlan_name}
+              subnet: ${vlan10_subnet}
               appliance_ip: ${vlan10_appliance_ip}
               ipv6:
                 enabled: false
-              dns_nameservers: upstream_dns
+              # Temporary configuration until Terraform Provider is fixed
               dhcp_handling: "Run a DHCP server"
-              dhcp_lease_time: "1 day"
-              dhcp_boot_options: false
-              dhcp_options:
-                - code: "66"
-                  type: "text"
-                  value: "tftp.example.com"
-                - code: "67"
-                  type: "text"
-                  value: "bootfile"
-              reserved_ip_ranges:
-                - start: ${vlan10_dhcp_start}
-                  end: ${vlan10_dhcp_end}
-                  comment: "Reserved"
-              mandatory_dhcp: true
+              # dhcp_handling: "Relay DHCP to another server"
+              # dhcp_relay_server_ips:
+              #   - ${corp_dhcp_server1}
+              #   - ${corp_dhcp_server2}
+              mandatory_dhcp: false
             - vlan_id: 20
-              name: "Voice"
+              name: ${voice_vlan_name}
               subnet: ${vlan20_subnet}
               appliance_ip: ${vlan20_appliance_ip}
               ipv6:
                 enabled: false
-              dns_nameservers: upstream_dns
+              # Temporary configuration until Terraform Provider is fixed
               dhcp_handling: "Run a DHCP server"
-              dhcp_lease_time: "1 day"
-              dhcp_boot_options: false
-              dhcp_options:
-                - code: "66"
-                  type: "text"
-                  value: "tftp.example.com"
-                - code: "67"
-                  type: "text"
-                  value: "bootfile"
-              reserved_ip_ranges:
-                - start: ${vlan20_dhcp_start}
-                  end: ${vlan20_dhcp_end}
-                  comment: "Reserved"
-              mandatory_dhcp: true
+              # dhcp_handling: "Relay DHCP to another server"
+              # dhcp_relay_server_ips:
+              #   - ${corp_dhcp_server1}
+              #   - ${corp_dhcp_server2}
+              mandatory_dhcp: false
             - vlan_id: 30
-              name: "Guest"
+              name: ${iot_vlan_name}
               subnet: ${vlan30_subnet}
               appliance_ip: ${vlan30_appliance_ip}
               ipv6:
                 enabled: false
-              dns_nameservers: upstream_dns
+              # Temporary configuration until Terraform Provider is fixed
+              dhcp_handling: "Run a DHCP server"
+              # dhcp_handling: "Relay DHCP to another server"
+              # dhcp_relay_server_ips:
+              #   - ${corp_dhcp_server1}
+              #   - ${corp_dhcp_server2}
+              mandatory_dhcp: false
+            - vlan_id: 50
+              name: ${guest_vlan_name}
+              subnet: ${vlan50_subnet}
+              appliance_ip: ${vlan50_appliance_ip}
+              ipv6:
+                enabled: false
+              dns_nameservers: opendns
               dhcp_handling: "Run a DHCP server"
               dhcp_lease_time: "1 day"
               dhcp_boot_options: false
-              dhcp_options:
-                - code: "66"
-                  type: "text"
-                  value: "tftp.example.com"
-                - code: "67"
-                  type: "text"
-                  value: "bootfile"
-              reserved_ip_ranges:
-                - start: ${vlan30_dhcp_start}
-                  end:  ${vlan30_dhcp_end}
-                  comment: "Reserved"
               mandatory_dhcp: true
+            - vlan_id: 999
+              name: ${infra_vlan_name}
+              subnet: ${vlan999_subnet}
+              appliance_ip: ${vlan999_appliance_ip}
+              ipv6:
+                enabled: false
+              dns_nameservers: opendns
+              dhcp_handling: "Run a DHCP server"
+              dhcp_lease_time: "1 day"
+              dhcp_boot_options: false
+              mandatory_dhcp: false
+              # Temporarily remove fixed IP assignments untils Terraform Provider is fixed
+              # fixed_ip_assignments:
+              #  ip: 10.250.1.11
+              #  name: 6c:c3:b2:7e:ae:0a
       #
       # The below code does the following:
       #
