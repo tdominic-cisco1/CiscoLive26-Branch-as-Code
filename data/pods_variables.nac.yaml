@@ -75,7 +75,7 @@ meraki:
             # files as follows:
             # =====================================================================
             #
-            #  From templates-appliance-related.nac.yaml
+            #  From templates-appliance.nac.yaml
             #  - app_settings
             #  - app_spoke
             #  - app_vlans
@@ -87,7 +87,7 @@ meraki:
             #  - tfsteering
             #  - app_static_routes
             #
-            #  From templates-inventory-related.nac.yaml
+            #  From templates-inventory.nac.yaml
             #  - sb112
             #
             #  From templates-network-related.nac.yaml
@@ -164,14 +164,8 @@ meraki:
             #
             #  From app_vlans
             #  - vlan10_appliance_ip
-            #  - vlan10_dhcp_start
-            #  - vlan10_dhcp_end
             #  - vlan20_appliance_ip
-            #  - vlan20_dhcp_start
-            #  - vlan20_dhcp_end
             #  - vlan30_appliance_ip
-            #  - vlan30_dhcp_start
-            #  - vlan30_dhcp_end
             #
             #  From wireless
             #  - data_wireless_ssid_name
@@ -227,16 +221,19 @@ meraki:
                 address: Wake Forest, N.C.
                 vlan10_subnet: 10.2.10.0/24
                 vlan10_appliance_ip: 10.2.10.1
-                vlan10_dhcp_start: 10.2.10.40
-                vlan10_dhcp_end: 10.2.10.50
+                # References to reserved ranges have been removed from the app_vlans template for all DHCP pools
+                # vlan10_dhcp_start: 10.2.10.40
+                # vlan10_dhcp_end: 10.2.10.50
                 vlan20_subnet: 10.2.20.0/24
                 vlan20_appliance_ip: 10.2.20.1
-                vlan20_dhcp_start: 10.2.20.40
-                vlan20_dhcp_end: 10.2.20.50
+                # References to reserved ranges have been removed from the app_vlans template for all DHCP pools
+                # vlan20_dhcp_start: 10.2.20.40
+                # vlan20_dhcp_end: 10.2.20.50
                 vlan30_subnet: 10.2.30.0/24
                 vlan30_appliance_ip: 10.2.30.1
-                vlan30_dhcp_start: 10.2.30.40
-                vlan30_dhcp_end: 10.2.30.50
+                # References to reserved ranges have been removed from the app_vlans template for all DHCP pools
+                # vlan30_dhcp_start: 10.2.30.40
+                # vlan30_dhcp_end: 10.2.30.50
                 vlan999_appliance_ip: 10.2.255.1
                 vlan999_subnet: 10.2.255.0/24
                 hub_network_name: Unified Hub

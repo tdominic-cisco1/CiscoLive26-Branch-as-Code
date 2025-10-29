@@ -68,11 +68,6 @@ meraki:
           # security appliance within the site to which the template
           # is applied.
           #
-          # Enables both WAN uplinks (WAN 1 and WAN 2) for the security 
-          # appliance and specifies IPv4 dynamic (DHCP) address assignment 
-          # for the security appliance within the site to which the 
-          # template is applied.
-          #
           - name: ${appliance_01_name}
             serial: ${appliance_01_serial}
             tags:
@@ -92,16 +87,14 @@ meraki:
           # is applied.
           #
           # Hardcodes the ports 1 - 13 of the switch to be trunk
-          # ports allowing VLANs 1 - 100.  Rapid Spanning-Tree Protocol
+          # ports allowing specific VLANs.  Rapid Spanning-Tree Protocol
           # (RTSP) is enabled by default on the trunk ports. Link negotiation
           # (speed and duplex) is set to auto negotiate by default.
           #
           # Hardcodes ports 14 - 24 to be access ports on VLAN 1 with
-          # Voice VLAN 30.  Port isolation is enabled on the access ports
-          # as an example only (devices on the access ports cannot
-          # communicate with eachother). RTSP is enabled by default with
+          # Voice VLAN 30.  RTSP is enabled by default with
           # BPDU guard and storm control also enabled for access ports.
-          # Link negotiation (speed and duplex) is explicitely set to auto
+          # Link negotiation (speed and duplex) is set to auto
           # negotiate.
           #
           #
@@ -125,7 +118,7 @@ meraki:
                   - uplink
                   - trunk
                 vlan: 1
-                allowed_vlans: 1,10,20,30,40,50,999
+                allowed_vlans: 1,10,20,30,50,999
                 link_negotiation: Auto negotiate
                 udld: Alert only
                 storm_control: true
@@ -139,7 +132,7 @@ meraki:
                 tags:
                   - access
                 vlan: 10
-                voice_vlan: 30
+                voice_vlan: 20
                 link_negotiation: Auto negotiate
                 storm_control: true
                 rstp: true
@@ -164,7 +157,7 @@ meraki:
                   - uplink
                   - trunk
                 vlan: 1
-                allowed_vlans: 1,10,20,30,40,50,999
+                allowed_vlans: 1,10,20,30,50,999
                 link_negotiation: Auto negotiate
                 udld: Alert only
                 storm_control: true
@@ -178,7 +171,7 @@ meraki:
                 tags:
                   - access
                 vlan: 10
-                voice_vlan: 30
+                voice_vlan: 20
                 link_negotiation: Auto negotiate
                 storm_control: true
                 rstp: true
