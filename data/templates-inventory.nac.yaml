@@ -49,14 +49,14 @@ meraki:
        #
        # The below code does the following:
        #
-       # sb112 configuration template.
+       # small_branch_inventory configuration template.
        #
-       # The sb112 configuration template configures defines the
+       # The small_branch_inventory configuration template configures defines the
        # devices (security appliance, switch, and access points)
        # and configures parameters specific to those devices
        # within the site / network to which the template is applied.
        #
-       - name: sb112
+       - name: small_branch_inventory
          devices:
           #
           # The below code does the following:

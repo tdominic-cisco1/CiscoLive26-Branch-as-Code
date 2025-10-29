@@ -1,7 +1,7 @@
 # Cisco Unified Branch - Branch as Code Design Guide
 
 ## Overview ##
-Branch as Code and Workflows are both part of the overall automation toolkit for Cisco Unified Branch. Please refer to the [Cisco Unified Branch Release 1 CVD](https://www.cisco.com/c/en/us/solutions/design-zone/campus-branch.html) for an in-depth discussion of initial release of Cisco Unified Branch.  This document focuses on the automation of Cisco Unified branch through Branch as Code.
+Please refer to the [Cisco Unified Branch CVD](https://www.cisco.com/c/en/us/solutions/design-zone/campus-branch.html) for an in-depth discussion of initial release of Cisco Unified Branch.  Branch as Code and Workflows are both part of the overall automation toolkit for Cisco Unified Branch. This document focuses on the automation of Cisco Unified branch through Branch as Code.
 
 Branch as Code is intended to introduce the provisioning of branch network infrastructure (secure routers, switches, and Wi-Fi access points) wholistically using Network as Code (NAC) concepts, practices, and procedures.  To ease the amount of learning involved in adopting Network as Code as a means of configuring branch network infrastructure, a standardized network design has been developed, tested, and documented.
 
@@ -132,7 +132,7 @@ The following two SSIDs (Data - SSID 0 and Guest - SSDI 1) are hardcoded in the 
 
 The Data SSID is configured according to best practices for corporate employees within an enterprise - with wpa-eap encryption mode and 802.1x authentication via remote RADIUS server. Devices are assigned to the wired VLAN - VLAN 10 (Data), VLAN 20 (Voice) or VLAN 30 (IoT) based on the Group Policy to which the device belongs, which returned in the Filter-ID attribute from the RADIUS server. 
 
-The Guest SSID is configured for basic guest access, meaning an open SSID with click-through splash-page.  Devices are automatically assigned to wired VLAN 30 (Guest), which is trunked to the MX secure router.  You should configure a firewall policy on the Secure Router to restrict guests from accessing other VLANs within the branch.  Since the subnet corresponding to VLAN 30 (Guest) is not transported across the Auto VPN tunnel, guests cannot access corporate resources at the hub site.  However, for additional precaution you may wish to explicitely configure the firewall policy to prevent guests from accessing corporate subnets at the head-end, should VLAN 30 (Guest) be accidently forwarded across the Auto VPN tunnel. 
+The Guest SSID is configured for basic guest access, meaning an open SSID with click-through splash-page.  Devices are automatically assigned to wired VLAN 50 (Guest), which is trunked to the MX secure router.  You should configure a firewall policy on the Secure Router to restrict guests from accessing other VLANs within the branch.  Since the subnet corresponding to VLAN 50 (Guest) is not transported across the Auto VPN tunnel, guests cannot access corporate resources at the hub site.  However, for additional precaution you may wish to explicitely configure the firewall policy to prevent guests from accessing corporate subnets at the head-end, should VLAN 50 (Guest) be accidently forwarded across the Auto VPN tunnel. 
 
 ## Unified Branch Services ##
 
@@ -183,7 +183,7 @@ LAN services for the small branch consist of the following:
 
 LAN connectivity is implemented by a single switch or switch stack within the small branch. LAN connectivity consists of wired LAN ports for connectivity as uplinks to the MX secure router (trunk ports), uplinks to the access points (also trunk ports), and all wired LAN clients.  
 
-The devices *$(access_switch_01_name)* and *$(access_switch_02_name)* sections of the *sb122* template within the *data/templates-inventory.nac.yaml* file provides examples of the configuration of switch ports for small branch.  Add or delete these sections based on the number of switches in the switch stack for the small branch to be deployed. Then, within the *switch* template within the *templates-switch.nac.yaml* file locate the *switch_stacks* section.  Adjust the variables for the names of the switches to match those configured in the *sb122* template. 
+The access_switch_01_name and access_switch_02_name sections of the *small_branch_inventory* template within the *data/templates-inventory.nac.yaml* file provides examples of the configuration of switch ports for small branch.  Add or delete these sections based on the number of switches in the switch stack for the small branch to be deployed. Then, within the *switch* template within the *templates-switch.nac.yaml* file locate the *switch_stacks* section.  Adjust the variables for the names of the switches to match those configured in the *small_branch_inventory* template. 
 
 #### LAN QoS (Ingress Classification & Marking) ####
 
@@ -197,15 +197,15 @@ Access control policies consists of hybrid authentication which supports both 80
 
 #### Power over Ethernet (PoE) ####
 
- PoE is enabled by default on switch ports which support PoE.  Therefore, the port level *PoE* setting (Boolean - true or false) does not appear within the *sb122* template within the *data/templates-inventory.nac.yaml* file.  A general best practice is to leave PoE enabled on switch ports and allow the switch port to negotiate whether power is to be supplied to the device connected to the switch port. 
+ PoE is enabled by default on switch ports which support PoE.  Therefore, the port level *PoE* setting (Boolean - true or false) does not appear within the *small_branch_inventory* template within the *data/templates-inventory.nac.yaml* file.  A general best practice is to leave PoE enabled on switch ports and allow the switch port to negotiate whether power is to be supplied to the device connected to the switch port. 
 
 #### Rapid Spanning Tree Protocol (RSTP) ####
 
-The port level *rstp* setting (Boolean - true or false) and is hardcoded to be true (enabled) for all access and trunk ports within the *sb122* template within the *data/templates-inventory.nac.yaml* file. 
+The port level *rstp* setting (Boolean - true or false) and is hardcoded to be true (enabled) for all access and trunk ports within the *small_branch_inventory* template within the *data/templates-inventory.nac.yaml* file. 
 
-BPDU guard (configured via the *stp_guard* setting) is hardcoded within the *sb122* template to be enabled for the access ports (ports not configured as trunk ports) only.  
+BPDU guard (configured via the *stp_guard* setting) is hardcoded within the *small_branch_inventory* template to be enabled for the access ports (ports not configured as trunk ports) only.  
 
-Finally, storm control (configured via the Boolean *storm_control* setting) is hardcoded within the *sb122* template to be enabled for both the access ports and trunk ports.  
+Finally, storm control (configured via the Boolean *storm_control* setting) is hardcoded within the *small_branch_inventory* template to be enabled for both the access ports and trunk ports.  
 
 The storm control configuration itself is hardcoded within the *switch* template within the *data/templates-switch.nac.yaml* file to restrict broadcast, multicast, and unknown unicast traffic to 30% of the available bandwidth of the switch ports.  Tune these parameters if necessary.  Determining the appropriate levels for "normal" broadcast, multicast, and unknown unicast traffic may require monitoring the network first for a period, and then setting these parameters slightly above those levels, to protect the network.
 
@@ -220,11 +220,11 @@ For the small branch design, YAML files are hardcoded to support five VLANs - Da
 
 Multiple VLAN support is enabled via the Boolean *vlans_settings* setting within the *app_vlans* template of the *data/templates-appliance.nac.yaml* file. Layer 3 (SVI) interface definitions for the VLANs are configured on the MX secure router.  These are defined within the same template.  The template allows for the subnet of each VLAN as well as the IP address of the MX Layer 3 (SVI) interface corresponding to the VLAN to be specified by the network administrator through variable definitions.
 
-VLAN trunking is supported on the links between the MX secure router and the switch or switch stack. On the secure router, this is configured within the *app_ports* template within the *data/templates-appliance.nac.yaml* file.  On switches, this is configured within the *sb122* template within the *data/templates-inventory.nac.yaml* file.
+VLAN trunking is supported on the links between the MX secure router and the switch or switch stack. On the secure router, this is configured within the *app_ports* template within the *data/templates-appliance.nac.yaml* file.  On switches, this is configured within the *small_branch_inventory* template within the *data/templates-inventory.nac.yaml* file.
 
-VLAN trunking is also supported on the links between the switches and the access points. On the switch, this is again configured within the *sb122* template within the *data/templates-inventory.nac.yaml* file.  On the access points, Data and Guest SSIDs are mapped to separate VLANs specified through variable definitions. This is configured via the SSID level *default_vlan_id* setting within the *wireless* template of the *data/templates-wireless.nac.yaml* file. Note that for the Data SSID, the VLAN assignment can be overridden via the Filter-ID attribute returned during 802.1x/MAB authentication.
+VLAN trunking is also supported on the links between the switches and the access points. On the switch, this is again configured within the *small_branch_inventory* template within the *data/templates-inventory.nac.yaml* file.  On the access points, Data and Guest SSIDs are mapped to separate VLANs specified through variable definitions. This is configured via the SSID level *default_vlan_id* setting within the *wireless* template of the *data/templates-wireless.nac.yaml* file. Note that for the Data SSID, the VLAN assignment can be overridden via the Filter-ID attribute returned during 802.1x/MAB authentication.
 
-Access ports on the switch are hardcoded with a VLAN and voice VLAN configuration within each switch definition within the *sb122* template within the *data/templates-inventory.nac.yaml* file.  Note that you may need to adjust the port ranges for trunks and access ports to match the ports on the switch models you deploy within the small branch.
+Access ports on the switch are hardcoded with a VLAN and voice VLAN configuration within each switch definition within the *small_branch_inventory* template within the *data/templates-inventory.nac.yaml* file.  Note that you may need to adjust the port ranges for trunks and access ports to match the ports on the switch models you deploy within the small branch.
 
 In general, the network administrator should implement as many VLANs as needed based on the requirements of the organization.  In other words, there are no best practices as to how many VLANs you should deploy.  Cisco has long recommended a separate Voice VLAN for isolating IP phones from regular employee data traffic.  The hardcoded YAML configuration files of the small branch design reflect that.  However, note that the firewall configuration examples discussed in the sections below do not reflect restriction of traffic to/from the Voice VLAN.  Simply putting VoIP telephone traffic onto a Voice VLAN and allowing unlimited access to the Voice VLAN does not provide any additional security for such devices.  Hence the network administrator should configure the appropriate firewall policy restricting traffic to and from the Voice VLAN to only that required for the devices supported by the Voice VLAN.  Alternatively, if you do not have any dedicated IP Phones within the small branch, you may not wish to configure a Voice VLAN.  In such scenarios, you will need to modify the YAML files appropriately. 
 
@@ -250,13 +250,13 @@ Two SSIDs - Data and Guest - are configured within the *wireless* template withi
 
 As mentioned previously, the Data SSID is configured according to best practices for corporate employees within an enterprise - with wpa-eap encryption mode and 802.1x authentication via remote RADIUS server. Devices are assigned to the wired VLAN - VLAN 10 (Data), VLAN 20 (Voice) or VLAN 30 (IoT) based on the Group Policy to which the device belongs, which returned in the Filter-ID attribute from the RADIUS server. 
 
-The Guest SSID is configured for basic guest access, meaning an open SSID with click-through splash-page.  Devices are automatically assigned to wired VLAN 30 (Guest), which is trunked to the MX secure router.
+The Guest SSID is configured for basic guest access, meaning an open SSID with click-through splash-page.  Devices are automatically assigned to wired VLAN 50 (Guest), which is trunked to the MX secure router.
 
 A general best practice for non-Guest SSIDs would be to utilize WPA3 enterprise security, WPA2 enterprise security, or potentially WPA3 transition mode - utilizing an external RADIUS server such as Cisco ISE, or the Meraki Cloud Authentication.  Additionally, it is generally recommended to minimize the number of SSIDs advertised within a site.  Potential methods to reduce the number of SSIDs include dynamic VLAN assignment of wireless clients such as IP Phones as they authenticate to the network on a common Data SSID, rather than provisioning a dedicated Voice and/or IoT SSID.  Note however, that in some scenarios, rather than implement MAB for devices on an IoT SSID, it may be more desireable to configure a dedicated SSID with pre-shared key if such devices do not support digital certificates and have no end-user to enter credentials.  This may alleviate the need to maintain MAC address tables for all the devices which authenticate via MAB for the SSID.  In such scenarios you will need to modify the YAML files directly. 
 
 #### Guest Services ####
 
-Guest services for the small branch consist of a Guest SSID configured with open authentication and click-through splash page.  The Guest SSID is terminated on a dedicated Guest VLAN (VLAN 30).  Guest traffic can be further rate limited on a per-user and per-SSID basis. The configuration of the Guest SSID is found in the *wireless* template within the *data/templates-wireless.nac.yaml* file.  
+Guest services for the small branch consist of a Guest SSID configured with open authentication and click-through splash page.  The Guest SSID is terminated on a dedicated Guest VLAN (VLAN 50).  Guest traffic can be further rate limited on a per-user and per-SSID basis. The configuration of the Guest SSID is found in the *wireless* template within the *data/templates-wireless.nac.yaml* file.  
 
 For the small branch design, guest traffic is intended to be allowed Direct Internet Access (DIA) only via the MX secure router firewall policy. The current firewall policy found within the *app_fw* template within the *data/templates-appliance.nac.yaml* file does not include rules restricting guest traffic.  Hence, the Guest services configuration is an incomplete example at this point and should not be taken as any form of best practice or implemented in a production network.  Work is ongoing to refine the configurations within the repository to show a more complete policy allowing DIA access, potentially with content filtering rules for guest traffic.
 

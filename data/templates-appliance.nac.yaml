@@ -158,7 +158,7 @@ meraki:
           vlans_settings: true
           vlans:
             - vlan_id: 10
-              name: ${data_vlan_name}
+              name: "Data"
               subnet: ${vlan10_subnet}
               appliance_ip: ${vlan10_appliance_ip}
               ipv6:
@@ -171,7 +171,7 @@ meraki:
               #   - ${corp_dhcp_server2}
               mandatory_dhcp: false
             - vlan_id: 20
-              name: ${voice_vlan_name}
+              name: "Voice"
               subnet: ${vlan20_subnet}
               appliance_ip: ${vlan20_appliance_ip}
               ipv6:
@@ -184,7 +184,7 @@ meraki:
               #   - ${corp_dhcp_server2}
               mandatory_dhcp: false
             - vlan_id: 30
-              name: ${iot_vlan_name}
+              name: "Iot"
               subnet: ${vlan30_subnet}
               appliance_ip: ${vlan30_appliance_ip}
               ipv6:
@@ -197,7 +197,7 @@ meraki:
               #   - ${corp_dhcp_server2}
               mandatory_dhcp: false
             - vlan_id: 50
-              name: ${guest_vlan_name}
+              name: "Guest"
               subnet: ${vlan50_subnet}
               appliance_ip: ${vlan50_appliance_ip}
               ipv6:
@@ -208,7 +208,7 @@ meraki:
               dhcp_boot_options: false
               mandatory_dhcp: true
             - vlan_id: 999
-              name: ${infra_vlan_name}
+              name: "Infra"
               subnet: ${vlan999_subnet}
               appliance_ip: ${vlan999_appliance_ip}
               ipv6:

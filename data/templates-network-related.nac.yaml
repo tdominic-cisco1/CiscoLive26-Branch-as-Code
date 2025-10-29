@@ -108,11 +108,11 @@ meraki:
         group_policies:
           - name: ${data_vlan_group_policy}
             vlan_tagging:
-              vlan_id: ${default-vlan-id-data}
+              vlan_id: 10
           - name: ${voice_vlan_group_policy}
             vlan_tagging:
-              vlan_id: ${default-vlan-id-voice}
+              vlan_id: 20
           # Add additional group policies to match the VLANs defined in the branch.
           - name: ${iot_vlan_group_policy}
             vlan_tagging:
-              vlan_id: ${default-vlan-id-iot}
+              vlan_id: 30

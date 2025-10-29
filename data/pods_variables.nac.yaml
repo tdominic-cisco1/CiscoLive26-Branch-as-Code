@@ -88,7 +88,7 @@ meraki:
             #  - app_static_routes
             #
             #  From templates-inventory.nac.yaml
-            #  - sb112
+            #  - small_branch_inventory
             #
             #  From templates-network-related.nac.yaml
             #  - nw_setup
@@ -99,12 +99,14 @@ meraki:
             #  From nw_management
             #  - syslog_server
             #  - syslog_port
+            #  - netflow_server
+            #  - netflow_port
             #
             #  From switch
             #  - stack_name
             #  - access_stack_01
             #
-            #  From sb112
+            #  From small_branch_inventory
             #  - appliance-01
             #  - appliance-01-serial
             #  - switch-01
@@ -170,9 +172,6 @@ meraki:
             #  From wireless
             #  - data_wireless_ssid_name
             #  - guest_wireless_ssid_name
-            #  - default-vlan-id-data
-            #  - default-vlan-id-guest
-            #  - default-vlan-id-voice
             #  - data_ssid_schedules_enabled
             #  - guest_ssid_schedules_enabled
             #  - guest_wireless_client_bw_down
@@ -188,8 +187,7 @@ meraki:
             # From group_policies
             #  - data_vlan_group_policy
             #  - voice_vlan_group_policy
-            #  - default-vlan-id-data
-            #  - default-vlan-id-voice
+            #  - iot_vlan_group_policy
             #
             #  From app_static_routes
             #  - static_route1_subnet
@@ -203,6 +201,8 @@ meraki:
               variables:
                 syslog_server: 3.4.5.6
                 syslog_port: 514
+                netflow_server: 4.5.6.7
+                netflow_port: 2055
                 appliance_01_name: Branch2-appliance-01
                 access_switch_01_name: Branch2-Cat9300-01
                 access_switch_02_name: Branch2-Cat9300-02
@@ -221,32 +221,21 @@ meraki:
                 address: Wake Forest, N.C.
                 vlan10_subnet: 10.2.10.0/24
                 vlan10_appliance_ip: 10.2.10.1
-                # References to reserved ranges have been removed from the app_vlans template for all DHCP pools
-                # vlan10_dhcp_start: 10.2.10.40
-                # vlan10_dhcp_end: 10.2.10.50
                 vlan20_subnet: 10.2.20.0/24
                 vlan20_appliance_ip: 10.2.20.1
-                # References to reserved ranges have been removed from the app_vlans template for all DHCP pools
-                # vlan20_dhcp_start: 10.2.20.40
-                # vlan20_dhcp_end: 10.2.20.50
                 vlan30_subnet: 10.2.30.0/24
                 vlan30_appliance_ip: 10.2.30.1
-                # References to reserved ranges have been removed from the app_vlans template for all DHCP pools
-                # vlan30_dhcp_start: 10.2.30.40
-                # vlan30_dhcp_end: 10.2.30.50
+                vlan50_subnet: 10.2.50.0/24
+                vlan50_appliance_ip: 10.2.50.1/24
                 vlan999_appliance_ip: 10.2.255.1
                 vlan999_subnet: 10.2.255.0/24
                 hub_network_name: Unified Hub
                 data_wireless_ssid_name: Data
-                default-vlan-id-data: 10
-                default-vlan-id-voice: 20
-                data_vlan_id: 10
                 data_vlan_group_policy: Employees
                 voice_vlan_group_policy: Voice
+                iot_vlan_group_policy: Iot
                 data_ssid_schedules_enabled: true
                 guest_wireless_ssid_name: Guest
-                default-vlan-id-guest: 50
-                guest-vlan-id: 50
                 guest_wireless_client_bw_down: 0
                 guest_wireless_client_bw_up: 0
                 guest_wireless_ssid_bw_down: 0
