@@ -155,7 +155,6 @@ meraki:
       #      
       - name: app_vlans
         appliance:
-          vlans_settings: true
           vlans:
             - vlan_id: 10
               name: "Data"
