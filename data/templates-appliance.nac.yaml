@@ -37,15 +37,15 @@ meraki:
                   dynamic_dns:
                     prefix: "my-network"
                     enabled: true
-
+      #
       # The below code does the following:
       #
       # Security appliance AutoVPN configuration template for the hub network.
       #
       # Configures the network to which the template is applied as a hub and advertises the
-      # VLAN 10 (data) and VLAN 20 (voice) subnets across the VPN
-      # to the cloud. IP address and subnets for VLANs are specified as variables which
-      # are defined in the pods_variables.nac.yaml file.
+      # VLAN 10 (Data), VLAN 20 (Voice), VLAN 30 (Iot), and VLAN 999 (Infra) subnets across
+      # the VPN to the cloud. IP address and subnets for VLANs are specified as variables
+      # which are defined in the pods_variables.nac.yaml file.
       #
       - name: app_hub
         appliance:
@@ -56,17 +56,26 @@ meraki:
                       use_vpn: true
                     - local_subnet: ${vlan20_subnet}
                       use_vpn: true
+                    - local_subnet: ${vlan30_subnet}
+                      use_vpn: true
+                    - local_subnet: ${vlan999_subnet}
+                      use_vpn: true
       #
       # The below code does the following:
       #
       # Security appliance AutoVPN configuration template for branch networks.
       #
-      # Configures the branch netowrk to which the template is applied as a spoke with a single
-      # hard-coded hub named "Unified Hub" which is also the default route for all spoke networks.
+      # Configures the branch network to which the template is applied as a spoke with
+      # a single hub.  The name of the hub, which is specified as a variable, is also
+      # the default route for all spoke networks.
       #
-      # Advertises the VLAN 10 (data) and VLAN 20 (voice) subnets across the VPN
-      # to the cloud. IP address and subnets for VLANs are specified as variables which
-      # are defined in the pods_variables.nac.yaml file.
+      # Advertises the VLAN 10 (data), VLAN 20 (voice), VLAN 30 (iot), and VLAN 999
+      # (infra) subnets across the VPN to the cloud. VLAN 50 (Guest) is not advertised
+      # across the VPN.  The default VLAN (VLAN 1) is automatically configured by the 
+      # MX and does not appear within the YAML below.
+      # 
+      # IP address and subnets for VLANs are specified as variables which are defined
+      # in the pods_variables.nac.yaml file.
       #
       - name: app_spoke
         appliance:
@@ -80,16 +89,29 @@ meraki:
                       use_vpn: true
                     - local_subnet: ${vlan20_subnet}
                       use_vpn: true
+                    - local_subnet: ${vlan30_subnet}
+                      use_vpn: true
+                    - local_subnet: ${vlan50_subnet}
+                      use_vpn: false
+                    - local_subnet: ${vlan999_subnet}
+                      use_vpn: true
       #
       # The below code does the following:
       #
       # Security appliance LAN port configuration template.
-      # Configures and enables LAN ports 5, 6, 13, & 14 as trunks to the branch switch,
-      # allowing VLANs 1, 10, 20 and 30. Only port 6 was connected to the switch
-      # for validation. Native VLAN 1 on the trunk serves as an Infrastructure VLAN,
-      # allowing devices downstream of the security appliance to get IP addresses and
-      # communicate with the Cisco (formerly Meraki) cloud. VLANs 10, 20, & 30 correspond
-      # to Data, Voice, & Guest VLANs.
+      # Configures and enables LAN ports 5, 6, 13, & 14 as trunks to the branch switch.  
+      # These ports are specific to the MX85 secure router.  For MX95/105 secure routers
+      # the SFP LAN ports are ports 9 & 10.  If you are using an MX67 with two WAN ports,
+      # the LAN port range is ports 3 - 5.  If you are using an MX68 the LAN port range
+      # is ports 3 - 12, with ports 11 & 12 supporting POE+.  Depending upon the secure
+      # router model you are deploying, you will need to change the port_id_ranges you wish
+      # to enable and configure as trunks.
+      #
+      # Allows VLANs 1, 10, 20, 30, 50, and 999. Native VLAN 1 on the trunk serves to allow
+      # devices downstream of the security appliance to initially get IP addresses and
+      # communicate with the Cisco (formerly Meraki) cloud. Upon receiving their configurations,
+      # devices downstream of the secure router are configured with VLAN 999 (infra) as their 
+      # manangement VLAN.  VLANs 10, 20, 30, and 50 correspond to Data, Voice, IoT, and Guest VLANs.
       #
       - name: app_ports
         appliance:
@@ -101,100 +123,105 @@ meraki:
                             to: 14
               enabled: true
               type: trunk
-              allowed_vlans: "1,10,20,30"
+              allowed_vlans: "1,10,20,30,50,999"
               vlan: 1
       #
       # The below code does the following:
       #
       # Security appliance VLAN configuration template.
       #
-      # This template hardcodes the configuration for 4 VLANs - VLAN 10 (Data),
-      # VLAN 20 (Voice) and VLAN 30 (Guest).  For each
-      # VLAN, the IPv4 subnet and address of the security appliance are defined
-      # as variables.   IPv6 is disabled for each VLAN.
-
-      # A separate DHCP server instance is also configured within each VLAN to
-      # assign IP addresses to client devices for the VLAN, with the following
-      # example configuration:
+      # This template hardcodes the configuration for 5 VLANs - VLAN 10 (Data)
+      # VLAN 20 (Voice), VLAN 30 (IoT), VLAN 50 (Guest), and VLAN 999 (infra).
+      # For each VLAN, the IPv4 subnet and address of the security appliance 
+      # are defined as variables.  The VLAN names are also specified as
+      # variables, although the suggested names above indicate their function.
+      # IPv6 is disabled for each VLAN. 
       #
-      # - Mandatory IP address assignment via the security appliance
-      # - PXE boot disabled
-      # - Custom DNS server specified via the domain name "upstream_dns"
+      # For VLANs 10 (Data), 20 (Voice), and 30 (IoT) the configuration specifies
+      # relaying DHCP back to centralized corporate DHCP servers, configured as 
+      # variables.  
+      #
+      # For VLANs 30 (Guest), and 999 (Infra), a separate DHCP server instance is
+      # configured within each VLAN to assign IP addresses to client devices for the VLAN, 
+      # with the following example configuration:
+      #
+      # - Mandatory IP address assignment for VLAN 30 (Guest) only
+      # - DNS server specified as openDNS
+      # - No DHCP boot options specified
       # - DHCP lease time of 1 day
-      # - Reserved IP addresses (start and end) specified defined as variables
-      # - DHCP options 66 (tftp server) and 67 (bootfile) configured as examples
-      #   (even though PXE boot is disabled via the dhcp_boot_options setting)
-      # - No fixed IP address assignments
-      #
+      # - Fixed IP address assignments for VLAN 999 (Infra) corresponding to the
+      #   management interfaces of the switch and AP. This is to ensure these 
+      #   devices have a consistent IP address for sourcing syslog, Netflow, snmp, etc.
+      #      
       - name: app_vlans
         appliance:
+          vlans_settings: true
           vlans:
             - vlan_id: 10
               name: "Data"
-              subnet:  ${vlan10_subnet}
+              subnet: ${vlan10_subnet}
               appliance_ip: ${vlan10_appliance_ip}
               ipv6:
                 enabled: false
-              dns_nameservers: upstream_dns
+              # Temporary configuration until Terraform Provider is fixed
               dhcp_handling: "Run a DHCP server"
-              dhcp_lease_time: "1 day"
-              dhcp_boot_options: false
-              dhcp_options:
-                - code: "66"
-                  type: "text"
-                  value: "tftp.example.com"
-                - code: "67"
-                  type: "text"
-                  value: "bootfile"
-              reserved_ip_ranges:
-                - start: ${vlan10_dhcp_start}
-                  end: ${vlan10_dhcp_end}
-                  comment: "Reserved"
-              mandatory_dhcp: true
+              # dhcp_handling: "Relay DHCP to another server"
+              # dhcp_relay_server_ips:
+              #   - ${corp_dhcp_server1}
+              #   - ${corp_dhcp_server2}
+              mandatory_dhcp: false
             - vlan_id: 20
               name: "Voice"
               subnet: ${vlan20_subnet}
               appliance_ip: ${vlan20_appliance_ip}
               ipv6:
                 enabled: false
-              dns_nameservers: upstream_dns
+              # Temporary configuration until Terraform Provider is fixed
               dhcp_handling: "Run a DHCP server"
-              dhcp_lease_time: "1 day"
-              dhcp_boot_options: false
-              dhcp_options:
-                - code: "66"
-                  type: "text"
-                  value: "tftp.example.com"
-                - code: "67"
-                  type: "text"
-                  value: "bootfile"
-              reserved_ip_ranges:
-                - start: ${vlan20_dhcp_start}
-                  end: ${vlan20_dhcp_end}
-                  comment: "Reserved"
-              mandatory_dhcp: true
+              # dhcp_handling: "Relay DHCP to another server"
+              # dhcp_relay_server_ips:
+              #   - ${corp_dhcp_server1}
+              #   - ${corp_dhcp_server2}
+              mandatory_dhcp: false
             - vlan_id: 30
-              name: "Guest"
+              name: "Iot"
               subnet: ${vlan30_subnet}
               appliance_ip: ${vlan30_appliance_ip}
               ipv6:
                 enabled: false
-              dns_nameservers: upstream_dns
+              # Temporary configuration until Terraform Provider is fixed
+              dhcp_handling: "Run a DHCP server"
+              # dhcp_handling: "Relay DHCP to another server"
+              # dhcp_relay_server_ips:
+              #   - ${corp_dhcp_server1}
+              #   - ${corp_dhcp_server2}
+              mandatory_dhcp: false
+            - vlan_id: 50
+              name: "Guest"
+              subnet: ${vlan50_subnet}
+              appliance_ip: ${vlan50_appliance_ip}
+              ipv6:
+                enabled: false
+              dns_nameservers: opendns
               dhcp_handling: "Run a DHCP server"
               dhcp_lease_time: "1 day"
               dhcp_boot_options: false
-              dhcp_options:
-                - code: "66"
-                  type: "text"
-                  value: "tftp.example.com"
-                - code: "67"
-                  type: "text"
-                  value: "bootfile"
-              reserved_ip_ranges:
-                - start: ${vlan30_dhcp_start}
-                  end:  ${vlan30_dhcp_end}
-                  comment: "Reserved"
               mandatory_dhcp: true
+            - vlan_id: 999
+              name: "Infra"
+              subnet: ${vlan999_subnet}
+              appliance_ip: ${vlan999_appliance_ip}
+              ipv6:
+                enabled: false
+              dns_nameservers: opendns
+              dhcp_handling: "Run a DHCP server"
+              dhcp_lease_time: "1 day"
+              dhcp_boot_options: false
+              mandatory_dhcp: false
+              # Temporarily remove fixed IP assignments untils Terraform Provider is fixed
+              # fixed_ip_assignments:
+              #  ip: 10.250.1.11
+              #  name: 6c:c3:b2:7e:ae:0a
       #
       # The below code does the following:
       #

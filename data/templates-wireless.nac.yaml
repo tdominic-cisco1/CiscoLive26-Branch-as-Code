@@ -114,7 +114,7 @@ meraki:
       #       with backward compatibility for WPA2.  
       #
       #     - VLAN tagging is enabled with the assignment of the VLAN to which 
-      #       the Data SSID is assigned defined as a variable.  The Radius server 
+      #       the Data SSID is assigned hardcoded to VLAN 10.  The Radius server 
       #       overrides the default VLAN ID assigned to the Data SSID via group policy
       #       returned through the Filter-Id attribute. This is used to assign the
       #       VLAN to which wireless clients are assigned once authenticated.
@@ -157,7 +157,7 @@ meraki:
       #     - Authentication mode is set to open (no encryption).
       #
       #     - VLAN tagging is enabled with the assignment of the VLAN to which 
-      #       the Guest SSID is assigned defined as a variable.
+      #       the Guest SSID is hardcoded to be VLAN 50.
       #
       #     - Per-client and per-SSID rate limits are defined as variables
       #       within the YAML for the Guest SSID.
@@ -220,7 +220,7 @@ meraki:
               auth_mode: 8021x-radius
               available_on_all_aps: true
               band_selection: Dual band operation with Band Steering
-              default_vlan_id: ${default-vlan-id-data}
+              default_vlan_id: 10
               dot11r:
                 enabled: true
               dot11w:
@@ -234,7 +234,7 @@ meraki:
               lan_isolation: false
               radius:
                 accounting: true
-                accounting_servers: #How do we account for multiple servers?
+                accounting_servers:
                   - host: ${radius_accounting_server1_host}
                     port: 1813
                     secret: !env radius_accounting_server1_secret
@@ -246,7 +246,7 @@ meraki:
                 # failover_policy: Deny access #There seems to be no Dashboard, Terraform Provider, or API setting for this.
                 # load_balancing_policy: Round robin #There seems to be no Dashboard, Terraform Provider, or API setting for this.
                 override: true
-                servers: #How do we account for multiple servers
+                servers:
                   - host: ${radius_server1_host}
                     port: 1812
                     secret: !env radius_server1_secret
@@ -271,13 +271,13 @@ meraki:
                 default_rules: true
               use_vlan_tagging: true
               visible: true
-              # vlan_id: ${data-vlan-id} # Is this needed?
+              # vlan_id: 10 #Should not be needed
               wpa_encryption_mode: WPA3 Transition Mode
             - name: ${guest_wireless_ssid_name}
               auth_mode: open
               available_on_all_aps: true
               band_selection: Dual band operation
-              default_vlan_id: ${default-vlan-id-guest}
+              default_vlan_id: 50
               enabled: true 
               firewall_l3_firewall_rules:
                 allow_lan_access: false
@@ -308,4 +308,4 @@ meraki:
                 default_rules: true
               use_vlan_tagging: true
               visible: true
-              # vlan_id: ${guest-vlan-id} #Is this needed?
+              # vlan_id: 50 #Should not be needed

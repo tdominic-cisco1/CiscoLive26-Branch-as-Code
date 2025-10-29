@@ -24,7 +24,7 @@ meraki:
               ranges: []
           ## snmp queries, traps are network level setting and will part of the network tempalte
           snmp:
-            v2c: true
+            v2c: false
             v3: true
             v3_auth_mode: MD5
             v3_auth_pass: !env v3_auth_pass

@@ -75,6 +75,12 @@ meraki:
               - URLs
               - Wireless event log
               - Appliance event log
+        # Add Netflow collector and reporting without Encrypted Traffic Analytics
+        netflow:
+          collector_ip: ${netflow_server}
+          collector_port: ${netflow_port}
+          reporting: true
+          eta:  false   
       # 
       # The below code does the following:
       #
@@ -102,11 +108,11 @@ meraki:
         group_policies:
           - name: ${data_vlan_group_policy}
             vlan_tagging:
-              vlan_id: ${default-vlan-id-data}
+              vlan_id: 10
           - name: ${voice_vlan_group_policy}
             vlan_tagging:
-              vlan_id: ${default-vlan-id-voice}
+              vlan_id: 20
           # Add additional group policies to match the VLANs defined in the branch.
-          # - name: ${iot_vlan_group_policy}
-          #   vlan_tagging:
-          #     vlan_id: ${default-vlan-id-iot}
+          - name: ${iot_vlan_group_policy}
+            vlan_tagging:
+              vlan_id: 30
