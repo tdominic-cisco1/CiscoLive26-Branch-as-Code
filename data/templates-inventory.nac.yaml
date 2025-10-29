@@ -2,8 +2,8 @@
 #
 # This YAML file defines the following inventory related template:
 #
-# - Small Branch 112 (sb112)
-# - Small Branch sb112 template defines 1 Appliance, 1 Switch, and 2 Access Points
+# - Small Branch Inventory (small_branch_inventory)
+# - small_branch_inventory template defines 1 Appliance, 1 Switch, and 2 Access Points
 #
 # Each template defines network-level configuration which is
 # applicable to the inventory - meaning the security appliance,
