@@ -282,7 +282,7 @@ meraki:
                 vlan30_subnet: 10.2.30.0/24
                 vlan30_appliance_ip: 10.2.30.1
                 vlan50_subnet: 10.2.50.0/24
-                vlan50_appliance_ip: 10.2.50.1/24
+                vlan50_appliance_ip: 10.2.50.1
                 vlan999_appliance_ip: 10.2.255.1
                 vlan999_subnet: 10.2.255.0/24
                 hub_network_name: Unified Hub

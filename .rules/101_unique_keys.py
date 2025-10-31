@@ -12,6 +12,8 @@ class Rule:
         "meraki.domains.organizations.action_batches.action_batch_name",
         "meraki.domains.organizations.adaptive_policy_acls.name"
         "meraki.domains.organizations.adaptive_policy_acls.rules.name",
+        "meraki.domains.organizations.networks.appliance.ports.port_id_ranges.from",
+        "meraki.domains.organizations.networks.appliance.ports.port_id_ranges.to",
     ]
 
     @classmethod
