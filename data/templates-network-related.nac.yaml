@@ -38,7 +38,7 @@ meraki:
       # This template establishes management configurations:
       # - Local and remote status page access for troubleshooting the device directly
       # - SNMPv3 with user-based authentication for secure monitoring of MIBs
-      # - Centralized syslog and NetFlow collection for compliance and troubleshooting
+      # - Centralized syslog collection for compliance and troubleshooting
       # - Named VLAN support for dynamic RADIUS-based VLAN assignment
       #
       # Security Considerations:
@@ -47,7 +47,7 @@ meraki:
       # - Local status page should use strong credentials and the password is a minimum 12 chars
       #
       # Integration Requirements:
-      # - Syslog and NetFlow servers must be reachable from management VLAN
+      # - Syslog server must be reachable from management VLAN
       # - SNMP collector must support SNMPv3 with matching credentials, default encryption is DES
       # - Named VLANs require coordination with RADIUS server configuration
       #
@@ -75,11 +75,11 @@ meraki:
               - URLs
               - Wireless event log
               - Appliance event log
-        netflow:
-          collector_ip: ${netflow_server}
-          collector_port: ${netflow_port}
-          reporting: true
-          eta:  false   
+        # netflow:
+        #   collector_ip: ${netflow_server}
+        #   collector_port: ${netflow_port}
+        #   reporting: true
+        #   eta:  false   
       # 
       # The below code does the following:
       #

@@ -364,7 +364,7 @@ The small branch design, DNS services consist of the following:
 
 #### NetFlow Services ####
 
-NetFlow configuration for Unified Branch - Branch as Code consists of the configuration of the remote host and port to which NetFlow messages are to be sent, configured as variables defined in the *nw_management* template within the *data/templates-network-related.nac.yaml* file.  For the small branch design, the management interface of branch network equipment is moved from the default of VLAN 1 to the Infra VLAN (VLAN 999).  Since the Infra VLAN (VLAN 999) is advertised across the Auto VPN tunnels to the hub location, this supports centralized on-prem collection of NetFlow messages.
+NetFlow services are currently not included within the repository for the small branch design. Work is ongoing to include the configuration to support NetFlow services within the YAML files.
 
 ### Security Services ###
 
