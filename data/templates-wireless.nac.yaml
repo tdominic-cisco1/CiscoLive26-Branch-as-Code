@@ -24,9 +24,9 @@ meraki:
       # settings:  The settings sections configures various network-wide wireless 
       # device (AP) settings.
       #
-      # - The only parameter specified under settings is the upgrade strategy which is 
-      # hardcoded to minimize the time it takes to upgrade the APs.  All other parameters
-      # not specified are left at default values.
+      # - There are two parameters specified under settings: First is the upgrade strategy which is 
+      # hardcoded to minimize the time it takes to upgrade the APs.  The second is to disable wireless
+      # meshing, which prevents the APs from meshing.  All other parameters not specified are left at default values.
       #
       #  Please refer to the following URL for a full definition of the parameters 
       # available under wireless settings:
@@ -194,6 +194,7 @@ meraki:
         wireless:
           settings:
             upgrade_strategy: minimizeUpgradeTime
+            meshing: false
           rf_profiles:
             - name: Corp wireless rf profile
               band_selection_type: ssid
