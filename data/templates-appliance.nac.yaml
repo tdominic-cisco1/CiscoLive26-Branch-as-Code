@@ -1,18 +1,17 @@
 # The below code does the following:
 #
 # This YAML file defines templates which provide the following set of
-# Unified Branch services applicable to the security appliance:
+# Unified Branch services applicable to the secure router (security appliance):
 #
 # - Appliance settings - defined in the app_settings template
 # - AutoVPN configuration (spoke) - defined in the app_spoke template
+# - Hub settings - defined in the app_hub template 
 # - Port configuration - defined in the app_ports template
 # - VLAN configuration - defined in the app_vlans template
 # - Firewall configuration - defined in the app_fw template
-# - WAN uplink traffic shaping configuration - defined in the app_ts template
 # - Content filtering - defined in the app_content template
 # - Intrusion prevention - defined in the app_intrusion template
 # - Malware prevention - defined in the app_mal template
-# - WAN uplink traffic steering configuration - defined in the trafficsteering template
 # - Static route configuration - defined in the app_static_routes template
 #
 # Note that these templates are not related to templates
@@ -45,7 +44,9 @@ meraki:
       # Configures the network to which the template is applied as a hub and advertises the
       # VLAN 10 (Data), VLAN 20 (Voice), VLAN 30 (Iot), and VLAN 999 (Infra) subnets across
       # the VPN to the cloud. IP address and subnets for VLANs are specified as variables
-      # which are defined in the pods_variables.nac.yaml file.
+      # which are defined in the pods_variables.nac.yaml file. 
+      #
+      # Note this template may be unused as the hub name is imported in the current release.
       #
       - name: app_hub
         appliance:
@@ -133,8 +134,7 @@ meraki:
       # This template hardcodes the configuration for 5 VLANs - VLAN 10 (Data)
       # VLAN 20 (Voice), VLAN 30 (IoT), VLAN 50 (Guest), and VLAN 999 (infra).
       # For each VLAN, the IPv4 subnet and address of the security appliance 
-      # are defined as variables.  The VLAN names are also specified as
-      # variables, although the suggested names above indicate their function.
+      # are defined as variables.  The VLAN names are hardcoded.
       # IPv6 is disabled for each VLAN. 
       #
       # For VLANs 10 (Data), 20 (Voice), and 30 (IoT) the configuration specifies
@@ -151,7 +151,7 @@ meraki:
       # - DHCP lease time of 1 day
       # - Fixed IP address assignments for VLAN 999 (Infra) corresponding to the
       #   management interfaces of the switch and AP. This is to ensure these 
-      #   devices have a consistent IP address for sourcing syslog, Netflow, snmp, etc.
+      #   devices have a consistent IP address for sourcing syslog, NetFlow, snmp, etc.
       #      
       - name: app_vlans
         appliance:
@@ -163,7 +163,6 @@ meraki:
               appliance_ip: ${vlan10_appliance_ip}
               ipv6:
                 enabled: false
-              # Temporary configuration until Terraform Provider is fixed
               dhcp_handling: "Run a DHCP server"
               # dhcp_handling: "Relay DHCP to another server"
               # dhcp_relay_server_ips:
@@ -176,7 +175,6 @@ meraki:
               appliance_ip: ${vlan20_appliance_ip}
               ipv6:
                 enabled: false
-              # Temporary configuration until Terraform Provider is fixed
               dhcp_handling: "Run a DHCP server"
               # dhcp_handling: "Relay DHCP to another server"
               # dhcp_relay_server_ips:
@@ -189,7 +187,6 @@ meraki:
               appliance_ip: ${vlan30_appliance_ip}
               ipv6:
                 enabled: false
-              # Temporary configuration until Terraform Provider is fixed
               dhcp_handling: "Run a DHCP server"
               # dhcp_handling: "Relay DHCP to another server"
               # dhcp_relay_server_ips:
@@ -218,7 +215,6 @@ meraki:
               dhcp_lease_time: "1 day"
               dhcp_boot_options: false
               mandatory_dhcp: false
-              # Temporarily remove fixed IP assignments untils Terraform Provider is fixed
               # fixed_ip_assignments:
               #  ip: 10.250.1.11
               #  name: 6c:c3:b2:7e:ae:0a
@@ -256,7 +252,6 @@ meraki:
       #     translate the IDs into user-friengly names is ongoing.)
       #   - Deny traffic from host specified by name "abc.com"
       #   - Deny traffic from any host to port "161"
-      #     (Question:  Is this UDP or TCP, Source or Destination????)
       #   - Deny traffic to remote IP address "192.168.0.1"
       #   - Deny traffic to remote IP address "192.168.0.2" port "80"
       #
@@ -398,8 +393,8 @@ meraki:
       #
       # Static routes are used to reach subnets that are behind a layer 3 switch
       # or otherwise not directly connected to or configured on the WAN appliance.
-      # For Release 1 - Limited Availability it is assumed the switch attached to
-      # the security appliance is a L2 switch.  Hence there should be no static
+      # For this release it is assumed the switch attached to the secure router
+      # (security appliance) is a L2 switch.  Hence there should be no static
       # routes to be defined.  This section is therefore purely for example.
       #
       # This template demonstrates how to configure two static routes in which

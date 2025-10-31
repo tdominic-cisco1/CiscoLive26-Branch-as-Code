@@ -36,7 +36,6 @@ meraki:
     networks:
       - name: app_ts
         appliance:
-
             traffic_shaping:
                     #
                     #  ==============================================================

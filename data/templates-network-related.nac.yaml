@@ -38,7 +38,7 @@ meraki:
       # This template establishes management configurations:
       # - Local and remote status page access for troubleshooting the device directly
       # - SNMPv3 with user-based authentication for secure monitoring of MIBs
-      # - Centralized syslog collection for compliance and troubleshooting
+      # - Centralized syslog and NetFlow collection for compliance and troubleshooting
       # - Named VLAN support for dynamic RADIUS-based VLAN assignment
       #
       # Security Considerations:
@@ -47,7 +47,7 @@ meraki:
       # - Local status page should use strong credentials and the password is a minimum 12 chars
       #
       # Integration Requirements:
-      # - Syslog server must be reachable from management VLAN
+      # - Syslog and NetFlow servers must be reachable from management VLAN
       # - SNMP collector must support SNMPv3 with matching credentials, default encryption is DES
       # - Named VLANs require coordination with RADIUS server configuration
       #
@@ -75,7 +75,6 @@ meraki:
               - URLs
               - Wireless event log
               - Appliance event log
-        # Add Netflow collector and reporting without Encrypted Traffic Analytics
         netflow:
           collector_ip: ${netflow_server}
           collector_port: ${netflow_port}
@@ -92,7 +91,7 @@ meraki:
       # devices.  Each group policy returns the VLAN ID override 
       # applicable to the VLAN to which the client is assigned.
       #
-      # The YAML code below defines two group policies, with the 
+      # The YAML code below defines three group policies, with the 
       # policy group name and the VLAN assignment defined as
       # variables.  Since no other group policy parameters are
       # configured, they do not appear within the YAML code.  
@@ -112,7 +111,6 @@ meraki:
           - name: ${voice_vlan_group_policy}
             vlan_tagging:
               vlan_id: 20
-          # Add additional group policies to match the VLANs defined in the branch.
           - name: ${iot_vlan_group_policy}
             vlan_tagging:
               vlan_id: 30

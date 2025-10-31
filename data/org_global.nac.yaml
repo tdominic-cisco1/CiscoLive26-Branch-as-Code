@@ -22,7 +22,6 @@ meraki:
             api_authentication:
               enabled: false
               ranges: []
-          ## snmp queries, traps are network level setting and will part of the network tempalte
           snmp:
             v2c: false
             v3: true

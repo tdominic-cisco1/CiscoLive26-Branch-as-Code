@@ -22,10 +22,10 @@
 # Don't use wan_traffic_uplink_preferences (see templates-wan-ts.nac.yaml)
 # together with networks[].appliance.sdwan_internet_policies.
 #
-# the latter is a strictly better version of the former, though it requires a license.
+# The latter is a strictly better version of the former, though it requires a license.
 # The 2 resources share the same set of data in the API,
 # and preferences/policies with e.g. matching source get overridden by the resource created last.
-# Also, deletion of any of the resources deletes the data from the otheras well.
+# Also, deletion of any of the resources deletes the data from the other as well.
 # Examples below. Adjust as needed.
 #
 # Network as Code Documentation:
