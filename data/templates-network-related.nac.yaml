@@ -75,12 +75,11 @@ meraki:
               - URLs
               - Wireless event log
               - Appliance event log
-        # Add Netflow collector and reporting without Encrypted Traffic Analytics
-        netflow:
-          collector_ip: ${netflow_server}
-          collector_port: ${netflow_port}
-          reporting: true
-          eta:  false   
+        # netflow:
+        #   collector_ip: ${netflow_server}
+        #   collector_port: ${netflow_port}
+        #   reporting: true
+        #   eta:  false   
       # 
       # The below code does the following:
       #
@@ -92,7 +91,7 @@ meraki:
       # devices.  Each group policy returns the VLAN ID override 
       # applicable to the VLAN to which the client is assigned.
       #
-      # The YAML code below defines two group policies, with the 
+      # The YAML code below defines three group policies, with the 
       # policy group name and the VLAN assignment defined as
       # variables.  Since no other group policy parameters are
       # configured, they do not appear within the YAML code.  
@@ -112,7 +111,6 @@ meraki:
           - name: ${voice_vlan_group_policy}
             vlan_tagging:
               vlan_id: 20
-          # Add additional group policies to match the VLANs defined in the branch.
           - name: ${iot_vlan_group_policy}
             vlan_tagging:
               vlan_id: 30

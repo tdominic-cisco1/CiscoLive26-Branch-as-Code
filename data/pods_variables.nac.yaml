@@ -34,9 +34,9 @@ meraki:
         #
         # The below code does the following:
         #
-        # Defines / creates an organization named with
-        # hardcoded name of "CX Meraki Lab", along with
-        # a single branch network.
+        # Defines / creates an organization named with the name specified as
+        # an environmental variable, along with a single branch network 
+        # hardcoded with the name Unified Branch 2.
         #
         - name: !env org_name
           managed: false
@@ -44,7 +44,7 @@ meraki:
             #
             # The below code does the following:
             #
-            # Defines/creates the spoke network named "Unified Branch 1".
+            # Defines/creates the spoke network named "Unified Branch 2".
             #
             # =====================================================================
             # HOW TO USE THESE TEMPLATES
@@ -71,21 +71,22 @@ meraki:
             #
             # =====================================================================
             # VARIABLES AND TEMPLATES USED
-            # Assigns the following templates from the associated YAML
-            # files as follows:
+            # Assigns the following templates from the associated YAML files as follows:
             # =====================================================================
             #
             #  From templates-appliance.nac.yaml
             #  - app_settings
             #  - app_spoke
+            #  - app_ports
             #  - app_vlans
             #  - app_fw
-            #  - app_ts
             #  - app_content
             #  - app_intrusion
             #  - app_malware
-            #  - tfsteering
             #  - app_static_routes
+            #
+            #  From templates_internet-policies.nac.yaml
+            #  - internet_policies
             #
             #  From templates-inventory.nac.yaml
             #  - small_branch_inventory
@@ -93,34 +94,40 @@ meraki:
             #  From templates-network-related.nac.yaml
             #  - nw_setup
             #  - nw_management
+            #  - group_policies
+            #
+            #  From templates-switch.nac.yaml
             #  - switch
+            #  - switch_stacks
+            #
+            #  From templates-wan-connectivity.nac.yaml
+            #  - appl_comonitoring
+            #
+            #  From templates-wan-ts.nac.yaml
+            #  - app_ts
+            #
+            #  From templates-wan-uplinks.nac.yaml
+            #  - wan_dhcp_dhcp
+            #  - wan_static_dhcp
+            #  - wan_dhcp_static
+            #  - wan_static_static
+            #  - wan_ppoe_dhcp
+            #  - wan_dhcp_ppoe
+            #  - wan_ppoe_ppoe
+            #  - wan_vlan_vlan
+            #  - wan_vlan_static_dhcp
+            #  - wan_ipv4_dhcp_dhcp
+            #  - wan_ipv4_static_dhcp
+            #  - wan_p2p_31
+            #  - wan_enterprise_vlan
+            #
+            #  From templates-wireless.nac.yaml
             #  - wireless
             #
-            #  From nw_management
-            #  - syslog_server
-            #  - syslog_port
-            #  - netflow_server
-            #  - netflow_port
-            #
-            #  From switch
-            #  - stack_name
-            #  - access_stack_01
-            #
-            #  From small_branch_inventory
-            #  - appliance-01
-            #  - appliance-01-serial
-            #  - switch-01
-            #  - switch-01-serial
-            #  - ap-01
-            #  - ap-01-serial
-            #  - ap-02
-            #  - ap-02-serial
-            #  - lat
-            #  - lng
-            #  - address
-            #
             # ------------------------------------------------------------------
-            #  From wan-uplinks templates:
+            # Assigns the following variables from the associated templates as follows:
+            #
+            #  From the templates within the wan-uplinks.nac.yaml file:
             #
             #  APPLIANCE:
             #  - appliance_01_serial: String - Device serial number (format: QXXX-XXXX-XXXX)
@@ -159,42 +166,91 @@ meraki:
             #  - wan2_ipv6_dns: List - IPv6 DNS servers
             #
             # ------------------------------------------------------------------
-            #  From app_spoke & app_vlans
-            #  - vlan10_subnet
-            #  - vlan20_subnet
-            #  - vlan30_subnet
             #
-            #  From app_vlans
-            #  - vlan10_appliance_ip
-            #  - vlan20_appliance_ip
-            #  - vlan30_appliance_ip
+            #  From app_ts template:
+            #  - wan_limit_up: Integer (min=0, max=1000000) - MX upstream per-client rate-limit (0 = unlimited)
+            #  - wan_limit_down: Integer (min=0, max=1000000) - MX downstream per-client rate-limit (0 = unlimited)
+            #  - wan1_limit_up: Integer (min=0, max=1000000) - MX WAN1 interface upstream rate-limit (0 = unlimited)
+            #  - wan1_limit_down: Integer (min=0, max=1000000) - MX WAN1 interface downstream rate-limit (0 = unlimited)
+            #  - wan2_limit_up: Integer (min=0, max=1000000) - MX WAN2 interface upstream rate-limit (0 = unlimited)
+            #  - wan2_limit_down: Integer (min=0, max=1000000) - MX WAN2 interface downstream rate-limit (0 = unlimited)
+            #
+            #  From app_spoke, app_vlans, & internet_policies templates:
+            #  - vlan10_subnet: String - IPv4 address with CIDR of VLAN 10 (Date)
+            #  - vlan20_subnet: String - IPv4 address with CIDR of VLAN 20 (Voice)
+
+            #  From app_spoke & app_vlans tempates:
+            #  - vlan30_subnet: String - IPv4 address with CIDR of VLAN 30 (Iot)
+            #  - vlan50_subnet: String - IPv4 address with CIDR of VLAN 50 (Guest)
+            #  - vlan999_subnet: String - IPv4 address with CIDR ov VLAN 999 (Infra)
+            #
+            #  From app_vlans template: 
+            #  - vlan10_appliance_ip: String - IPv4 address of MX for VLAN 10 (Data)
+            #  - vlan20_appliance_ip: String - IPv4 address of MX for VLAN 20 (Voice)
+            #  - vlan30_appliance_ip: String - IPv4 address of MX for VLAN 30 (Iot)
+            #  - vlan50_appliance_ip: String - IPv4 address of MX for VLAN 50 (Guest)
+            #  - vlan999_appliance_ip: String - IPv4 address of MX for VLAN 999 (Infra)
+            #  - corp_dhcp_server1: String - IPv4 address of remote DHCP Server 1
+            #  - corp_dhcp_server2: String - IPv4 address of remote DHCP Server 2
+            #
+            #  From app_static_routes template:
+            #  - static_route1_subnet: String - IPv4 address with CIDR
+            #  - static_route1_gw: String - IPv4 gateway address
+            #  - static_route2_subnet: String - IPv4 address with CIDR
+            #  - static_route2_gw: String - IPv4 gateway address
+            #
+            #  From small_branch_inventory template:
+            #  - appliance_01_name: String - Descriptive device name for MX
+            #  - appliance_01_serial: String - Device serial number for MX
+            #  - lat: String - Latitude coordinates for devices in the network
+            #  - lng: String - Longitude coordinates for devices in the network
+            #  - address: String - Location address for devices in the network
+            #  - access_switch_01_name: String - Descriptive device name for first switch
+            #  - access_switch_01_serial: String - Device serial number for first switch
+            #  - access_switch_02_name: String - Descriptive device name for second switch
+            #  - access_switch_02_serial: String - Device serial number for second switch
+            #  - ap_01_name: String - Descriptive device name for first AP
+            #  - ap_01_serial: String - Device serial number for first AP
+            #  - ap_02_name: String - Descriptive device name for second AP
+            #  - ap_02_serial: String - Device serial number for second AP
+            #
+            # From nw_setup template:
+            #  - time_zone: String - Time Zone (ex. America/Los_Angeles)
+            #  - network_notes: String
+            #
+            #  From nw_management template:
+            #  - syslog_server: String - IPv4 address of remote syslog server
+            #  - syslog_port: Integer (min=1, max=65535) - Syslog server port
+            #  - netflow_server: String - IPv4 address of remote NetFlow server
+            #  - netflow_port:  Integer (min=1, max=65535) - NetFlow server port
+            #
+            # From group_policies template:
+            #  - data_vlan_group_policy: String - Group policy name for device assignment to VLAN 10 (Data)
+            #  - voice_vlan_group_policy: String - Group policy name for device assignment to VLAN 20 (Voice)
+            #  - iot_vlan_group_policy: String - Group policy name for device assignment to VLAN 30 (Iot)
+            #
+            # From switch and wireless templates:
+            #  - radius_accounting_server1_host: String - IPv4 address of the first RADIUS accounting server
+            #  - radius_accounting_server1_port: Integer (min=1, max=65535) - First RADIUS accounting server port
+            #  - radius_server1_host: String - IPv4 address of the first RADIUS server
+            #  - radius_server1_port: Integer (min=1, max=65535) - First RADIUS server port
+            #
+            #  From switch template:
+            #  - switch_mtu_size: Integer (min=1, max=9578) - MTU size of the switch
+            #  - access_stack_01_name: String - Descriptive name for the switch stack
+            #  - access_switch_01_name String - Descriptive name for first switch in the stack
+            #  - access_switch_02_name String - Descriptive name for second switch in the stack
             #
             #  From wireless
-            #  - data_wireless_ssid_name
-            #  - guest_wireless_ssid_name
-            #  - data_ssid_schedules_enabled
-            #  - guest_ssid_schedules_enabled
-            #  - guest_wireless_client_bw_down
-            #  - guest_wireless_client_bw_up
-            #  - guest_wireless_ssid_bw_down
-            #  - guest_wireless_ssid_bw_up
-            #  - guest_ssid_welcome_message
-            #  - radius_accounting_server1_host
-            #  - radius_accounting_server1_port
-            #  - radius_server1_host
-            #  - radius_server1_port
-            #
-            # From group_policies
-            #  - data_vlan_group_policy
-            #  - voice_vlan_group_policy
-            #  - iot_vlan_group_policy
-            #
-            #  From app_static_routes
-            #  - static_route1_subnet
-            #  - static_route1_gw
-            #  - static_route2_subnet
-            #  - static_route2_gw
-            #
+            #  - data_wireless_ssid_name: String - Descriptive name for the SSID corresponding to employee traffic
+            #  - guest_wireless_ssid_name:  String - Descriptive name for the SSID corresponding to guest traffic
+            #  - data_ssid_schedules_enabled: Boolean - Enable Data SSID unavailability schedule 
+            #  - guest_ssid_schedules_enabled:  Boolean - Enable Guest SSID unavailability schedule 
+            #  - guest_wireless_client_bw_down: Integer (min=0, max=1000000) - Guest SSID upstream per-client rate-limit (0 = unlimited)
+            #  - guest_wireless_client_bw_up: Integer (min=0, max=1000000) - Guest SSID downstream per-client rate-limit (0 = unlimited)
+            #  - guest_wireless_ssid_bw_down: Integer (min=0, max=1000000) - Guest SSID upstream rate-limit (0 = unlimited)
+            #  - guest_wireless_ssid_bw_up: Integer (min=0, max=1000000) - Guest SSID upstream rate-limit (0 = unlimited)
+            #  - guest_ssid_welcome_message: String - Message displayed in Guest SSID pass-through splash page
             #
             - name: Unified Branch 2
               templates: [nw_setup, nw_management, app_ports, switch, small_branch_inventory, wan_dhcp_dhcp, wireless, app_settings, app_spoke,  app_vlans, app_fw, app_ts,app_content, app_intrusion, app_mal, internet_policies, app_static_routes, group_policies]
@@ -264,11 +320,12 @@ meraki:
                 wan1_limit_up: 1000 ## JMB to  confirm the value
                 wan2_limit_down: 1000 ## JMB to  confirm the value
                 wan2_limit_up: 1000 ## JMB to  confirm the value
-
+            #
             # The below code does the following:
             #
             # Defines/creates the hub network named "Unified Hub".
             #
             # Managed is set to false - this makes the module aware of it for lookups without trying to create it.
+            #
             - name: Unified Hub
               managed: false

@@ -3,10 +3,12 @@
 # This YAML file defines the following inventory related template:
 #
 # - Small Branch Inventory (small_branch_inventory)
-# - small_branch_inventory template defines 1 Appliance, 1 Switch, and 2 Access Points
+# - small_branch_inventory template defines 1 Secure Router 
+#   (Security Appliance), 1 Switch Stack with 2 Switches, 
+#    and 2 Access Points
 #
 # Each template defines network-level configuration which is
-# applicable to the inventory - meaning the security appliance,
+# applicable to the inventory - meaning the secure router,
 # switch, and AP devices - within the site.
 #
 # Note that these templates are not related to templates
@@ -17,9 +19,14 @@
 # hub configuration template.
 #
 # The hub configuration template configures defines the
-# device (security appliance)
-# and configures parameters specific to those devices
-# within the site / network to which the template is applied.
+# device (security appliance) and configures parameters
+# specific to those devices within the site / network to 
+# which the template is applied.
+#
+# For the current version of Unified Branch - Branch as Code,
+# since only the hub name is require for branch configuration,
+# the hub is imported.  Hence the hub YAML configuration below 
+# has been commented out. 
 #
 meraki:
   template:
@@ -56,12 +63,15 @@ meraki:
        # and configures parameters specific to those devices
        # within the site / network to which the template is applied.
        #
+       # Note that this repository uses the words appliance, security appliance, 
+       # and secure router to all refer to the MX security appliance.
+       #
        - name: small_branch_inventory
          devices:
           #
           # The below code does the following:
           #
-          # Appliance configuration
+          # Secure router (Appliance) configuration
           #
           # Defines the name, serial number, geolocation coordinates
           # (latitude & longitude), and address variables for the
@@ -79,14 +89,14 @@ meraki:
           #
           # The below code does the following:
           #
-          # The switch configuration
+          # The switch configurations
           #
           # Defines the name, serial number, geolocation coordinates
           # (latitude & longitude), and address variables for the
-          # first switch within the site to which the template
+          # first and second switches within the site to which the template
           # is applied.
           #
-          # Hardcodes the ports 1 - 13 of the switch to be trunk
+          # Hardcodes the ports 1 - 13 of the switches to be trunk
           # ports allowing specific VLANs.  Rapid Spanning-Tree Protocol
           # (RTSP) is enabled by default on the trunk ports. Link negotiation
           # (speed and duplex) is set to auto negotiate by default.
@@ -97,6 +107,8 @@ meraki:
           # Link negotiation (speed and duplex) is set to auto
           # negotiate.
           #
+          # Note, you may need to change the port_id_ranges depending 
+          # upon which switch models you choose to deploy within your branch.
           #
           - name: ${access_switch_01_name}
             serial: ${access_switch_01_serial}

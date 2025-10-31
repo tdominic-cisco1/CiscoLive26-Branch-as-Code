@@ -208,7 +208,6 @@ meraki:
                     - "5"
                 - ssid_name: ${data_wireless_ssid_name}
                   band_operation_mode: dual
-            ###      band_operation_mode: multi TEST IN DETAIL WITH WIFI7 AP
                   band_steering: true
                   bands:
                     - "2.4"
@@ -243,8 +242,6 @@ meraki:
                     secret: !env radius_accounting_server1_secret
                 attribute_for_group_policies: Filter-Id
                 coa: false
-                # failover_policy: Deny access #There seems to be no Dashboard, Terraform Provider, or API setting for this.
-                # load_balancing_policy: Round robin #There seems to be no Dashboard, Terraform Provider, or API setting for this.
                 override: true
                 servers:
                   - host: ${radius_server1_host}
@@ -271,7 +268,6 @@ meraki:
                 default_rules: true
               use_vlan_tagging: true
               visible: true
-              # vlan_id: 10 #Should not be needed
               wpa_encryption_mode: WPA3 Transition Mode
             - name: ${guest_wireless_ssid_name}
               auth_mode: open
@@ -308,4 +304,3 @@ meraki:
                 default_rules: true
               use_vlan_tagging: true
               visible: true
-              # vlan_id: 50 #Should not be needed
