@@ -28,9 +28,9 @@
 # bandwidth limits for all traffic from all clients on each WAN uplink.
 # This is essentially equivalent to sub-line rate limiting to the
 # speed of carrier, even though the physical connection may be 1 Gbps
-# Ethernet.  The example configuration sets the rate-limit to 700,000 Kbps
-# (700 Mbps) upstream and downstream for both WAN uplinks.
-#
+# Ethernet.  The example configuration sets the rate-limit to 400,000 Kbps
+# (400 Mbps) upstream and downstream for WAN 1 uplinks and 500 Mbps for WAN 2.
+# The limits are configured as variables so that they can be easily adjusted. 
 meraki:
   template:
     networks:
@@ -71,31 +71,22 @@ meraki:
                         rules:
                           - name: Rule 01
                             definitions:
+                            # Application categories and applications can be found by running /networks/{networkId}/appliance/firewall/l7FirewallRules/applicationCategories API call
                               - type: applicationCategory
-                                value: "meraki:layer7/category/24"
+                                value: "meraki:layer7/category/24" # "Databases & cloud services"
                               - type: application
-                                value: meraki:layer7/application/332
-                              - type: application
-                                value: meraki:layer7/application/2249
-                              - type: application
-                                value: meraki:layer7/application/351
-                              - type: application
-                                value: meraki:layer7/application/2248
-                              - type: application
-                                value: meraki:layer7/application/2542
+                                value: meraki:layer7/application/332 # "Amazon RDS"
                             per_client_bandwidth_limits:
                                 settings: custom
                                 bandwidth_limits:
                                   limit_up: 1000
                                   limit_down: 1000
-                            dscp_tag_value: 18
+                            dscp_tag_value: 10
                             priority: high
                           - name: Rule 02
                             definitions:
-                              - type: applicationCategory
-                                value: "meraki:layer7/category/24"
                               - type: application
-                                value: meraki:layer7/application/332
+                                value: meraki:layer7/application/332 # "Amazon RDS"
                             per_client_bandwidth_limits:
                                 settings: ignore
                             dscp_tag_value: 18

@@ -314,12 +314,12 @@ meraki:
                 switch_mtu_size: 9176
                 time_zone: America/New_York
                 network_notes: This is a small branch network created via Netascode.
-                wan_limit_down: 2000 ## JMB to  confirm the value
-                wan_limit_up: 2000  ## JMB to confirm the value
-                wan1_limit_down: 1000 ## JMB to  confirm the value
-                wan1_limit_up: 1000 ## JMB to  confirm the value
-                wan2_limit_down: 1000 ## JMB to  confirm the value
-                wan2_limit_up: 1000 ## JMB to  confirm the value
+                wan_limit_down: 0
+                wan_limit_up: 0
+                wan1_limit_down: 400000
+                wan1_limit_up: 400000
+                wan2_limit_down: 500000
+                wan2_limit_up: 500000
             #
             # The below code does the following:
             #
