@@ -1,13 +1,16 @@
 terraform {
-  required_providers {
-    meraki = {
-      source  = "ciscodevnet/meraki"
-      version = "= 1.5.0" # Fixed to 1.5.0 untill Port IDs moved to range, PR #1677
-     }
+  cloud {
+
+    organization = "CX-Branch"
+
+    workspaces {
+      name = "cx-branch"
+    }
   }
 }
 
+
 module "meraki" {
-  source = "github.com/netascode/terraform-meraki-nac-meraki"
-  yaml_directories = ["data/"]
+  source           = "github.com/netascode/terraform-meraki-nac-meraki?ref=v0.5.0"
+  yaml_directories = ["data"]
 }

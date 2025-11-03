@@ -70,6 +70,7 @@ abbreviations = {
     "dst" : "destination",
     "src": "source",
     "org": "organization",
+    "ip_ver": "ip_version",
 }
 
 def unabbreviate_string(s):
@@ -89,35 +90,41 @@ def unabbreviate_superset(x):
     if isinstance(x, dict):
         ret = {}
         for k, v in x.items():
-            for kk in unabbreviate_string(k):
+            keys_to_use = unabbreviate_string(k)
+            if k in abbreviations:
+                keys_to_use.append(abbreviations[k])
+            for kk in keys_to_use:
                 ret[kk] = unabbreviate_superset(v)
         return ret
     return x
 
-def _validate_subset(superset, subset):
+def _validate_subset(superset, subset, superset_path="", subset_path=""):
     if str(superset) == str(subset):
         return True
     if subset is None:
         return True
     superset = camel_to_snake(superset)
     superset = unabbreviate_superset(superset)
-    logger.info("###")
-    logger.info(superset)
-    logger.info(subset)
+    logger.info(f"Actual superset ({superset_path}): {json.dumps(superset, sort_keys=True, indent=4)}")
+    logger.info(f"Expected subset ({subset_path}): {json.dumps(subset, sort_keys=True, indent=4)}")
     if type(superset) != type(subset):
         return False
     if type(subset) == dict:
         for k, v in subset.items():
             if k == "secret" or k == "password":
                 continue
-            if not _validate_subset(superset.get(k, None), v):
+            child_superset_path = f"{superset_path}.{k}"
+            child_subset_path = f"{subset_path}.{k}"
+            if not _validate_subset(superset.get(k, None), v, child_superset_path, child_subset_path):
                 return False
         return True
     elif type(subset) == list:
-        for i in subset:
+        for subset_i, subset_item in enumerate(subset):
             found = False
-            for j in superset:
-                if _validate_subset(j, i):
+            for superset_i, superset_item in enumerate(superset):
+                child_superset_path = f"{superset_path}[{superset_i}]"
+                child_subset_path = f"{subset_path}[{subset_i}]"
+                if _validate_subset(superset_item, subset_item, child_superset_path, child_subset_path):
                     found = True
                     break
             if not found:
@@ -135,7 +142,7 @@ def unflatten_dicts(data, add_key):
     """
     Make a single-item dict with add_key as the key and data as the value.
     If data is a list, make each item a single-item dict.
-    
+
     >>> unflatten_dicts(["a", "b"], "name")
     [{"name": "a"}, {"name": "b"}]
 
@@ -146,7 +153,7 @@ def unflatten_dicts(data, add_key):
 
     if isinstance(data, list):
         return [{add_key: i} for i in data]
-    
+
     return {add_key: data}
 
 def unflatten_dicts_in_property(data, prop, add_key):
@@ -182,6 +189,25 @@ def unflatten_dicts_in_property(data, prop, add_key):
         k: unflatten_dicts(v, add_key) if k == prop else v
         for k, v in data.items()
     }
+
+def get_list_item_by_key(l, key, value):
+    """
+    Return the first element of l that has the given key with the given value.
+
+    >>> get_list_item_by_key([
+        {"networkName": "a", "data": "a_data"},
+        {"networkName": "b", "data": "b_data"},
+    ], "networkName", "a")
+    {"networkName": "a", "data": "a_data"}
+
+    The usecase is e.g. extracting data for a particular network
+    from the response of an organization-level endpoint.
+    """
+
+    try:
+        return next((item for item in l if item.get(key) == value))
+    except (StopIteration, AttributeError):
+        raise Exception(f"Dict with {key} == {value} is not found in list {l}")
 
 def _get_switch_stack_id(stacks, name):
     for s in stacks:
@@ -265,17 +291,18 @@ def _get_request_caching(session, url):
     logger.info(f"Returning url {url} result from a fresh request: {rjson}")
     return rjson
 
-def _get_id_by_possible_ids(d, possible_ids):
-    for i in possible_ids:
-        if i in d:
-            return str(d[i])
-    raise Exception("could not find id by possible ids:" + json.dumps(d) +" "+json.dumps(possible_ids))
+def _get_resource_id(resource, possible_id_props):
+    for id_prop in possible_id_props:
+        if id_prop in resource:
+            return str(resource[id_prop])
+    raise Exception("could not find id by possible ids:" + json.dumps(resource) +" "+json.dumps(possible_id_props))
 
 special_res_names = {
-    "switch/routing/multicast/rendezvousPoints": "interfaceIp"
+    "switch/routing/multicast/rendezvousPoints": "interfaceIp",
+    "earlyAccess/features/optIns": "shortName",
 }
 
-def _get_child_data(session, api_path, url_acc, resource_names, possible_ids):
+def _get_child_data(session, api_path, url_acc, resource_names, id_props):
     url_acc += "/"+api_path[0]
     resources = _get_request_caching(session, url_acc.strip("/"))
     if len(api_path) == 1:
@@ -285,7 +312,7 @@ def _get_child_data(session, api_path, url_acc, resource_names, possible_ids):
     for r in resources:
         print(r)
         if r[res_id] == resource_names[0]:
-            return _get_child_data(session, api_path[1:], url_acc+"/"+_get_id_by_possible_ids(r, possible_ids), resource_names[1:], possible_ids)
+            return _get_child_data(session, api_path[1:], url_acc+"/"+_get_resource_id(r, id_props), resource_names[1:], id_props)
     raise Exception("could not find resource by name")
 
 def _set_suite_var(var, data):
@@ -301,9 +328,14 @@ def _fix_devices_serials(session, obj, org_id):
     return obj
 
 def get_meraki_data(url, resource_names, suite_variable):
-    session = request_session()
     resource_names = eval(resource_names)
-    possible_ids = [x.strip("{}") for x in re.findall(API_PATH_ID_REGEX, url)+["id", "groupId"]][1:]
+    data = _get_meraki_data(url, resource_names)
+    _set_suite_var(suite_variable, data)
+    return data
+
+def _get_meraki_data(url, resource_names):
+    session = request_session()
+    possible_ids = _possible_id_props_from_url(url)
     api_path = [p.strip("/") for p in re.split(API_PATH_ID_REGEX, url)]
     org_resource = False
     if api_path[0] == "organizations":
@@ -318,9 +350,7 @@ def get_meraki_data(url, resource_names, suite_variable):
         raise Exception(f"Could not find organization named {resource_names[0]} in {orgs}")
     if org_resource:
         print(api_path, resource_names)
-        data = _get_child_data(session, api_path, f"{API_BASE}/organizations/{org_id}", resource_names[1:], possible_ids)
-        _set_suite_var(suite_variable, data)
-        return data
+        return _get_child_data(session, api_path, f"{API_BASE}/organizations/{org_id}", resource_names[1:], possible_ids)
     top_resource_id_name = "id"
     if api_path[0] == "devices":
         top_resource_id_name = "serial"
@@ -345,12 +375,160 @@ def get_meraki_data(url, resource_names, suite_variable):
     if url == "/networks/{networkId}/appliance/ports":
         for p in child_data:
             p["port_id"] = p["number"]
-    _set_suite_var(suite_variable, child_data)
     return child_data
+
+def _possible_id_props_from_url(url):
+    return [x.strip("{}") for x in re.findall(API_PATH_ID_REGEX, url)+["id", "groupId"]][1:]
 
 def validate_per_ssid_settings(all_ssids, my_ssid):
     ssids_map = {d["name"].lower() : d for _, d in all_ssids.items()}
     return validate_subset(ssids_map[my_ssid["ssid_name"].lower()], {k : v for k, v in my_ssid.items() if k != "ssid_name"})
+
+def validate_appliance_per_ssid_settings(api_data, my_data, ssids):
+    ssids_numbers = {s["name"].lower() : s["number"] for s in ssids}
+    logger.info("ssids_numbers")
+    logger.info(ssids_numbers)
+    per_ssid_settings = {str(ssids_numbers[s["ssid_name"]]) : {k : v for k, v in s.items() if k != "ssid_name"} for s in my_data}
+    logger.info("per_ssid_settings")
+    logger.info(per_ssid_settings)
+    return validate_subset(api_data, per_ssid_settings)
+
+def _map_application_id_to_api(type_value_dict):
+    new_type_value_dict = type_value_dict.copy()
+    if type_value_dict.get("type") in ("application", "applicationCategory"):
+        new_type_value_dict["value"] = {"id": type_value_dict["value"]}
+    return new_type_value_dict
+
+def _map_country_id_to_api(type_value_dict):
+    new_type_value_dict = type_value_dict.copy()
+    if type_value_dict.get("type") in ("blockedCountries", "allowedCountries"):
+        new_type_value_dict["value"] = type_value_dict["value_countries"]
+        del new_type_value_dict["value_countries"]
+    return new_type_value_dict
+
+def _map_at_path(data, path, func):
+    if isinstance(data, list):
+        return [_map_at_path(item, path, func) for item in data]
+
+    if path == "":
+        return func(data)
+
+    if not isinstance(data, dict):
+        # Nothing at path, so nothing to change - return data as is.
+        return data
+
+    steps = path.split(".")
+    next_step, further_steps = steps[0], steps[1:]
+    further_path = ".".join(further_steps)
+
+    new_data = data.copy()
+    if next_step in data:
+        new_data[next_step] = _map_at_path(new_data[next_step], further_path, func)
+    return new_data
+
+def map_application_ids_to_api(data, path=""):
+    """
+    Adjust the data from YAML to match the API format like the provider does:
+    https://github.com/CiscoDevNet/terraform-provider-meraki/blob/5e28e94fb9feaddb7e0e20cceaf848cc565b6ab2/internal/provider/model_meraki_appliance_l7_firewall_rules.go#L74-L81
+    """
+
+    return _map_at_path(data, path, _map_application_id_to_api)
+
+def map_country_ids_to_api(data, path=""):
+    """
+    Adjust the data from YAML to match the API format like the provider does:
+    https://github.com/CiscoDevNet/terraform-provider-meraki/blob/5e28e94fb9feaddb7e0e20cceaf848cc565b6ab2/internal/provider/model_meraki_appliance_l7_firewall_rules.go#L82-L86
+    """
+
+    return _map_at_path(data, path, _map_country_id_to_api)
+
+def map_names_to_ids(data, url, parent_names, path="", name_prop="", id_prop=""):
+    """
+    Convert names to IDs at path
+    by fetching url (like "Get Meraki Data    <url>    <parent_names, name>").
+    If name_prop is not "", take names from <path>.<name_prop>.
+    If id_prop is not "", put names at <path>.<id_prop>, replacing <path>.<name_prop> if any.
+
+    >>> map_names_to_ids(["netascode-network-01"], "/networks/{networkId}", "['Dev-WB']")
+    ['L_4005951868546057359']
+
+    >>> map_names_to_ids(
+        [
+            {
+                "performance_class": {
+                    "custom_performance_class_name": "Radius",
+                    "type": "custom",
+                },
+            },
+        ],
+        "/networks/{networkId}/appliance/trafficShaping/customPerformanceClasses/{customPerformanceClassId}",
+        "['Dev-WB', 'netascode-network-01']",
+        path="performance_class",
+        name_prop="custom_performance_class_name",
+        id_prop="custom_performance_class_id")
+    [
+        {
+            "performance_class": {
+                "custom_performance_class_id": "4005951868546056226",
+                "type": "custom",
+            },
+        },
+    ]
+
+    """
+
+    parent_names = eval(parent_names)
+    return _map_at_path(data, path, lambda data: _map_name_to_id(data, url, parent_names, name_prop, id_prop))
+
+def _map_name_to_id(data, url, parent_names, name_prop, id_prop):
+    if name_prop != "":
+        name = data.get(name_prop)
+        if name is None:
+            return data
+    else:
+        name = data
+
+    resource = _get_meraki_data(url, parent_names + [name])
+    resource_id_props = _possible_id_props_from_url(url)
+    id = _get_resource_id(resource, resource_id_props)
+
+    if id_prop != "":
+        if not isinstance(data, dict):
+            data = {}
+        new_data = data.copy()
+        if name_prop != "":
+            new_data.pop(name_prop, None)
+        new_data[id_prop] = id
+        return new_data
+    else:
+        return id
+
+def rename_property(data, old_name, new_name, path=""):
+    """
+    If data[old_name] exists at path, rename it to data[new_name].
+
+    >>> rename_property(
+        [
+            {'ipv4_address': '1.2.3.4', 'trusted_server_name': 's1'},
+            {'ipv4_address': '1.2.3.4', 'trusted_server_name': 's2'},
+        ],
+        "ipv4_address",
+        "ipv4")
+    [
+        {'ipv4': '1.2.3.4', 'trusted_server_name': 's1'},
+        {'ipv4': '1.2.3.4', 'trusted_server_name': 's2'},
+    ]
+    """
+
+    return _map_at_path(data, path, lambda data: _rename_property(data, old_name, new_name))
+
+def _rename_property(data, old_name, new_name):
+    new_data = data.copy()
+    if old_name in new_data:
+        new_data[new_name] = new_data[old_name]
+        del new_data[old_name]
+
+    return new_data
 
 def clear_meraki_api_cache():
     _delete_cache()

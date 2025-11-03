@@ -1,11 +1,16 @@
 pipeline {
     agent {
         docker {
-            image 'danischm/nac:0.1.5-beta0'
-            args '-v /var/run/docker.sock:/var/run/docker.sock' // If you need Docker in Docker
+            image 'danischm/nac:0.1.6'
             label 'digidev'
             args '-u root'
         }
+    }
+
+    options {
+        disableConcurrentBuilds()
+        newContainerPerStage()
+        timeout(time: 1, unit: 'HOURS')
     }
 
     environment {
@@ -19,13 +24,25 @@ pipeline {
         org = 'netascode'
         org_admin = 'netascode-admin'
         org_admin_email = 'admin-branch@netascode.cisco.com'
-        network_name = 'Unified Branch 2'
+        v3_auth_pass = 'Cisco12345'
+        v3_priv_pass = 'Cisco12345'
+        local_status_page_username = 'admin'
+        local_page_username = 'admin'
+        local_status_page_password = 'Cisco!12345C60972A'
+        local_page_password = 'Cisco!12345C60972A'
+        radius_accounting_server1_secret = 'Cisco12345!'
+        radius_server1_secret = 'Cisco12345!'
+        snmp_username = 'admin'
+        snmp_passphrase = 'Cisco12345'
         MERAKI_API_KEY_BRANCH = credentials('MERAKI_API_KEY_BRANCH')
+        MERAKI_API_KEY = credentials('MERAKI_API_KEY_BRANCH')
         WEBEX_TOKEN = credentials('WEBEX_TOKEN')
         WEBEX_ROOM_ID = 'Y2lzY29zcGFyazovL3VzL1JPT00vNTFmMGNmODAtYjI0My0xMWU5LTljZjUtNWY0NGQ2ZTlmYWY0'
         GIT_COMMIT_MESSAGE = sh(script: 'git config --global --add safe.directory "*" && git log -1 --pretty=%B ${GIT_COMMIT}', returnStdout: true).trim()
         GIT_COMMIT_AUTHOR = sh(script: 'git show -s --pretty=%an', returnStdout: true).trim()
         GIT_EVENT = "${env.CHANGE_ID != null ? 'Pull Request' : 'Push'}"
+        TF_TOKEN_app_terraform_io = credentials('TF_TOKEN_app_terraform_io_branch')
+        TF_VAR_meraki_api_key = "${MERAKI_API_KEY_BRANCH}"
     }
 
     stages {
@@ -33,12 +50,34 @@ pipeline {
             steps {
                 script {
                     echo "📦 Starting merge model process in ./workspaces..."
+
                     dir('workspaces') {
                         sh "find . ! -name 'main.tf' ! -name '.' -print"
+
                         echo "🚀 Running terraform init..."
-                        sh "terraform init || { echo '❌ terraform init failed.'; exit 1; }"
+                        sh """
+                            terraform init || {
+                                echo '❌ terraform init failed.'
+                                exit 1
+                            }
+                        """
+
+                        echo "🔍 Checking Terraform Cloud connectivity..."
+                        sh """
+                            curl -v https://app.terraform.io/.well-known/terraform.json || {
+                                echo '⚠️ Terraform Cloud connectivity check failed.'
+                                echo 'Continuing with deployment...'
+                            }
+                        """
+
                         echo "⚙️ Running terraform apply..."
-                        sh "terraform apply -auto-approve || { echo '❌ terraform apply failed.'; exit 1; }"
+                        sh """
+                            terraform apply -auto-approve || {
+                                echo '❌ terraform apply failed.'
+                                exit 1
+                            }
+                        """
+
                         echo "📄 Checking for merged_configuration.nac.yaml..."
                         sh """
                             if [ ! -f merged_configuration.nac.yaml ]; then
@@ -48,8 +87,17 @@ pipeline {
                                 echo "✅ merged_configuration.nac.yaml created successfully."
                             fi
                         """
+
+                        sleep 5
+                        sh 'ls -lh merged_configuration.nac.yaml'
+                        sh "chmod 644 merged_configuration.nac.yaml"
+                        stash includes: 'merged_configuration.nac.yaml', name: 'mergedConfig'
                     }
-                    stash includes: 'workspaces/merged_configuration.nac.yaml', name: 'mergedConfig'
+                }
+            }
+            post {
+                always {
+                    archiveArtifacts artifacts: 'workspaces/merged_configuration.nac.yaml', allowEmptyArchive: true
                 }
             }
         }
@@ -58,7 +106,6 @@ pipeline {
             steps {
                 script {
                     unstash 'mergedConfig'
-                    
                     echo "🔍 Checking Terraform formatting..."
                     sh "terraform fmt -check | tee fmt_output.txt"
                     sh """
@@ -90,7 +137,6 @@ pipeline {
         }
 
         stage('Plan') {
-            when { branch 'main' }
             steps {
                 script {
                     sh "rm -rf .terraform/modules"
@@ -99,10 +145,7 @@ pipeline {
                     sh "terraform plan -out=plan.tfplan -input=false"
                     sh "terraform show -no-color plan.tfplan > plan.txt"
                     sh "terraform show -json plan.tfplan | jq > plan.json"
-                    // Note: The gitlab-comment.py script is GitLab specific and may need to be adapted
-                    // for Jenkins (e.g., to comment on a GitHub PR or update a Jenkins build description).
-                    // sh "python3 .ci/gitlab-comment.py"
-                    echo "Skipping GitLab comment script in Jenkins."
+                    echo "✅ Plan completed and stored in Terraform Cloud."
                 }
             }
             post {
@@ -113,7 +156,6 @@ pipeline {
         }
 
         stage('Deploy') {
-            when { branch 'main' }
             steps {
                 script {
                     sh "terraform init -input=false"
@@ -123,7 +165,6 @@ pipeline {
         }
 
         stage('Test') {
-            when { branch 'main' }
             parallel {
                 stage('Integration') {
                     steps {
@@ -177,11 +218,27 @@ pipeline {
     post {
         success {
             echo '✅ Pipeline succeeded. Sending notification...'
-            // sh "python3 .ci/webex-notification-gitlab.py -s" // Adapt this script for Jenkins
+            // Send notification
+            sh "BUILD_STATUS=${currentBuild.currentResult} python3 .scripts/webex-notification-jenkins.py"
+
+            // Clean local workspace only; Terraform Cloud state preserved
+            cleanWs()
         }
-        failure {
-            echo '❌ Pipeline failed. Sending notification...'
-            // sh "python3 .ci/webex-notification-gitlab.py -f" // Adapt this script for Jenkins
+
+        unsuccessful {
+            echo "❌ Pipeline did not succeed. Sending notification and cleaning up..."
+
+            // Send failure notification
+            sh "BUILD_STATUS=${currentBuild.currentResult} python3 .scripts/webex-notification-jenkins.py"
+
+            // Destroy all Terraform-managed resources from root
+            sh '''
+                terraform init -input=false
+                terraform destroy -auto-approve || true
+            '''
+
+            // Clean local workspace
+            cleanWs()
         }
     }
 }
