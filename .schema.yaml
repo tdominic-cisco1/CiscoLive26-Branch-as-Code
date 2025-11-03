@@ -9,7 +9,7 @@ meraki:
   domains: list(include('domains'), required=False)
   template: include('template', required=False)
 domains:
-  name: str(min=1, max=5)
+  name: str(min=1, max=127)
   url: str(min=1, max=255, required=False)
   organizations: list(include('organizations'))
   administrator: include('organizations_admin')
