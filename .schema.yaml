@@ -805,7 +805,7 @@ networks_appliance_vlan:
   dhcp_relay_server_ips: list(ip(required=False), required=False)
   dhcp_boot_next_server: ip(required=False)
   dhcp_boot_filename: str(min=1, max=127, required=False)
-  fixed_ip_assignments: include('networks_appliance_vlans_fixed_ip_assignments', required=False)
+  fixed_ip_assignments: list(include('networks_appliance_vlans_fixed_ip_assignments'), required=False)
   reserved_ip_ranges: list(include('networks_appliance_vlans_reserved_ip_range'), required=False)
   dns_nameservers: regex('^(upstream_dns|google_dns|opendns|custom)$', '^((25[0-5]|2[0-4][0-9]|1[0-9]{2}|[1-9]?[0-9])\\.){3}(25[0-5]|2[0-4][0-9]|1[0-9]{2}|[1-9]?[0-9])(\n((25[0-5]|2[0-4][0-9]|1[0-9]{2}|[1-9]?[0-9])\\.){3}(25[0-5]|2[0-4][0-9]|1[0-9]{2}|[1-9]?[0-9]))*$', '^([a-zA-Z0-9-]{1,63}\\.)+[a-zA-Z]{2,6}(\n([a-zA-Z0-9-]{1,63}\\.)+[a-zA-Z]{2,6})*$', required=False)
 networks_appliance_vlans_dhcp_option:
@@ -813,8 +813,9 @@ networks_appliance_vlans_dhcp_option:
   type: enum('hex', 'integer', 'ip', 'text')
   value: str(min=1, max=127)
 networks_appliance_vlans_fixed_ip_assignments:
-  ip: ip(required=False)
-  name: str(min=1, max=127, required=False)
+  name: str(min=1, max=127)
+  mac: mac()
+  ip: ip()
 networks_appliance_vlans_ipv6:
   enabled: bool(required=False)
   prefix_assignments: list(include('networks_appliance_vlans_ipv6_prefix_assignment'), required=False)
