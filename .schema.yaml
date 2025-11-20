@@ -1658,8 +1658,6 @@ networks_wireless_rf_profile:
   per_ssid_settings: list(include('networks_wireless_rf_profiles_per_ssid_settings'), required=False)
   flex_radios: list(include('networks_wireless_rf_profiles_flex_radios'), required=False)
   client_balancing: bool(required=False)
-  is_indoor_default: bool(required=False)
-  is_outdoor_default: bool(required=False)
 networks_wireless_rf_profiles_ap_band_settings:
   band_operation_mode: enum('2.4ghz', '5ghz', '6ghz', 'dual', 'multi', required=False)
   bands: list(enum('2.4', '5', '6', 'disabled', required=False), required=False)
