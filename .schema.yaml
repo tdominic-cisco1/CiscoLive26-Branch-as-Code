@@ -1509,7 +1509,7 @@ networks_switch_stp_stp_bridge_priority:
 networks_syslog_server:
   host: str(min=1, max=127)
   port: int(min=0, max=65535)
-  roles: list(str(min=1, max=127))
+  roles: list(enum('Wireless Event log', 'Appliance Event log', 'Switch Event log', 'Air Marshal events', 'Flows', 'URLs', 'IDS alerts', 'Security events'))
 networks_traffic_analysis:
   mode: enum('basic', 'detailed', 'disabled', required=False)
   custom_pie_chart_items: list(include('networks_traffic_analysis_custom_pie_chart_item'), required=False)
