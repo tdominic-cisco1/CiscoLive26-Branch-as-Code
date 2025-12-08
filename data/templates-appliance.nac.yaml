@@ -192,10 +192,10 @@ meraki:
               appliance_ip: ${vlan50_appliance_ip}
               dns_nameservers: opendns
               # dhcp_handling: "Run a DHCP server"
-              # dhcp_handling: "Relay DHCP to another server"
               # dhcp_lease_time: "1 day"
               # dhcp_boot_options: false
               mandatory_dhcp: false
+              dhcp_handling: "Relay DHCP to another server"
               dhcp_relay_server_ips:
                 - ${corp_dhcp_server1}
                 - ${corp_dhcp_server2}
