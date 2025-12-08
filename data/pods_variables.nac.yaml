@@ -285,8 +285,6 @@ meraki:
                 vlan50_appliance_ip: 10.2.50.1
                 vlan999_appliance_ip: 10.2.255.1
                 vlan999_subnet: 10.2.255.0/24
-                corp_dhcp_server1: 10.2.10.2
-                corp_dhcp_server2: 10.2.10.3
                 hub_network_name: Unified Hub
                 data_wireless_ssid_name: Data
                 data_vlan_group_policy: Employees
@@ -322,6 +320,7 @@ meraki:
                 wan1_limit_up: 400000
                 wan2_limit_down: 500000
                 wan2_limit_up: 500000
+                corp_dhcp_server1: 192.168.128.1
                 fixed_ip_sw1: 192.168.128.6
                 switch_1_mac: 34:88:18:45:3f:00
                 fixed_ip_sw2: 192.168.128.5

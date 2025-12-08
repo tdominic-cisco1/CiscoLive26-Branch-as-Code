@@ -180,11 +180,11 @@ meraki:
               name: "Iot"
               subnet: ${vlan30_subnet}
               appliance_ip: ${vlan30_appliance_ip}
-              # dhcp_handling: "Run a DHCP server"
-              dhcp_handling: "Relay DHCP to another server"
-              dhcp_relay_server_ips:
-                - ${corp_dhcp_server1}
-                - ${corp_dhcp_server2}
+              dhcp_handling: "Run a DHCP server"
+              # dhcp_handling: "Relay DHCP to another server"
+              # dhcp_relay_server_ips:
+              #   - ${corp_dhcp_server1}
+              #   - ${corp_dhcp_server2}
               mandatory_dhcp: false
             - vlan_id: 50
               name: "Guest"
@@ -200,7 +200,11 @@ meraki:
               subnet: ${vlan999_subnet}
               appliance_ip: ${vlan999_appliance_ip}
               dns_nameservers: opendns
-              dhcp_handling: "Run a DHCP server"
+              # dhcp_handling: "Run a DHCP server"
+              dhcp_handling: "Relay DHCP to another server"
+              dhcp_relay_server_ips:
+                - ${corp_dhcp_server1}
+                # - ${corp_dhcp_server2}
               dhcp_lease_time: "1 day"
               dhcp_boot_options: false
               mandatory_dhcp: false
