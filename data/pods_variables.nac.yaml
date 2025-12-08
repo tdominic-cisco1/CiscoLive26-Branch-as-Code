@@ -323,13 +323,13 @@ meraki:
                 ## corp_dhcp_server1 and corp_dhcp_server2 IPs must be reoutable from the MX appliance
                 corp_dhcp_server1: 10.1.1.2
                 corp_dhcp_server2: 10.1.1.3
-                fixed_ip_sw1: 192.168.128.6
+                fixed_ip_sw1: 10.2.255.91
                 switch_1_mac: 34:88:18:45:3f:00
-                fixed_ip_sw2: 192.168.128.5
+                fixed_ip_sw2: 10.2.255.92
                 switch_2_mac: 34:88:18:d1:b6:80
-                fixed_ip_ap1: 192.168.128.4
+                fixed_ip_ap1: 10.2.255.93
                 ap_1_mac: cc:6e:2a:00:ca:60
-                fixed_ip_ap2: 192.168.128.2
+                fixed_ip_ap2: 10.2.255.94
                 ap_2_mac: cc:6e:2a:49:31:10
             #
             # The below code does the following:
