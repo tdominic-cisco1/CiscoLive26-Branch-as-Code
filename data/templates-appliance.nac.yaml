@@ -205,7 +205,6 @@ meraki:
               appliance_ip: ${vlan999_appliance_ip}
               dns_nameservers: opendns
               dhcp_handling: "Run a DHCP server"
-              dhcp_handling: "Relay DHCP to another server"
               dhcp_lease_time: "1 day"
               dhcp_boot_options: false
               mandatory_dhcp: false
