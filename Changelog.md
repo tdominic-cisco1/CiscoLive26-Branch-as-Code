@@ -2,13 +2,15 @@
 
 December 2025
 
+- Add support for networks netflow configuration
+
 - Capitalize "Event" in Syslog events names (folowing Mearki API change)
 
 - Removed support for IPv6 from VLAN settings, as well as from schema (following the schama change)
 
         "ipv6:
-            enabled: false
-        "    
+            enabled: false"
+      
 - Removed "is_indoor_default" from schema and configuration 
 
 - DHCP Relay Support (dhcp_relay_server_ips)
