@@ -2,7 +2,15 @@
 
 December 2025
 
+- Update to Module version to 0.6.0
+
 - Add support for networks netflow configuration
+
+- Added DHCP Relay Support (dhcp_relay_server_ips)
+
+- Added support for fixed_ip_assignments 
+
+### Breaking changes: 
 
 - Capitalize "Event" in Syslog events names (folowing Mearki API change)
 
@@ -12,12 +20,6 @@ December 2025
             enabled: false"
       
 - Removed "is_indoor_default" from schema and configuration 
-
-- DHCP Relay Support (dhcp_relay_server_ips)
-
-- Support for fixed_ip_assignments 
-
-- Update to Module version to 0.5.1 
 
 
 ## 1.0.0
