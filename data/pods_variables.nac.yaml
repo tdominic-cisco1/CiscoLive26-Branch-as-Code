@@ -257,8 +257,8 @@ meraki:
               variables:
                 syslog_server: 3.4.5.6
                 syslog_port: 514
-                # netflow_server: 4.5.6.7
-                # netflow_port: 2055
+                netflow_server: 4.5.6.7
+                netflow_port: 2055
                 appliance_01_name: Branch2-appliance-01
                 access_switch_01_name: Branch2-Cat9300-01
                 access_switch_02_name: Branch2-Cat9300-02
@@ -320,6 +320,18 @@ meraki:
                 wan1_limit_up: 400000
                 wan2_limit_down: 500000
                 wan2_limit_up: 500000
+                ## corp_dhcp_server1 and corp_dhcp_server2 IPs must be reoutable from the MX appliance
+                corp_dhcp_server1: 10.1.1.2
+                corp_dhcp_server2: 10.1.1.3
+                fixed_ip_sw1: 10.2.255.91
+                switch_1_mac: aa:bb:cc:dd:ee:fa
+                fixed_ip_sw2: 10.2.255.92
+                switch_2_mac: aa:bb:cc:dd:ee:fb
+                fixed_ip_ap1: 10.2.255.93
+                ap_1_mac: aa:bb:cc:dd:ee:fc
+                fixed_ip_ap2: 10.2.255.94
+                ap_2_mac: aa:bb:cc:dd:ee:fd
+                
             #
             # The below code does the following:
             #
