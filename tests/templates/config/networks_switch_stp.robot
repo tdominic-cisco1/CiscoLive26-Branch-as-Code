@@ -18,7 +18,10 @@ Verify {{ organization.name }}/networks/{{ network.name }}/switch_stp/rstp{% if 
 {% endif %}
 Verify {{ organization.name }}/networks/{{ network.name }}/switch_stp/stp_bridge_priority{% if switch_stp.stp_bridge_priority is defined %}
     [Setup]   Get Meraki Data   /networks/{networkId}/switch/stp   ['{{ organization.name }}', '{{ network.name }}']   switch_stp
+    ${switch_stp}=    Group Switch STP By Bridge Priority    ${switch_stp}    path=stpBridgePriority
     ${evaluated}=    Evaluate    {{ switch_stp.stp_bridge_priority }}
+    ${evaluated}=    Group Switch STP By Bridge Priority    ${evaluated}
+    ${evaluated}=    Map Names To Ids    ${evaluated}    /devices/{serial}    ['{{ organization.name }}']    path=switches
     ${validated}=    Validate Subset     ${switch_stp}[stpBridgePriority]    ${evaluated}
     Should Be True   ${validated}
 

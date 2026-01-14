@@ -29,6 +29,7 @@ Verify {{ organization.name }}/networks/{{ network.name }}/appliance_vpn_site_to
 Verify {{ organization.name }}/networks/{{ network.name }}/appliance_vpn_site_to_site_vpn/subnets{% if appliance_vpn_site_to_site_vpn.subnets is defined %}
     [Setup]   Get Meraki Data   /networks/{networkId}/appliance/vpn/siteToSiteVpn   ['{{ organization.name }}', '{{ network.name }}']   appliance_vpn_site_to_site_vpn
     ${evaluated}=    Evaluate    {{ appliance_vpn_site_to_site_vpn.subnets }}
+    ${appliance_vpn_site_to_site_vpn}=    Filter API Site To Site VPN Subnets    ${appliance_vpn_site_to_site_vpn}    ${evaluated}
     ${validated}=    Validate Subset     ${appliance_vpn_site_to_site_vpn}[subnets]    ${evaluated}
     Should Be True   ${validated}
 

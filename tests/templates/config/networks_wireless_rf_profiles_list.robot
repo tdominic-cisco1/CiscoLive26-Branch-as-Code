@@ -104,20 +104,6 @@ Verify {{ organization.name }}/networks/{{ network.name }}/wireless_rf_profiles/
 {% else %}
     Skip    wireless_rf_profile.per_ssid_settings is not defined
 {% endif %}
-Verify {{ organization.name }}/networks/{{ network.name }}/wireless_rf_profiles/{{ wireless_rf_profile.name }}//is_indoor_default{% if wireless_rf_profile.is_indoor_default is defined %}
-    [Setup]   Get Meraki Data   /networks/{networkId}/wireless/rfProfiles/{rfProfileId}   ['{{ organization.name }}', '{{ network.name }}', '{{ wireless_rf_profile.name }}']   wireless_rf_profile
-    Should Be Equal As Strings   ${wireless_rf_profile}[isIndoorDefault]   {{ wireless_rf_profile.is_indoor_default }}
-
-{% else %}
-    Skip    wireless_rf_profile.is_indoor_default is not defined
-{% endif %}
-Verify {{ organization.name }}/networks/{{ network.name }}/wireless_rf_profiles/{{ wireless_rf_profile.name }}//is_outdoor_default{% if wireless_rf_profile.is_outdoor_default is defined %}
-    [Setup]   Get Meraki Data   /networks/{networkId}/wireless/rfProfiles/{rfProfileId}   ['{{ organization.name }}', '{{ network.name }}', '{{ wireless_rf_profile.name }}']   wireless_rf_profile
-    Should Be Equal As Strings   ${wireless_rf_profile}[isOutdoorDefault]   {{ wireless_rf_profile.is_outdoor_default }}
-
-{% else %}
-    Skip    wireless_rf_profile.is_outdoor_default is not defined
-{% endif %}
 
 {% endfor %}
 

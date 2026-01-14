@@ -11,6 +11,7 @@ Library    ../myutils.py
 {% set appliance_firewall_l3_firewall_rules = network.appliance.firewall.l3_firewall_rules | default({}, true) %}
 Verify {{ organization.name }}/networks/{{ network.name }}/appliance.firewall.l3_firewall_rules.rules{% if appliance_firewall_l3_firewall_rules.rules is defined %}
     [Setup]   Get Meraki Data   /networks/{networkId}/appliance/firewall/l3FirewallRules   ['{{ organization.name }}', '{{ network.name }}']   appliance_firewall_l3_firewall_rules
+    ${appliance_firewall_l3_firewall_rules}=    Filter Out Items By Key    ${appliance_firewall_l3_firewall_rules}    path=rules    key=comment    values=['Default rule']
     ${evaluated}=    Evaluate    {{ appliance_firewall_l3_firewall_rules.rules }}
     ${validated}=    Validate Subset     ${appliance_firewall_l3_firewall_rules}[rules]    ${evaluated}
     Should Be True   ${validated}

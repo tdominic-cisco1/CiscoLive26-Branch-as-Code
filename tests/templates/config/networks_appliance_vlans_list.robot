@@ -92,6 +92,7 @@ Verify {{ organization.name }}/networks/{{ network.name }}/appliance_vlans/{{ ap
 Verify {{ organization.name }}/networks/{{ network.name }}/appliance_vlans/{{ appliance_vlan.name }}//fixed_ip_assignments{% if appliance_vlan.fixed_ip_assignments is defined %}
     [Setup]   Get Meraki Data   /networks/{networkId}/appliance/vlans/{vlanId}   ['{{ organization.name }}', '{{ network.name }}', '{{ appliance_vlan.name }}']   appliance_vlan
     ${evaluated}=    Evaluate    {{ appliance_vlan.fixed_ip_assignments }}
+    ${evaluated}=    Map Fixed IP Assignments To API    ${evaluated}
     ${validated}=    Validate Subset     ${appliance_vlan}[fixedIpAssignments]    ${evaluated}
     Should Be True   ${validated}
 
