@@ -1,6 +1,6 @@
 ## 1.1.0
 
-December 2025
+January 2026
 
 - Update to Module version to 0.6.0
 
@@ -10,7 +10,7 @@ December 2025
 
 - Added support for fixed_ip_assignments 
 
-### Breaking changes: 
+Breaking changes: 
 
 - Capitalize "Event" in Syslog events names (folowing Mearki API change)
 
