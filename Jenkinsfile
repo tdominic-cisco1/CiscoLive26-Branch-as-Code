@@ -14,6 +14,13 @@ pipeline {
     }
 
     environment {
+        // Branch 1 = Medium Branch
+        Me_Appliance_1 = credentials('Me_Appliance_1')
+        Me_Appliance_2 = credentials('Me_Appliance_2')
+        Me_Switch_1 = credentials('Me_Switch_1')
+        Me_Switch_2 = credentials('Me_Switch_2')
+        Me_AP_1= credentials('Me_AP_1')
+        // Branch 2 = Small Branch
         Appliance = credentials('Appliance')
         AP = credentials('AP')
         AP2 = credentials('AP2')
