@@ -45,9 +45,9 @@ meraki:
             - name: Unified Branch 001
               templates: [nw_setup, nw_management, app_ports, switch, small_branch_inventory, wan_dhcp_dhcp, wireless, app_settings, app_spoke, app_vlans, app_fw, app_ts, app_content, app_intrusion, app_mal, internet_policies, app_static_routes, group_policies]
               variables:
-                syslog_server: 3.4.5.6
+                syslog_server: 172.16.1.10
                 syslog_port: 514
-                netflow_server: 4.5.6.7
+                netflow_server: 172.16.1.11
                 netflow_port: 2055
                 appliance_01_name: Store001-appliance-01
                 access_switch_01_name: Store001-Cat9300-01
@@ -122,9 +122,9 @@ meraki:
             - name: Unified Branch 002
               templates: [nw_setup, nw_management, app_ports, switch, small_branch_inventory, wan_dhcp_dhcp, wireless, app_settings, app_spoke, app_vlans, app_fw, app_ts, app_content, app_intrusion, app_mal, internet_policies, app_static_routes, group_policies]
               variables:
-                syslog_server: 3.4.5.6
+                syslog_server: 172.16.1.10
                 syslog_port: 514
-                netflow_server: 4.5.6.7
+                netflow_server: 172.16.1.11
                 netflow_port: 2055
                 appliance_01_name: Store002-appliance-01
                 access_switch_01_name: Store002-Cat9300-01
@@ -199,9 +199,9 @@ meraki:
             - name: Unified Branch 003
               templates: [nw_setup, nw_management, app_ports, switch, small_branch_inventory, wan_dhcp_dhcp, wireless, app_settings, app_spoke, app_vlans, app_fw, app_ts, app_content, app_intrusion, app_mal, internet_policies, app_static_routes, group_policies]
               variables:
-                syslog_server: 3.4.5.6
+                syslog_server: 172.16.1.10
                 syslog_port: 514
-                netflow_server: 4.5.6.7
+                netflow_server: 172.16.1.11
                 netflow_port: 2055
                 appliance_01_name: Store003-appliance-01
                 access_switch_01_name: Store003-Cat9300-01
@@ -276,9 +276,9 @@ meraki:
             - name: Unified Branch 004
               templates: [nw_setup, nw_management, app_ports, switch, small_branch_inventory, wan_dhcp_dhcp, wireless, app_settings, app_spoke, app_vlans, app_fw, app_ts, app_content, app_intrusion, app_mal, internet_policies, app_static_routes, group_policies]
               variables:
-                syslog_server: 3.4.5.6
+                syslog_server: 172.16.1.10
                 syslog_port: 514
-                netflow_server: 4.5.6.7
+                netflow_server: 172.16.1.11
                 netflow_port: 2055
                 appliance_01_name: Store004-appliance-01
                 access_switch_01_name: Store004-Cat9300-01
@@ -353,9 +353,9 @@ meraki:
             - name: Unified Branch 005
               templates: [nw_setup, nw_management, app_ports, switch, small_branch_inventory, wan_dhcp_dhcp, wireless, app_settings, app_spoke, app_vlans, app_fw, app_ts, app_content, app_intrusion, app_mal, internet_policies, app_static_routes, group_policies]
               variables:
-                syslog_server: 3.4.5.6
+                syslog_server: 172.16.1.10
                 syslog_port: 514
-                netflow_server: 4.5.6.7
+                netflow_server: 172.16.1.11
                 netflow_port: 2055
                 appliance_01_name: Store005-appliance-01
                 access_switch_01_name: Store005-Cat9300-01
@@ -430,9 +430,9 @@ meraki:
             - name: Unified Branch 006
               templates: [nw_setup, nw_management, app_ports, switch, small_branch_inventory, wan_dhcp_dhcp, wireless, app_settings, app_spoke, app_vlans, app_fw, app_ts, app_content, app_intrusion, app_mal, internet_policies, app_static_routes, group_policies]
               variables:
-                syslog_server: 3.4.5.6
+                syslog_server: 172.16.1.10
                 syslog_port: 514
-                netflow_server: 4.5.6.7
+                netflow_server: 172.16.1.11
                 netflow_port: 2055
                 appliance_01_name: Store006-appliance-01
                 access_switch_01_name: Store006-Cat9300-01
@@ -507,9 +507,9 @@ meraki:
             - name: Unified Branch 007
               templates: [nw_setup, nw_management, app_ports, switch, small_branch_inventory, wan_dhcp_dhcp, wireless, app_settings, app_spoke, app_vlans, app_fw, app_ts, app_content, app_intrusion, app_mal, internet_policies, app_static_routes, group_policies]
               variables:
-                syslog_server: 3.4.5.6
+                syslog_server: 172.16.1.10
                 syslog_port: 514
-                netflow_server: 4.5.6.7
+                netflow_server: 172.16.1.11
                 netflow_port: 2055
                 appliance_01_name: Store007-appliance-01
                 access_switch_01_name: Store007-Cat9300-01
@@ -584,9 +584,9 @@ meraki:
             - name: Unified Branch 008
               templates: [nw_setup, nw_management, app_ports, switch, small_branch_inventory, wan_dhcp_dhcp, wireless, app_settings, app_spoke, app_vlans, app_fw, app_ts, app_content, app_intrusion, app_mal, internet_policies, app_static_routes, group_policies]
               variables:
-                syslog_server: 3.4.5.6
+                syslog_server: 172.16.1.10
                 syslog_port: 514
-                netflow_server: 4.5.6.7
+                netflow_server: 172.16.1.11
                 netflow_port: 2055
                 appliance_01_name: Store008-appliance-01
                 access_switch_01_name: Store008-Cat9300-01
@@ -661,9 +661,9 @@ meraki:
             - name: Unified Branch 009
               templates: [nw_setup, nw_management, app_ports, switch, small_branch_inventory, wan_dhcp_dhcp, wireless, app_settings, app_spoke, app_vlans, app_fw, app_ts, app_content, app_intrusion, app_mal, internet_policies, app_static_routes, group_policies]
               variables:
-                syslog_server: 3.4.5.6
+                syslog_server: 172.16.1.10
                 syslog_port: 514
-                netflow_server: 4.5.6.7
+                netflow_server: 172.16.1.11
                 netflow_port: 2055
                 appliance_01_name: Store009-appliance-01
                 access_switch_01_name: Store009-Cat9300-01
@@ -738,9 +738,9 @@ meraki:
             - name: Unified Branch 010
               templates: [nw_setup, nw_management, app_ports, switch, small_branch_inventory, wan_dhcp_dhcp, wireless, app_settings, app_spoke, app_vlans, app_fw, app_ts, app_content, app_intrusion, app_mal, internet_policies, app_static_routes, group_policies]
               variables:
-                syslog_server: 3.4.5.6
+                syslog_server: 172.16.1.10
                 syslog_port: 514
-                netflow_server: 4.5.6.7
+                netflow_server: 172.16.1.11
                 netflow_port: 2055
                 appliance_01_name: Store010-appliance-01
                 access_switch_01_name: Store010-Cat9300-01
@@ -815,9 +815,9 @@ meraki:
             - name: Unified Branch 011
               templates: [nw_setup, nw_management, app_ports, switch, small_branch_inventory, wan_dhcp_dhcp, wireless, app_settings, app_spoke, app_vlans, app_fw, app_ts, app_content, app_intrusion, app_mal, internet_policies, app_static_routes, group_policies]
               variables:
-                syslog_server: 3.4.5.6
+                syslog_server: 172.16.1.10
                 syslog_port: 514
-                netflow_server: 4.5.6.7
+                netflow_server: 172.16.1.11
                 netflow_port: 2055
                 appliance_01_name: Store011-appliance-01
                 access_switch_01_name: Store011-Cat9300-01
@@ -892,9 +892,9 @@ meraki:
             - name: Unified Branch 012
               templates: [nw_setup, nw_management, app_ports, switch, small_branch_inventory, wan_dhcp_dhcp, wireless, app_settings, app_spoke, app_vlans, app_fw, app_ts, app_content, app_intrusion, app_mal, internet_policies, app_static_routes, group_policies]
               variables:
-                syslog_server: 3.4.5.6
+                syslog_server: 172.16.1.10
                 syslog_port: 514
-                netflow_server: 4.5.6.7
+                netflow_server: 172.16.1.11
                 netflow_port: 2055
                 appliance_01_name: Store012-appliance-01
                 access_switch_01_name: Store012-Cat9300-01
@@ -969,9 +969,9 @@ meraki:
             - name: Unified Branch 013
               templates: [nw_setup, nw_management, app_ports, switch, small_branch_inventory, wan_dhcp_dhcp, wireless, app_settings, app_spoke, app_vlans, app_fw, app_ts, app_content, app_intrusion, app_mal, internet_policies, app_static_routes, group_policies]
               variables:
-                syslog_server: 3.4.5.6
+                syslog_server: 172.16.1.10
                 syslog_port: 514
-                netflow_server: 4.5.6.7
+                netflow_server: 172.16.1.11
                 netflow_port: 2055
                 appliance_01_name: Store013-appliance-01
                 access_switch_01_name: Store013-Cat9300-01
@@ -1046,9 +1046,9 @@ meraki:
             - name: Unified Branch 014
               templates: [nw_setup, nw_management, app_ports, switch, small_branch_inventory, wan_dhcp_dhcp, wireless, app_settings, app_spoke, app_vlans, app_fw, app_ts, app_content, app_intrusion, app_mal, internet_policies, app_static_routes, group_policies]
               variables:
-                syslog_server: 3.4.5.6
+                syslog_server: 172.16.1.10
                 syslog_port: 514
-                netflow_server: 4.5.6.7
+                netflow_server: 172.16.1.11
                 netflow_port: 2055
                 appliance_01_name: Store014-appliance-01
                 access_switch_01_name: Store014-Cat9300-01
@@ -1123,9 +1123,9 @@ meraki:
             - name: Unified Branch 015
               templates: [nw_setup, nw_management, app_ports, switch, small_branch_inventory, wan_dhcp_dhcp, wireless, app_settings, app_spoke, app_vlans, app_fw, app_ts, app_content, app_intrusion, app_mal, internet_policies, app_static_routes, group_policies]
               variables:
-                syslog_server: 3.4.5.6
+                syslog_server: 172.16.1.10
                 syslog_port: 514
-                netflow_server: 4.5.6.7
+                netflow_server: 172.16.1.11
                 netflow_port: 2055
                 appliance_01_name: Store015-appliance-01
                 access_switch_01_name: Store015-Cat9300-01
@@ -1200,9 +1200,9 @@ meraki:
             - name: Unified Branch 016
               templates: [nw_setup, nw_management, app_ports, switch, small_branch_inventory, wan_dhcp_dhcp, wireless, app_settings, app_spoke, app_vlans, app_fw, app_ts, app_content, app_intrusion, app_mal, internet_policies, app_static_routes, group_policies]
               variables:
-                syslog_server: 3.4.5.6
+                syslog_server: 172.16.1.10
                 syslog_port: 514
-                netflow_server: 4.5.6.7
+                netflow_server: 172.16.1.11
                 netflow_port: 2055
                 appliance_01_name: Store016-appliance-01
                 access_switch_01_name: Store016-Cat9300-01
@@ -1277,9 +1277,9 @@ meraki:
             - name: Unified Branch 017
               templates: [nw_setup, nw_management, app_ports, switch, small_branch_inventory, wan_dhcp_dhcp, wireless, app_settings, app_spoke, app_vlans, app_fw, app_ts, app_content, app_intrusion, app_mal, internet_policies, app_static_routes, group_policies]
               variables:
-                syslog_server: 3.4.5.6
+                syslog_server: 172.16.1.10
                 syslog_port: 514
-                netflow_server: 4.5.6.7
+                netflow_server: 172.16.1.11
                 netflow_port: 2055
                 appliance_01_name: Store017-appliance-01
                 access_switch_01_name: Store017-Cat9300-01
@@ -1354,9 +1354,9 @@ meraki:
             - name: Unified Branch 018
               templates: [nw_setup, nw_management, app_ports, switch, small_branch_inventory, wan_dhcp_dhcp, wireless, app_settings, app_spoke, app_vlans, app_fw, app_ts, app_content, app_intrusion, app_mal, internet_policies, app_static_routes, group_policies]
               variables:
-                syslog_server: 3.4.5.6
+                syslog_server: 172.16.1.10
                 syslog_port: 514
-                netflow_server: 4.5.6.7
+                netflow_server: 172.16.1.11
                 netflow_port: 2055
                 appliance_01_name: Store018-appliance-01
                 access_switch_01_name: Store018-Cat9300-01
@@ -1431,9 +1431,9 @@ meraki:
             - name: Unified Branch 019
               templates: [nw_setup, nw_management, app_ports, switch, small_branch_inventory, wan_dhcp_dhcp, wireless, app_settings, app_spoke, app_vlans, app_fw, app_ts, app_content, app_intrusion, app_mal, internet_policies, app_static_routes, group_policies]
               variables:
-                syslog_server: 3.4.5.6
+                syslog_server: 172.16.1.10
                 syslog_port: 514
-                netflow_server: 4.5.6.7
+                netflow_server: 172.16.1.11
                 netflow_port: 2055
                 appliance_01_name: Store019-appliance-01
                 access_switch_01_name: Store019-Cat9300-01
@@ -1508,9 +1508,9 @@ meraki:
             - name: Unified Branch 020
               templates: [nw_setup, nw_management, app_ports, switch, small_branch_inventory, wan_dhcp_dhcp, wireless, app_settings, app_spoke, app_vlans, app_fw, app_ts, app_content, app_intrusion, app_mal, internet_policies, app_static_routes, group_policies]
               variables:
-                syslog_server: 3.4.5.6
+                syslog_server: 172.16.1.10
                 syslog_port: 514
-                netflow_server: 4.5.6.7
+                netflow_server: 172.16.1.11
                 netflow_port: 2055
                 appliance_01_name: Store020-appliance-01
                 access_switch_01_name: Store020-Cat9300-01
@@ -1585,9 +1585,9 @@ meraki:
             - name: Unified Branch 021
               templates: [nw_setup, nw_management, app_ports, switch, small_branch_inventory, wan_dhcp_dhcp, wireless, app_settings, app_spoke, app_vlans, app_fw, app_ts, app_content, app_intrusion, app_mal, internet_policies, app_static_routes, group_policies]
               variables:
-                syslog_server: 3.4.5.6
+                syslog_server: 172.16.1.10
                 syslog_port: 514
-                netflow_server: 4.5.6.7
+                netflow_server: 172.16.1.11
                 netflow_port: 2055
                 appliance_01_name: Store021-appliance-01
                 access_switch_01_name: Store021-Cat9300-01
@@ -1662,9 +1662,9 @@ meraki:
             - name: Unified Branch 022
               templates: [nw_setup, nw_management, app_ports, switch, small_branch_inventory, wan_dhcp_dhcp, wireless, app_settings, app_spoke, app_vlans, app_fw, app_ts, app_content, app_intrusion, app_mal, internet_policies, app_static_routes, group_policies]
               variables:
-                syslog_server: 3.4.5.6
+                syslog_server: 172.16.1.10
                 syslog_port: 514
-                netflow_server: 4.5.6.7
+                netflow_server: 172.16.1.11
                 netflow_port: 2055
                 appliance_01_name: Store022-appliance-01
                 access_switch_01_name: Store022-Cat9300-01
@@ -1739,9 +1739,9 @@ meraki:
             - name: Unified Branch 023
               templates: [nw_setup, nw_management, app_ports, switch, small_branch_inventory, wan_dhcp_dhcp, wireless, app_settings, app_spoke, app_vlans, app_fw, app_ts, app_content, app_intrusion, app_mal, internet_policies, app_static_routes, group_policies]
               variables:
-                syslog_server: 3.4.5.6
+                syslog_server: 172.16.1.10
                 syslog_port: 514
-                netflow_server: 4.5.6.7
+                netflow_server: 172.16.1.11
                 netflow_port: 2055
                 appliance_01_name: Store023-appliance-01
                 access_switch_01_name: Store023-Cat9300-01
@@ -1816,9 +1816,9 @@ meraki:
             - name: Unified Branch 024
               templates: [nw_setup, nw_management, app_ports, switch, small_branch_inventory, wan_dhcp_dhcp, wireless, app_settings, app_spoke, app_vlans, app_fw, app_ts, app_content, app_intrusion, app_mal, internet_policies, app_static_routes, group_policies]
               variables:
-                syslog_server: 3.4.5.6
+                syslog_server: 172.16.1.10
                 syslog_port: 514
-                netflow_server: 4.5.6.7
+                netflow_server: 172.16.1.11
                 netflow_port: 2055
                 appliance_01_name: Store024-appliance-01
                 access_switch_01_name: Store024-Cat9300-01
@@ -1893,9 +1893,9 @@ meraki:
             - name: Unified Branch 025
               templates: [nw_setup, nw_management, app_ports, switch, small_branch_inventory, wan_dhcp_dhcp, wireless, app_settings, app_spoke, app_vlans, app_fw, app_ts, app_content, app_intrusion, app_mal, internet_policies, app_static_routes, group_policies]
               variables:
-                syslog_server: 3.4.5.6
+                syslog_server: 172.16.1.10
                 syslog_port: 514
-                netflow_server: 4.5.6.7
+                netflow_server: 172.16.1.11
                 netflow_port: 2055
                 appliance_01_name: Store025-appliance-01
                 access_switch_01_name: Store025-Cat9300-01
@@ -1970,9 +1970,9 @@ meraki:
             - name: Unified Branch 026
               templates: [nw_setup, nw_management, app_ports, switch, small_branch_inventory, wan_dhcp_dhcp, wireless, app_settings, app_spoke, app_vlans, app_fw, app_ts, app_content, app_intrusion, app_mal, internet_policies, app_static_routes, group_policies]
               variables:
-                syslog_server: 3.4.5.6
+                syslog_server: 172.16.1.10
                 syslog_port: 514
-                netflow_server: 4.5.6.7
+                netflow_server: 172.16.1.11
                 netflow_port: 2055
                 appliance_01_name: Store026-appliance-01
                 access_switch_01_name: Store026-Cat9300-01
@@ -2047,9 +2047,9 @@ meraki:
             - name: Unified Branch 027
               templates: [nw_setup, nw_management, app_ports, switch, small_branch_inventory, wan_dhcp_dhcp, wireless, app_settings, app_spoke, app_vlans, app_fw, app_ts, app_content, app_intrusion, app_mal, internet_policies, app_static_routes, group_policies]
               variables:
-                syslog_server: 3.4.5.6
+                syslog_server: 172.16.1.10
                 syslog_port: 514
-                netflow_server: 4.5.6.7
+                netflow_server: 172.16.1.11
                 netflow_port: 2055
                 appliance_01_name: Store027-appliance-01
                 access_switch_01_name: Store027-Cat9300-01
@@ -2124,9 +2124,9 @@ meraki:
             - name: Unified Branch 028
               templates: [nw_setup, nw_management, app_ports, switch, small_branch_inventory, wan_dhcp_dhcp, wireless, app_settings, app_spoke, app_vlans, app_fw, app_ts, app_content, app_intrusion, app_mal, internet_policies, app_static_routes, group_policies]
               variables:
-                syslog_server: 3.4.5.6
+                syslog_server: 172.16.1.10
                 syslog_port: 514
-                netflow_server: 4.5.6.7
+                netflow_server: 172.16.1.11
                 netflow_port: 2055
                 appliance_01_name: Store028-appliance-01
                 access_switch_01_name: Store028-Cat9300-01
@@ -2201,9 +2201,9 @@ meraki:
             - name: Unified Branch 029
               templates: [nw_setup, nw_management, app_ports, switch, small_branch_inventory, wan_dhcp_dhcp, wireless, app_settings, app_spoke, app_vlans, app_fw, app_ts, app_content, app_intrusion, app_mal, internet_policies, app_static_routes, group_policies]
               variables:
-                syslog_server: 3.4.5.6
+                syslog_server: 172.16.1.10
                 syslog_port: 514
-                netflow_server: 4.5.6.7
+                netflow_server: 172.16.1.11
                 netflow_port: 2055
                 appliance_01_name: Store029-appliance-01
                 access_switch_01_name: Store029-Cat9300-01
@@ -2278,9 +2278,9 @@ meraki:
             - name: Unified Branch 030
               templates: [nw_setup, nw_management, app_ports, switch, small_branch_inventory, wan_dhcp_dhcp, wireless, app_settings, app_spoke, app_vlans, app_fw, app_ts, app_content, app_intrusion, app_mal, internet_policies, app_static_routes, group_policies]
               variables:
-                syslog_server: 3.4.5.6
+                syslog_server: 172.16.1.10
                 syslog_port: 514
-                netflow_server: 4.5.6.7
+                netflow_server: 172.16.1.11
                 netflow_port: 2055
                 appliance_01_name: Store030-appliance-01
                 access_switch_01_name: Store030-Cat9300-01
@@ -2355,9 +2355,9 @@ meraki:
             - name: Unified Branch 031
               templates: [nw_setup, nw_management, app_ports, switch, small_branch_inventory, wan_dhcp_dhcp, wireless, app_settings, app_spoke, app_vlans, app_fw, app_ts, app_content, app_intrusion, app_mal, internet_policies, app_static_routes, group_policies]
               variables:
-                syslog_server: 3.4.5.6
+                syslog_server: 172.16.1.10
                 syslog_port: 514
-                netflow_server: 4.5.6.7
+                netflow_server: 172.16.1.11
                 netflow_port: 2055
                 appliance_01_name: Store031-appliance-01
                 access_switch_01_name: Store031-Cat9300-01
@@ -2432,9 +2432,9 @@ meraki:
             - name: Unified Branch 032
               templates: [nw_setup, nw_management, app_ports, switch, small_branch_inventory, wan_dhcp_dhcp, wireless, app_settings, app_spoke, app_vlans, app_fw, app_ts, app_content, app_intrusion, app_mal, internet_policies, app_static_routes, group_policies]
               variables:
-                syslog_server: 3.4.5.6
+                syslog_server: 172.16.1.10
                 syslog_port: 514
-                netflow_server: 4.5.6.7
+                netflow_server: 172.16.1.11
                 netflow_port: 2055
                 appliance_01_name: Store032-appliance-01
                 access_switch_01_name: Store032-Cat9300-01
@@ -2509,9 +2509,9 @@ meraki:
             - name: Unified Branch 033
               templates: [nw_setup, nw_management, app_ports, switch, small_branch_inventory, wan_dhcp_dhcp, wireless, app_settings, app_spoke, app_vlans, app_fw, app_ts, app_content, app_intrusion, app_mal, internet_policies, app_static_routes, group_policies]
               variables:
-                syslog_server: 3.4.5.6
+                syslog_server: 172.16.1.10
                 syslog_port: 514
-                netflow_server: 4.5.6.7
+                netflow_server: 172.16.1.11
                 netflow_port: 2055
                 appliance_01_name: Store033-appliance-01
                 access_switch_01_name: Store033-Cat9300-01
@@ -2586,9 +2586,9 @@ meraki:
             - name: Unified Branch 034
               templates: [nw_setup, nw_management, app_ports, switch, small_branch_inventory, wan_dhcp_dhcp, wireless, app_settings, app_spoke, app_vlans, app_fw, app_ts, app_content, app_intrusion, app_mal, internet_policies, app_static_routes, group_policies]
               variables:
-                syslog_server: 3.4.5.6
+                syslog_server: 172.16.1.10
                 syslog_port: 514
-                netflow_server: 4.5.6.7
+                netflow_server: 172.16.1.11
                 netflow_port: 2055
                 appliance_01_name: Store034-appliance-01
                 access_switch_01_name: Store034-Cat9300-01
@@ -2663,9 +2663,9 @@ meraki:
             - name: Unified Branch 035
               templates: [nw_setup, nw_management, app_ports, switch, small_branch_inventory, wan_dhcp_dhcp, wireless, app_settings, app_spoke, app_vlans, app_fw, app_ts, app_content, app_intrusion, app_mal, internet_policies, app_static_routes, group_policies]
               variables:
-                syslog_server: 3.4.5.6
+                syslog_server: 172.16.1.10
                 syslog_port: 514
-                netflow_server: 4.5.6.7
+                netflow_server: 172.16.1.11
                 netflow_port: 2055
                 appliance_01_name: Store035-appliance-01
                 access_switch_01_name: Store035-Cat9300-01
@@ -2740,9 +2740,9 @@ meraki:
             - name: Unified Branch 036
               templates: [nw_setup, nw_management, app_ports, switch, small_branch_inventory, wan_dhcp_dhcp, wireless, app_settings, app_spoke, app_vlans, app_fw, app_ts, app_content, app_intrusion, app_mal, internet_policies, app_static_routes, group_policies]
               variables:
-                syslog_server: 3.4.5.6
+                syslog_server: 172.16.1.10
                 syslog_port: 514
-                netflow_server: 4.5.6.7
+                netflow_server: 172.16.1.11
                 netflow_port: 2055
                 appliance_01_name: Store036-appliance-01
                 access_switch_01_name: Store036-Cat9300-01
@@ -2817,9 +2817,9 @@ meraki:
             - name: Unified Branch 037
               templates: [nw_setup, nw_management, app_ports, switch, small_branch_inventory, wan_dhcp_dhcp, wireless, app_settings, app_spoke, app_vlans, app_fw, app_ts, app_content, app_intrusion, app_mal, internet_policies, app_static_routes, group_policies]
               variables:
-                syslog_server: 3.4.5.6
+                syslog_server: 172.16.1.10
                 syslog_port: 514
-                netflow_server: 4.5.6.7
+                netflow_server: 172.16.1.11
                 netflow_port: 2055
                 appliance_01_name: Store037-appliance-01
                 access_switch_01_name: Store037-Cat9300-01
@@ -2894,9 +2894,9 @@ meraki:
             - name: Unified Branch 038
               templates: [nw_setup, nw_management, app_ports, switch, small_branch_inventory, wan_dhcp_dhcp, wireless, app_settings, app_spoke, app_vlans, app_fw, app_ts, app_content, app_intrusion, app_mal, internet_policies, app_static_routes, group_policies]
               variables:
-                syslog_server: 3.4.5.6
+                syslog_server: 172.16.1.10
                 syslog_port: 514
-                netflow_server: 4.5.6.7
+                netflow_server: 172.16.1.11
                 netflow_port: 2055
                 appliance_01_name: Store038-appliance-01
                 access_switch_01_name: Store038-Cat9300-01
@@ -2971,9 +2971,9 @@ meraki:
             - name: Unified Branch 039
               templates: [nw_setup, nw_management, app_ports, switch, small_branch_inventory, wan_dhcp_dhcp, wireless, app_settings, app_spoke, app_vlans, app_fw, app_ts, app_content, app_intrusion, app_mal, internet_policies, app_static_routes, group_policies]
               variables:
-                syslog_server: 3.4.5.6
+                syslog_server: 172.16.1.10
                 syslog_port: 514
-                netflow_server: 4.5.6.7
+                netflow_server: 172.16.1.11
                 netflow_port: 2055
                 appliance_01_name: Store039-appliance-01
                 access_switch_01_name: Store039-Cat9300-01
@@ -3048,9 +3048,9 @@ meraki:
             - name: Unified Branch 040
               templates: [nw_setup, nw_management, app_ports, switch, small_branch_inventory, wan_dhcp_dhcp, wireless, app_settings, app_spoke, app_vlans, app_fw, app_ts, app_content, app_intrusion, app_mal, internet_policies, app_static_routes, group_policies]
               variables:
-                syslog_server: 3.4.5.6
+                syslog_server: 172.16.1.10
                 syslog_port: 514
-                netflow_server: 4.5.6.7
+                netflow_server: 172.16.1.11
                 netflow_port: 2055
                 appliance_01_name: Store040-appliance-01
                 access_switch_01_name: Store040-Cat9300-01
@@ -3125,9 +3125,9 @@ meraki:
             - name: Unified Branch 041
               templates: [nw_setup, nw_management, app_ports, switch, small_branch_inventory, wan_dhcp_dhcp, wireless, app_settings, app_spoke, app_vlans, app_fw, app_ts, app_content, app_intrusion, app_mal, internet_policies, app_static_routes, group_policies]
               variables:
-                syslog_server: 3.4.5.6
+                syslog_server: 172.16.1.10
                 syslog_port: 514
-                netflow_server: 4.5.6.7
+                netflow_server: 172.16.1.11
                 netflow_port: 2055
                 appliance_01_name: Store041-appliance-01
                 access_switch_01_name: Store041-Cat9300-01
@@ -3202,9 +3202,9 @@ meraki:
             - name: Unified Branch 042
               templates: [nw_setup, nw_management, app_ports, switch, small_branch_inventory, wan_dhcp_dhcp, wireless, app_settings, app_spoke, app_vlans, app_fw, app_ts, app_content, app_intrusion, app_mal, internet_policies, app_static_routes, group_policies]
               variables:
-                syslog_server: 3.4.5.6
+                syslog_server: 172.16.1.10
                 syslog_port: 514
-                netflow_server: 4.5.6.7
+                netflow_server: 172.16.1.11
                 netflow_port: 2055
                 appliance_01_name: Store042-appliance-01
                 access_switch_01_name: Store042-Cat9300-01
@@ -3279,9 +3279,9 @@ meraki:
             - name: Unified Branch 043
               templates: [nw_setup, nw_management, app_ports, switch, small_branch_inventory, wan_dhcp_dhcp, wireless, app_settings, app_spoke, app_vlans, app_fw, app_ts, app_content, app_intrusion, app_mal, internet_policies, app_static_routes, group_policies]
               variables:
-                syslog_server: 3.4.5.6
+                syslog_server: 172.16.1.10
                 syslog_port: 514
-                netflow_server: 4.5.6.7
+                netflow_server: 172.16.1.11
                 netflow_port: 2055
                 appliance_01_name: Store043-appliance-01
                 access_switch_01_name: Store043-Cat9300-01
@@ -3356,9 +3356,9 @@ meraki:
             - name: Unified Branch 044
               templates: [nw_setup, nw_management, app_ports, switch, small_branch_inventory, wan_dhcp_dhcp, wireless, app_settings, app_spoke, app_vlans, app_fw, app_ts, app_content, app_intrusion, app_mal, internet_policies, app_static_routes, group_policies]
               variables:
-                syslog_server: 3.4.5.6
+                syslog_server: 172.16.1.10
                 syslog_port: 514
-                netflow_server: 4.5.6.7
+                netflow_server: 172.16.1.11
                 netflow_port: 2055
                 appliance_01_name: Store044-appliance-01
                 access_switch_01_name: Store044-Cat9300-01
@@ -3433,9 +3433,9 @@ meraki:
             - name: Unified Branch 045
               templates: [nw_setup, nw_management, app_ports, switch, small_branch_inventory, wan_dhcp_dhcp, wireless, app_settings, app_spoke, app_vlans, app_fw, app_ts, app_content, app_intrusion, app_mal, internet_policies, app_static_routes, group_policies]
               variables:
-                syslog_server: 3.4.5.6
+                syslog_server: 172.16.1.10
                 syslog_port: 514
-                netflow_server: 4.5.6.7
+                netflow_server: 172.16.1.11
                 netflow_port: 2055
                 appliance_01_name: Store045-appliance-01
                 access_switch_01_name: Store045-Cat9300-01
@@ -3510,9 +3510,9 @@ meraki:
             - name: Unified Branch 046
               templates: [nw_setup, nw_management, app_ports, switch, small_branch_inventory, wan_dhcp_dhcp, wireless, app_settings, app_spoke, app_vlans, app_fw, app_ts, app_content, app_intrusion, app_mal, internet_policies, app_static_routes, group_policies]
               variables:
-                syslog_server: 3.4.5.6
+                syslog_server: 172.16.1.10
                 syslog_port: 514
-                netflow_server: 4.5.6.7
+                netflow_server: 172.16.1.11
                 netflow_port: 2055
                 appliance_01_name: Store046-appliance-01
                 access_switch_01_name: Store046-Cat9300-01
@@ -3587,9 +3587,9 @@ meraki:
             - name: Unified Branch 047
               templates: [nw_setup, nw_management, app_ports, switch, small_branch_inventory, wan_dhcp_dhcp, wireless, app_settings, app_spoke, app_vlans, app_fw, app_ts, app_content, app_intrusion, app_mal, internet_policies, app_static_routes, group_policies]
               variables:
-                syslog_server: 3.4.5.6
+                syslog_server: 172.16.1.10
                 syslog_port: 514
-                netflow_server: 4.5.6.7
+                netflow_server: 172.16.1.11
                 netflow_port: 2055
                 appliance_01_name: Store047-appliance-01
                 access_switch_01_name: Store047-Cat9300-01
@@ -3664,9 +3664,9 @@ meraki:
             - name: Unified Branch 048
               templates: [nw_setup, nw_management, app_ports, switch, small_branch_inventory, wan_dhcp_dhcp, wireless, app_settings, app_spoke, app_vlans, app_fw, app_ts, app_content, app_intrusion, app_mal, internet_policies, app_static_routes, group_policies]
               variables:
-                syslog_server: 3.4.5.6
+                syslog_server: 172.16.1.10
                 syslog_port: 514
-                netflow_server: 4.5.6.7
+                netflow_server: 172.16.1.11
                 netflow_port: 2055
                 appliance_01_name: Store048-appliance-01
                 access_switch_01_name: Store048-Cat9300-01
@@ -3741,9 +3741,9 @@ meraki:
             - name: Unified Branch 049
               templates: [nw_setup, nw_management, app_ports, switch, small_branch_inventory, wan_dhcp_dhcp, wireless, app_settings, app_spoke, app_vlans, app_fw, app_ts, app_content, app_intrusion, app_mal, internet_policies, app_static_routes, group_policies]
               variables:
-                syslog_server: 3.4.5.6
+                syslog_server: 172.16.1.10
                 syslog_port: 514
-                netflow_server: 4.5.6.7
+                netflow_server: 172.16.1.11
                 netflow_port: 2055
                 appliance_01_name: Store049-appliance-01
                 access_switch_01_name: Store049-Cat9300-01
@@ -3818,9 +3818,9 @@ meraki:
             - name: Unified Branch 050
               templates: [nw_setup, nw_management, app_ports, switch, small_branch_inventory, wan_dhcp_dhcp, wireless, app_settings, app_spoke, app_vlans, app_fw, app_ts, app_content, app_intrusion, app_mal, internet_policies, app_static_routes, group_policies]
               variables:
-                syslog_server: 3.4.5.6
+                syslog_server: 172.16.1.10
                 syslog_port: 514
-                netflow_server: 4.5.6.7
+                netflow_server: 172.16.1.11
                 netflow_port: 2055
                 appliance_01_name: Store050-appliance-01
                 access_switch_01_name: Store050-Cat9300-01
@@ -3895,9 +3895,9 @@ meraki:
             - name: Unified Branch 051
               templates: [nw_setup, nw_management, app_ports, switch, small_branch_inventory, wan_dhcp_dhcp, wireless, app_settings, app_spoke, app_vlans, app_fw, app_ts, app_content, app_intrusion, app_mal, internet_policies, app_static_routes, group_policies]
               variables:
-                syslog_server: 3.4.5.6
+                syslog_server: 172.16.1.10
                 syslog_port: 514
-                netflow_server: 4.5.6.7
+                netflow_server: 172.16.1.11
                 netflow_port: 2055
                 appliance_01_name: Store051-appliance-01
                 access_switch_01_name: Store051-Cat9300-01
@@ -3972,9 +3972,9 @@ meraki:
             - name: Unified Branch 052
               templates: [nw_setup, nw_management, app_ports, switch, small_branch_inventory, wan_dhcp_dhcp, wireless, app_settings, app_spoke, app_vlans, app_fw, app_ts, app_content, app_intrusion, app_mal, internet_policies, app_static_routes, group_policies]
               variables:
-                syslog_server: 3.4.5.6
+                syslog_server: 172.16.1.10
                 syslog_port: 514
-                netflow_server: 4.5.6.7
+                netflow_server: 172.16.1.11
                 netflow_port: 2055
                 appliance_01_name: Store052-appliance-01
                 access_switch_01_name: Store052-Cat9300-01
@@ -4049,9 +4049,9 @@ meraki:
             - name: Unified Branch 053
               templates: [nw_setup, nw_management, app_ports, switch, small_branch_inventory, wan_dhcp_dhcp, wireless, app_settings, app_spoke, app_vlans, app_fw, app_ts, app_content, app_intrusion, app_mal, internet_policies, app_static_routes, group_policies]
               variables:
-                syslog_server: 3.4.5.6
+                syslog_server: 172.16.1.10
                 syslog_port: 514
-                netflow_server: 4.5.6.7
+                netflow_server: 172.16.1.11
                 netflow_port: 2055
                 appliance_01_name: Store053-appliance-01
                 access_switch_01_name: Store053-Cat9300-01
@@ -4126,9 +4126,9 @@ meraki:
             - name: Unified Branch 054
               templates: [nw_setup, nw_management, app_ports, switch, small_branch_inventory, wan_dhcp_dhcp, wireless, app_settings, app_spoke, app_vlans, app_fw, app_ts, app_content, app_intrusion, app_mal, internet_policies, app_static_routes, group_policies]
               variables:
-                syslog_server: 3.4.5.6
+                syslog_server: 172.16.1.10
                 syslog_port: 514
-                netflow_server: 4.5.6.7
+                netflow_server: 172.16.1.11
                 netflow_port: 2055
                 appliance_01_name: Store054-appliance-01
                 access_switch_01_name: Store054-Cat9300-01
@@ -4203,9 +4203,9 @@ meraki:
             - name: Unified Branch 055
               templates: [nw_setup, nw_management, app_ports, switch, small_branch_inventory, wan_dhcp_dhcp, wireless, app_settings, app_spoke, app_vlans, app_fw, app_ts, app_content, app_intrusion, app_mal, internet_policies, app_static_routes, group_policies]
               variables:
-                syslog_server: 3.4.5.6
+                syslog_server: 172.16.1.10
                 syslog_port: 514
-                netflow_server: 4.5.6.7
+                netflow_server: 172.16.1.11
                 netflow_port: 2055
                 appliance_01_name: Store055-appliance-01
                 access_switch_01_name: Store055-Cat9300-01
@@ -4280,9 +4280,9 @@ meraki:
             - name: Unified Branch 056
               templates: [nw_setup, nw_management, app_ports, switch, small_branch_inventory, wan_dhcp_dhcp, wireless, app_settings, app_spoke, app_vlans, app_fw, app_ts, app_content, app_intrusion, app_mal, internet_policies, app_static_routes, group_policies]
               variables:
-                syslog_server: 3.4.5.6
+                syslog_server: 172.16.1.10
                 syslog_port: 514
-                netflow_server: 4.5.6.7
+                netflow_server: 172.16.1.11
                 netflow_port: 2055
                 appliance_01_name: Store056-appliance-01
                 access_switch_01_name: Store056-Cat9300-01
@@ -4357,9 +4357,9 @@ meraki:
             - name: Unified Branch 057
               templates: [nw_setup, nw_management, app_ports, switch, small_branch_inventory, wan_dhcp_dhcp, wireless, app_settings, app_spoke, app_vlans, app_fw, app_ts, app_content, app_intrusion, app_mal, internet_policies, app_static_routes, group_policies]
               variables:
-                syslog_server: 3.4.5.6
+                syslog_server: 172.16.1.10
                 syslog_port: 514
-                netflow_server: 4.5.6.7
+                netflow_server: 172.16.1.11
                 netflow_port: 2055
                 appliance_01_name: Store057-appliance-01
                 access_switch_01_name: Store057-Cat9300-01
@@ -4434,9 +4434,9 @@ meraki:
             - name: Unified Branch 058
               templates: [nw_setup, nw_management, app_ports, switch, small_branch_inventory, wan_dhcp_dhcp, wireless, app_settings, app_spoke, app_vlans, app_fw, app_ts, app_content, app_intrusion, app_mal, internet_policies, app_static_routes, group_policies]
               variables:
-                syslog_server: 3.4.5.6
+                syslog_server: 172.16.1.10
                 syslog_port: 514
-                netflow_server: 4.5.6.7
+                netflow_server: 172.16.1.11
                 netflow_port: 2055
                 appliance_01_name: Store058-appliance-01
                 access_switch_01_name: Store058-Cat9300-01
@@ -4511,9 +4511,9 @@ meraki:
             - name: Unified Branch 059
               templates: [nw_setup, nw_management, app_ports, switch, small_branch_inventory, wan_dhcp_dhcp, wireless, app_settings, app_spoke, app_vlans, app_fw, app_ts, app_content, app_intrusion, app_mal, internet_policies, app_static_routes, group_policies]
               variables:
-                syslog_server: 3.4.5.6
+                syslog_server: 172.16.1.10
                 syslog_port: 514
-                netflow_server: 4.5.6.7
+                netflow_server: 172.16.1.11
                 netflow_port: 2055
                 appliance_01_name: Store059-appliance-01
                 access_switch_01_name: Store059-Cat9300-01
@@ -4588,9 +4588,9 @@ meraki:
             - name: Unified Branch 060
               templates: [nw_setup, nw_management, app_ports, switch, small_branch_inventory, wan_dhcp_dhcp, wireless, app_settings, app_spoke, app_vlans, app_fw, app_ts, app_content, app_intrusion, app_mal, internet_policies, app_static_routes, group_policies]
               variables:
-                syslog_server: 3.4.5.6
+                syslog_server: 172.16.1.10
                 syslog_port: 514
-                netflow_server: 4.5.6.7
+                netflow_server: 172.16.1.11
                 netflow_port: 2055
                 appliance_01_name: Store060-appliance-01
                 access_switch_01_name: Store060-Cat9300-01
@@ -4665,9 +4665,9 @@ meraki:
             - name: Unified Branch 061
               templates: [nw_setup, nw_management, app_ports, switch, small_branch_inventory, wan_dhcp_dhcp, wireless, app_settings, app_spoke, app_vlans, app_fw, app_ts, app_content, app_intrusion, app_mal, internet_policies, app_static_routes, group_policies]
               variables:
-                syslog_server: 3.4.5.6
+                syslog_server: 172.16.1.10
                 syslog_port: 514
-                netflow_server: 4.5.6.7
+                netflow_server: 172.16.1.11
                 netflow_port: 2055
                 appliance_01_name: Store061-appliance-01
                 access_switch_01_name: Store061-Cat9300-01
@@ -4742,9 +4742,9 @@ meraki:
             - name: Unified Branch 062
               templates: [nw_setup, nw_management, app_ports, switch, small_branch_inventory, wan_dhcp_dhcp, wireless, app_settings, app_spoke, app_vlans, app_fw, app_ts, app_content, app_intrusion, app_mal, internet_policies, app_static_routes, group_policies]
               variables:
-                syslog_server: 3.4.5.6
+                syslog_server: 172.16.1.10
                 syslog_port: 514
-                netflow_server: 4.5.6.7
+                netflow_server: 172.16.1.11
                 netflow_port: 2055
                 appliance_01_name: Store062-appliance-01
                 access_switch_01_name: Store062-Cat9300-01
@@ -4819,9 +4819,9 @@ meraki:
             - name: Unified Branch 063
               templates: [nw_setup, nw_management, app_ports, switch, small_branch_inventory, wan_dhcp_dhcp, wireless, app_settings, app_spoke, app_vlans, app_fw, app_ts, app_content, app_intrusion, app_mal, internet_policies, app_static_routes, group_policies]
               variables:
-                syslog_server: 3.4.5.6
+                syslog_server: 172.16.1.10
                 syslog_port: 514
-                netflow_server: 4.5.6.7
+                netflow_server: 172.16.1.11
                 netflow_port: 2055
                 appliance_01_name: Store063-appliance-01
                 access_switch_01_name: Store063-Cat9300-01
@@ -4896,9 +4896,9 @@ meraki:
             - name: Unified Branch 064
               templates: [nw_setup, nw_management, app_ports, switch, small_branch_inventory, wan_dhcp_dhcp, wireless, app_settings, app_spoke, app_vlans, app_fw, app_ts, app_content, app_intrusion, app_mal, internet_policies, app_static_routes, group_policies]
               variables:
-                syslog_server: 3.4.5.6
+                syslog_server: 172.16.1.10
                 syslog_port: 514
-                netflow_server: 4.5.6.7
+                netflow_server: 172.16.1.11
                 netflow_port: 2055
                 appliance_01_name: Store064-appliance-01
                 access_switch_01_name: Store064-Cat9300-01
@@ -4973,9 +4973,9 @@ meraki:
             - name: Unified Branch 065
               templates: [nw_setup, nw_management, app_ports, switch, small_branch_inventory, wan_dhcp_dhcp, wireless, app_settings, app_spoke, app_vlans, app_fw, app_ts, app_content, app_intrusion, app_mal, internet_policies, app_static_routes, group_policies]
               variables:
-                syslog_server: 3.4.5.6
+                syslog_server: 172.16.1.10
                 syslog_port: 514
-                netflow_server: 4.5.6.7
+                netflow_server: 172.16.1.11
                 netflow_port: 2055
                 appliance_01_name: Store065-appliance-01
                 access_switch_01_name: Store065-Cat9300-01
@@ -5050,9 +5050,9 @@ meraki:
             - name: Unified Branch 066
               templates: [nw_setup, nw_management, app_ports, switch, small_branch_inventory, wan_dhcp_dhcp, wireless, app_settings, app_spoke, app_vlans, app_fw, app_ts, app_content, app_intrusion, app_mal, internet_policies, app_static_routes, group_policies]
               variables:
-                syslog_server: 3.4.5.6
+                syslog_server: 172.16.1.10
                 syslog_port: 514
-                netflow_server: 4.5.6.7
+                netflow_server: 172.16.1.11
                 netflow_port: 2055
                 appliance_01_name: Store066-appliance-01
                 access_switch_01_name: Store066-Cat9300-01
@@ -5127,9 +5127,9 @@ meraki:
             - name: Unified Branch 067
               templates: [nw_setup, nw_management, app_ports, switch, small_branch_inventory, wan_dhcp_dhcp, wireless, app_settings, app_spoke, app_vlans, app_fw, app_ts, app_content, app_intrusion, app_mal, internet_policies, app_static_routes, group_policies]
               variables:
-                syslog_server: 3.4.5.6
+                syslog_server: 172.16.1.10
                 syslog_port: 514
-                netflow_server: 4.5.6.7
+                netflow_server: 172.16.1.11
                 netflow_port: 2055
                 appliance_01_name: Store067-appliance-01
                 access_switch_01_name: Store067-Cat9300-01
@@ -5204,9 +5204,9 @@ meraki:
             - name: Unified Branch 068
               templates: [nw_setup, nw_management, app_ports, switch, small_branch_inventory, wan_dhcp_dhcp, wireless, app_settings, app_spoke, app_vlans, app_fw, app_ts, app_content, app_intrusion, app_mal, internet_policies, app_static_routes, group_policies]
               variables:
-                syslog_server: 3.4.5.6
+                syslog_server: 172.16.1.10
                 syslog_port: 514
-                netflow_server: 4.5.6.7
+                netflow_server: 172.16.1.11
                 netflow_port: 2055
                 appliance_01_name: Store068-appliance-01
                 access_switch_01_name: Store068-Cat9300-01
@@ -5281,9 +5281,9 @@ meraki:
             - name: Unified Branch 069
               templates: [nw_setup, nw_management, app_ports, switch, small_branch_inventory, wan_dhcp_dhcp, wireless, app_settings, app_spoke, app_vlans, app_fw, app_ts, app_content, app_intrusion, app_mal, internet_policies, app_static_routes, group_policies]
               variables:
-                syslog_server: 3.4.5.6
+                syslog_server: 172.16.1.10
                 syslog_port: 514
-                netflow_server: 4.5.6.7
+                netflow_server: 172.16.1.11
                 netflow_port: 2055
                 appliance_01_name: Store069-appliance-01
                 access_switch_01_name: Store069-Cat9300-01
@@ -5358,9 +5358,9 @@ meraki:
             - name: Unified Branch 070
               templates: [nw_setup, nw_management, app_ports, switch, small_branch_inventory, wan_dhcp_dhcp, wireless, app_settings, app_spoke, app_vlans, app_fw, app_ts, app_content, app_intrusion, app_mal, internet_policies, app_static_routes, group_policies]
               variables:
-                syslog_server: 3.4.5.6
+                syslog_server: 172.16.1.10
                 syslog_port: 514
-                netflow_server: 4.5.6.7
+                netflow_server: 172.16.1.11
                 netflow_port: 2055
                 appliance_01_name: Store070-appliance-01
                 access_switch_01_name: Store070-Cat9300-01
@@ -5435,9 +5435,9 @@ meraki:
             - name: Unified Branch 071
               templates: [nw_setup, nw_management, app_ports, switch, small_branch_inventory, wan_dhcp_dhcp, wireless, app_settings, app_spoke, app_vlans, app_fw, app_ts, app_content, app_intrusion, app_mal, internet_policies, app_static_routes, group_policies]
               variables:
-                syslog_server: 3.4.5.6
+                syslog_server: 172.16.1.10
                 syslog_port: 514
-                netflow_server: 4.5.6.7
+                netflow_server: 172.16.1.11
                 netflow_port: 2055
                 appliance_01_name: Store071-appliance-01
                 access_switch_01_name: Store071-Cat9300-01
@@ -5512,9 +5512,9 @@ meraki:
             - name: Unified Branch 072
               templates: [nw_setup, nw_management, app_ports, switch, small_branch_inventory, wan_dhcp_dhcp, wireless, app_settings, app_spoke, app_vlans, app_fw, app_ts, app_content, app_intrusion, app_mal, internet_policies, app_static_routes, group_policies]
               variables:
-                syslog_server: 3.4.5.6
+                syslog_server: 172.16.1.10
                 syslog_port: 514
-                netflow_server: 4.5.6.7
+                netflow_server: 172.16.1.11
                 netflow_port: 2055
                 appliance_01_name: Store072-appliance-01
                 access_switch_01_name: Store072-Cat9300-01
@@ -5589,9 +5589,9 @@ meraki:
             - name: Unified Branch 073
               templates: [nw_setup, nw_management, app_ports, switch, small_branch_inventory, wan_dhcp_dhcp, wireless, app_settings, app_spoke, app_vlans, app_fw, app_ts, app_content, app_intrusion, app_mal, internet_policies, app_static_routes, group_policies]
               variables:
-                syslog_server: 3.4.5.6
+                syslog_server: 172.16.1.10
                 syslog_port: 514
-                netflow_server: 4.5.6.7
+                netflow_server: 172.16.1.11
                 netflow_port: 2055
                 appliance_01_name: Store073-appliance-01
                 access_switch_01_name: Store073-Cat9300-01
@@ -5666,9 +5666,9 @@ meraki:
             - name: Unified Branch 074
               templates: [nw_setup, nw_management, app_ports, switch, small_branch_inventory, wan_dhcp_dhcp, wireless, app_settings, app_spoke, app_vlans, app_fw, app_ts, app_content, app_intrusion, app_mal, internet_policies, app_static_routes, group_policies]
               variables:
-                syslog_server: 3.4.5.6
+                syslog_server: 172.16.1.10
                 syslog_port: 514
-                netflow_server: 4.5.6.7
+                netflow_server: 172.16.1.11
                 netflow_port: 2055
                 appliance_01_name: Store074-appliance-01
                 access_switch_01_name: Store074-Cat9300-01
@@ -5743,9 +5743,9 @@ meraki:
             - name: Unified Branch 075
               templates: [nw_setup, nw_management, app_ports, switch, small_branch_inventory, wan_dhcp_dhcp, wireless, app_settings, app_spoke, app_vlans, app_fw, app_ts, app_content, app_intrusion, app_mal, internet_policies, app_static_routes, group_policies]
               variables:
-                syslog_server: 3.4.5.6
+                syslog_server: 172.16.1.10
                 syslog_port: 514
-                netflow_server: 4.5.6.7
+                netflow_server: 172.16.1.11
                 netflow_port: 2055
                 appliance_01_name: Store075-appliance-01
                 access_switch_01_name: Store075-Cat9300-01
@@ -5820,9 +5820,9 @@ meraki:
             - name: Unified Branch 076
               templates: [nw_setup, nw_management, app_ports, switch, small_branch_inventory, wan_dhcp_dhcp, wireless, app_settings, app_spoke, app_vlans, app_fw, app_ts, app_content, app_intrusion, app_mal, internet_policies, app_static_routes, group_policies]
               variables:
-                syslog_server: 3.4.5.6
+                syslog_server: 172.16.1.10
                 syslog_port: 514
-                netflow_server: 4.5.6.7
+                netflow_server: 172.16.1.11
                 netflow_port: 2055
                 appliance_01_name: Store076-appliance-01
                 access_switch_01_name: Store076-Cat9300-01
@@ -5897,9 +5897,9 @@ meraki:
             - name: Unified Branch 077
               templates: [nw_setup, nw_management, app_ports, switch, small_branch_inventory, wan_dhcp_dhcp, wireless, app_settings, app_spoke, app_vlans, app_fw, app_ts, app_content, app_intrusion, app_mal, internet_policies, app_static_routes, group_policies]
               variables:
-                syslog_server: 3.4.5.6
+                syslog_server: 172.16.1.10
                 syslog_port: 514
-                netflow_server: 4.5.6.7
+                netflow_server: 172.16.1.11
                 netflow_port: 2055
                 appliance_01_name: Store077-appliance-01
                 access_switch_01_name: Store077-Cat9300-01
@@ -5974,9 +5974,9 @@ meraki:
             - name: Unified Branch 078
               templates: [nw_setup, nw_management, app_ports, switch, small_branch_inventory, wan_dhcp_dhcp, wireless, app_settings, app_spoke, app_vlans, app_fw, app_ts, app_content, app_intrusion, app_mal, internet_policies, app_static_routes, group_policies]
               variables:
-                syslog_server: 3.4.5.6
+                syslog_server: 172.16.1.10
                 syslog_port: 514
-                netflow_server: 4.5.6.7
+                netflow_server: 172.16.1.11
                 netflow_port: 2055
                 appliance_01_name: Store078-appliance-01
                 access_switch_01_name: Store078-Cat9300-01
@@ -6051,9 +6051,9 @@ meraki:
             - name: Unified Branch 079
               templates: [nw_setup, nw_management, app_ports, switch, small_branch_inventory, wan_dhcp_dhcp, wireless, app_settings, app_spoke, app_vlans, app_fw, app_ts, app_content, app_intrusion, app_mal, internet_policies, app_static_routes, group_policies]
               variables:
-                syslog_server: 3.4.5.6
+                syslog_server: 172.16.1.10
                 syslog_port: 514
-                netflow_server: 4.5.6.7
+                netflow_server: 172.16.1.11
                 netflow_port: 2055
                 appliance_01_name: Store079-appliance-01
                 access_switch_01_name: Store079-Cat9300-01
@@ -6128,9 +6128,9 @@ meraki:
             - name: Unified Branch 080
               templates: [nw_setup, nw_management, app_ports, switch, small_branch_inventory, wan_dhcp_dhcp, wireless, app_settings, app_spoke, app_vlans, app_fw, app_ts, app_content, app_intrusion, app_mal, internet_policies, app_static_routes, group_policies]
               variables:
-                syslog_server: 3.4.5.6
+                syslog_server: 172.16.1.10
                 syslog_port: 514
-                netflow_server: 4.5.6.7
+                netflow_server: 172.16.1.11
                 netflow_port: 2055
                 appliance_01_name: Store080-appliance-01
                 access_switch_01_name: Store080-Cat9300-01
@@ -6205,9 +6205,9 @@ meraki:
             - name: Unified Branch 081
               templates: [nw_setup, nw_management, app_ports, switch, small_branch_inventory, wan_dhcp_dhcp, wireless, app_settings, app_spoke, app_vlans, app_fw, app_ts, app_content, app_intrusion, app_mal, internet_policies, app_static_routes, group_policies]
               variables:
-                syslog_server: 3.4.5.6
+                syslog_server: 172.16.1.10
                 syslog_port: 514
-                netflow_server: 4.5.6.7
+                netflow_server: 172.16.1.11
                 netflow_port: 2055
                 appliance_01_name: Store081-appliance-01
                 access_switch_01_name: Store081-Cat9300-01
@@ -6282,9 +6282,9 @@ meraki:
             - name: Unified Branch 082
               templates: [nw_setup, nw_management, app_ports, switch, small_branch_inventory, wan_dhcp_dhcp, wireless, app_settings, app_spoke, app_vlans, app_fw, app_ts, app_content, app_intrusion, app_mal, internet_policies, app_static_routes, group_policies]
               variables:
-                syslog_server: 3.4.5.6
+                syslog_server: 172.16.1.10
                 syslog_port: 514
-                netflow_server: 4.5.6.7
+                netflow_server: 172.16.1.11
                 netflow_port: 2055
                 appliance_01_name: Store082-appliance-01
                 access_switch_01_name: Store082-Cat9300-01
@@ -6359,9 +6359,9 @@ meraki:
             - name: Unified Branch 083
               templates: [nw_setup, nw_management, app_ports, switch, small_branch_inventory, wan_dhcp_dhcp, wireless, app_settings, app_spoke, app_vlans, app_fw, app_ts, app_content, app_intrusion, app_mal, internet_policies, app_static_routes, group_policies]
               variables:
-                syslog_server: 3.4.5.6
+                syslog_server: 172.16.1.10
                 syslog_port: 514
-                netflow_server: 4.5.6.7
+                netflow_server: 172.16.1.11
                 netflow_port: 2055
                 appliance_01_name: Store083-appliance-01
                 access_switch_01_name: Store083-Cat9300-01
@@ -6436,9 +6436,9 @@ meraki:
             - name: Unified Branch 084
               templates: [nw_setup, nw_management, app_ports, switch, small_branch_inventory, wan_dhcp_dhcp, wireless, app_settings, app_spoke, app_vlans, app_fw, app_ts, app_content, app_intrusion, app_mal, internet_policies, app_static_routes, group_policies]
               variables:
-                syslog_server: 3.4.5.6
+                syslog_server: 172.16.1.10
                 syslog_port: 514
-                netflow_server: 4.5.6.7
+                netflow_server: 172.16.1.11
                 netflow_port: 2055
                 appliance_01_name: Store084-appliance-01
                 access_switch_01_name: Store084-Cat9300-01
@@ -6513,9 +6513,9 @@ meraki:
             - name: Unified Branch 085
               templates: [nw_setup, nw_management, app_ports, switch, small_branch_inventory, wan_dhcp_dhcp, wireless, app_settings, app_spoke, app_vlans, app_fw, app_ts, app_content, app_intrusion, app_mal, internet_policies, app_static_routes, group_policies]
               variables:
-                syslog_server: 3.4.5.6
+                syslog_server: 172.16.1.10
                 syslog_port: 514
-                netflow_server: 4.5.6.7
+                netflow_server: 172.16.1.11
                 netflow_port: 2055
                 appliance_01_name: Store085-appliance-01
                 access_switch_01_name: Store085-Cat9300-01
@@ -6590,9 +6590,9 @@ meraki:
             - name: Unified Branch 086
               templates: [nw_setup, nw_management, app_ports, switch, small_branch_inventory, wan_dhcp_dhcp, wireless, app_settings, app_spoke, app_vlans, app_fw, app_ts, app_content, app_intrusion, app_mal, internet_policies, app_static_routes, group_policies]
               variables:
-                syslog_server: 3.4.5.6
+                syslog_server: 172.16.1.10
                 syslog_port: 514
-                netflow_server: 4.5.6.7
+                netflow_server: 172.16.1.11
                 netflow_port: 2055
                 appliance_01_name: Store086-appliance-01
                 access_switch_01_name: Store086-Cat9300-01
@@ -6667,9 +6667,9 @@ meraki:
             - name: Unified Branch 087
               templates: [nw_setup, nw_management, app_ports, switch, small_branch_inventory, wan_dhcp_dhcp, wireless, app_settings, app_spoke, app_vlans, app_fw, app_ts, app_content, app_intrusion, app_mal, internet_policies, app_static_routes, group_policies]
               variables:
-                syslog_server: 3.4.5.6
+                syslog_server: 172.16.1.10
                 syslog_port: 514
-                netflow_server: 4.5.6.7
+                netflow_server: 172.16.1.11
                 netflow_port: 2055
                 appliance_01_name: Store087-appliance-01
                 access_switch_01_name: Store087-Cat9300-01
@@ -6744,9 +6744,9 @@ meraki:
             - name: Unified Branch 088
               templates: [nw_setup, nw_management, app_ports, switch, small_branch_inventory, wan_dhcp_dhcp, wireless, app_settings, app_spoke, app_vlans, app_fw, app_ts, app_content, app_intrusion, app_mal, internet_policies, app_static_routes, group_policies]
               variables:
-                syslog_server: 3.4.5.6
+                syslog_server: 172.16.1.10
                 syslog_port: 514
-                netflow_server: 4.5.6.7
+                netflow_server: 172.16.1.11
                 netflow_port: 2055
                 appliance_01_name: Store088-appliance-01
                 access_switch_01_name: Store088-Cat9300-01
@@ -6821,9 +6821,9 @@ meraki:
             - name: Unified Branch 089
               templates: [nw_setup, nw_management, app_ports, switch, small_branch_inventory, wan_dhcp_dhcp, wireless, app_settings, app_spoke, app_vlans, app_fw, app_ts, app_content, app_intrusion, app_mal, internet_policies, app_static_routes, group_policies]
               variables:
-                syslog_server: 3.4.5.6
+                syslog_server: 172.16.1.10
                 syslog_port: 514
-                netflow_server: 4.5.6.7
+                netflow_server: 172.16.1.11
                 netflow_port: 2055
                 appliance_01_name: Store089-appliance-01
                 access_switch_01_name: Store089-Cat9300-01
@@ -6898,9 +6898,9 @@ meraki:
             - name: Unified Branch 090
               templates: [nw_setup, nw_management, app_ports, switch, small_branch_inventory, wan_dhcp_dhcp, wireless, app_settings, app_spoke, app_vlans, app_fw, app_ts, app_content, app_intrusion, app_mal, internet_policies, app_static_routes, group_policies]
               variables:
-                syslog_server: 3.4.5.6
+                syslog_server: 172.16.1.10
                 syslog_port: 514
-                netflow_server: 4.5.6.7
+                netflow_server: 172.16.1.11
                 netflow_port: 2055
                 appliance_01_name: Store090-appliance-01
                 access_switch_01_name: Store090-Cat9300-01
@@ -6975,9 +6975,9 @@ meraki:
             - name: Unified Branch 091
               templates: [nw_setup, nw_management, app_ports, switch, small_branch_inventory, wan_dhcp_dhcp, wireless, app_settings, app_spoke, app_vlans, app_fw, app_ts, app_content, app_intrusion, app_mal, internet_policies, app_static_routes, group_policies]
               variables:
-                syslog_server: 3.4.5.6
+                syslog_server: 172.16.1.10
                 syslog_port: 514
-                netflow_server: 4.5.6.7
+                netflow_server: 172.16.1.11
                 netflow_port: 2055
                 appliance_01_name: Store091-appliance-01
                 access_switch_01_name: Store091-Cat9300-01
@@ -7052,9 +7052,9 @@ meraki:
             - name: Unified Branch 092
               templates: [nw_setup, nw_management, app_ports, switch, small_branch_inventory, wan_dhcp_dhcp, wireless, app_settings, app_spoke, app_vlans, app_fw, app_ts, app_content, app_intrusion, app_mal, internet_policies, app_static_routes, group_policies]
               variables:
-                syslog_server: 3.4.5.6
+                syslog_server: 172.16.1.10
                 syslog_port: 514
-                netflow_server: 4.5.6.7
+                netflow_server: 172.16.1.11
                 netflow_port: 2055
                 appliance_01_name: Store092-appliance-01
                 access_switch_01_name: Store092-Cat9300-01
@@ -7129,9 +7129,9 @@ meraki:
             - name: Unified Branch 093
               templates: [nw_setup, nw_management, app_ports, switch, small_branch_inventory, wan_dhcp_dhcp, wireless, app_settings, app_spoke, app_vlans, app_fw, app_ts, app_content, app_intrusion, app_mal, internet_policies, app_static_routes, group_policies]
               variables:
-                syslog_server: 3.4.5.6
+                syslog_server: 172.16.1.10
                 syslog_port: 514
-                netflow_server: 4.5.6.7
+                netflow_server: 172.16.1.11
                 netflow_port: 2055
                 appliance_01_name: Store093-appliance-01
                 access_switch_01_name: Store093-Cat9300-01
@@ -7206,9 +7206,9 @@ meraki:
             - name: Unified Branch 094
               templates: [nw_setup, nw_management, app_ports, switch, small_branch_inventory, wan_dhcp_dhcp, wireless, app_settings, app_spoke, app_vlans, app_fw, app_ts, app_content, app_intrusion, app_mal, internet_policies, app_static_routes, group_policies]
               variables:
-                syslog_server: 3.4.5.6
+                syslog_server: 172.16.1.10
                 syslog_port: 514
-                netflow_server: 4.5.6.7
+                netflow_server: 172.16.1.11
                 netflow_port: 2055
                 appliance_01_name: Store094-appliance-01
                 access_switch_01_name: Store094-Cat9300-01
@@ -7283,9 +7283,9 @@ meraki:
             - name: Unified Branch 095
               templates: [nw_setup, nw_management, app_ports, switch, small_branch_inventory, wan_dhcp_dhcp, wireless, app_settings, app_spoke, app_vlans, app_fw, app_ts, app_content, app_intrusion, app_mal, internet_policies, app_static_routes, group_policies]
               variables:
-                syslog_server: 3.4.5.6
+                syslog_server: 172.16.1.10
                 syslog_port: 514
-                netflow_server: 4.5.6.7
+                netflow_server: 172.16.1.11
                 netflow_port: 2055
                 appliance_01_name: Store095-appliance-01
                 access_switch_01_name: Store095-Cat9300-01
@@ -7360,9 +7360,9 @@ meraki:
             - name: Unified Branch 096
               templates: [nw_setup, nw_management, app_ports, switch, small_branch_inventory, wan_dhcp_dhcp, wireless, app_settings, app_spoke, app_vlans, app_fw, app_ts, app_content, app_intrusion, app_mal, internet_policies, app_static_routes, group_policies]
               variables:
-                syslog_server: 3.4.5.6
+                syslog_server: 172.16.1.10
                 syslog_port: 514
-                netflow_server: 4.5.6.7
+                netflow_server: 172.16.1.11
                 netflow_port: 2055
                 appliance_01_name: Store096-appliance-01
                 access_switch_01_name: Store096-Cat9300-01
@@ -7437,9 +7437,9 @@ meraki:
             - name: Unified Branch 097
               templates: [nw_setup, nw_management, app_ports, switch, small_branch_inventory, wan_dhcp_dhcp, wireless, app_settings, app_spoke, app_vlans, app_fw, app_ts, app_content, app_intrusion, app_mal, internet_policies, app_static_routes, group_policies]
               variables:
-                syslog_server: 3.4.5.6
+                syslog_server: 172.16.1.10
                 syslog_port: 514
-                netflow_server: 4.5.6.7
+                netflow_server: 172.16.1.11
                 netflow_port: 2055
                 appliance_01_name: Store097-appliance-01
                 access_switch_01_name: Store097-Cat9300-01
@@ -7514,9 +7514,9 @@ meraki:
             - name: Unified Branch 098
               templates: [nw_setup, nw_management, app_ports, switch, small_branch_inventory, wan_dhcp_dhcp, wireless, app_settings, app_spoke, app_vlans, app_fw, app_ts, app_content, app_intrusion, app_mal, internet_policies, app_static_routes, group_policies]
               variables:
-                syslog_server: 3.4.5.6
+                syslog_server: 172.16.1.10
                 syslog_port: 514
-                netflow_server: 4.5.6.7
+                netflow_server: 172.16.1.11
                 netflow_port: 2055
                 appliance_01_name: Store098-appliance-01
                 access_switch_01_name: Store098-Cat9300-01
@@ -7591,9 +7591,9 @@ meraki:
             - name: Unified Branch 099
               templates: [nw_setup, nw_management, app_ports, switch, small_branch_inventory, wan_dhcp_dhcp, wireless, app_settings, app_spoke, app_vlans, app_fw, app_ts, app_content, app_intrusion, app_mal, internet_policies, app_static_routes, group_policies]
               variables:
-                syslog_server: 3.4.5.6
+                syslog_server: 172.16.1.10
                 syslog_port: 514
-                netflow_server: 4.5.6.7
+                netflow_server: 172.16.1.11
                 netflow_port: 2055
                 appliance_01_name: Store099-appliance-01
                 access_switch_01_name: Store099-Cat9300-01
@@ -7668,9 +7668,9 @@ meraki:
             - name: Unified Branch 100
               templates: [nw_setup, nw_management, app_ports, switch, small_branch_inventory, wan_dhcp_dhcp, wireless, app_settings, app_spoke, app_vlans, app_fw, app_ts, app_content, app_intrusion, app_mal, internet_policies, app_static_routes, group_policies]
               variables:
-                syslog_server: 3.4.5.6
+                syslog_server: 172.16.1.10
                 syslog_port: 514
-                netflow_server: 4.5.6.7
+                netflow_server: 172.16.1.11
                 netflow_port: 2055
                 appliance_01_name: Store100-appliance-01
                 access_switch_01_name: Store100-Cat9300-01
@@ -7745,9 +7745,9 @@ meraki:
             - name: Unified Branch 101
               templates: [nw_setup, nw_management, app_ports, switch, small_branch_inventory, wan_dhcp_dhcp, wireless, app_settings, app_spoke, app_vlans, app_fw, app_ts, app_content, app_intrusion, app_mal, internet_policies, app_static_routes, group_policies]
               variables:
-                syslog_server: 3.4.5.6
+                syslog_server: 172.16.1.10
                 syslog_port: 514
-                netflow_server: 4.5.6.7
+                netflow_server: 172.16.1.11
                 netflow_port: 2055
                 appliance_01_name: Store101-appliance-01
                 access_switch_01_name: Store101-Cat9300-01
@@ -7822,9 +7822,9 @@ meraki:
             - name: Unified Branch 102
               templates: [nw_setup, nw_management, app_ports, switch, small_branch_inventory, wan_dhcp_dhcp, wireless, app_settings, app_spoke, app_vlans, app_fw, app_ts, app_content, app_intrusion, app_mal, internet_policies, app_static_routes, group_policies]
               variables:
-                syslog_server: 3.4.5.6
+                syslog_server: 172.16.1.10
                 syslog_port: 514
-                netflow_server: 4.5.6.7
+                netflow_server: 172.16.1.11
                 netflow_port: 2055
                 appliance_01_name: Store102-appliance-01
                 access_switch_01_name: Store102-Cat9300-01
@@ -7899,9 +7899,9 @@ meraki:
             - name: Unified Branch 103
               templates: [nw_setup, nw_management, app_ports, switch, small_branch_inventory, wan_dhcp_dhcp, wireless, app_settings, app_spoke, app_vlans, app_fw, app_ts, app_content, app_intrusion, app_mal, internet_policies, app_static_routes, group_policies]
               variables:
-                syslog_server: 3.4.5.6
+                syslog_server: 172.16.1.10
                 syslog_port: 514
-                netflow_server: 4.5.6.7
+                netflow_server: 172.16.1.11
                 netflow_port: 2055
                 appliance_01_name: Store103-appliance-01
                 access_switch_01_name: Store103-Cat9300-01
@@ -7976,9 +7976,9 @@ meraki:
             - name: Unified Branch 104
               templates: [nw_setup, nw_management, app_ports, switch, small_branch_inventory, wan_dhcp_dhcp, wireless, app_settings, app_spoke, app_vlans, app_fw, app_ts, app_content, app_intrusion, app_mal, internet_policies, app_static_routes, group_policies]
               variables:
-                syslog_server: 3.4.5.6
+                syslog_server: 172.16.1.10
                 syslog_port: 514
-                netflow_server: 4.5.6.7
+                netflow_server: 172.16.1.11
                 netflow_port: 2055
                 appliance_01_name: Store104-appliance-01
                 access_switch_01_name: Store104-Cat9300-01
@@ -8053,9 +8053,9 @@ meraki:
             - name: Unified Branch 105
               templates: [nw_setup, nw_management, app_ports, switch, small_branch_inventory, wan_dhcp_dhcp, wireless, app_settings, app_spoke, app_vlans, app_fw, app_ts, app_content, app_intrusion, app_mal, internet_policies, app_static_routes, group_policies]
               variables:
-                syslog_server: 3.4.5.6
+                syslog_server: 172.16.1.10
                 syslog_port: 514
-                netflow_server: 4.5.6.7
+                netflow_server: 172.16.1.11
                 netflow_port: 2055
                 appliance_01_name: Store105-appliance-01
                 access_switch_01_name: Store105-Cat9300-01
@@ -8130,9 +8130,9 @@ meraki:
             - name: Unified Branch 106
               templates: [nw_setup, nw_management, app_ports, switch, small_branch_inventory, wan_dhcp_dhcp, wireless, app_settings, app_spoke, app_vlans, app_fw, app_ts, app_content, app_intrusion, app_mal, internet_policies, app_static_routes, group_policies]
               variables:
-                syslog_server: 3.4.5.6
+                syslog_server: 172.16.1.10
                 syslog_port: 514
-                netflow_server: 4.5.6.7
+                netflow_server: 172.16.1.11
                 netflow_port: 2055
                 appliance_01_name: Store106-appliance-01
                 access_switch_01_name: Store106-Cat9300-01
@@ -8207,9 +8207,9 @@ meraki:
             - name: Unified Branch 107
               templates: [nw_setup, nw_management, app_ports, switch, small_branch_inventory, wan_dhcp_dhcp, wireless, app_settings, app_spoke, app_vlans, app_fw, app_ts, app_content, app_intrusion, app_mal, internet_policies, app_static_routes, group_policies]
               variables:
-                syslog_server: 3.4.5.6
+                syslog_server: 172.16.1.10
                 syslog_port: 514
-                netflow_server: 4.5.6.7
+                netflow_server: 172.16.1.11
                 netflow_port: 2055
                 appliance_01_name: Store107-appliance-01
                 access_switch_01_name: Store107-Cat9300-01
@@ -8284,9 +8284,9 @@ meraki:
             - name: Unified Branch 108
               templates: [nw_setup, nw_management, app_ports, switch, small_branch_inventory, wan_dhcp_dhcp, wireless, app_settings, app_spoke, app_vlans, app_fw, app_ts, app_content, app_intrusion, app_mal, internet_policies, app_static_routes, group_policies]
               variables:
-                syslog_server: 3.4.5.6
+                syslog_server: 172.16.1.10
                 syslog_port: 514
-                netflow_server: 4.5.6.7
+                netflow_server: 172.16.1.11
                 netflow_port: 2055
                 appliance_01_name: Store108-appliance-01
                 access_switch_01_name: Store108-Cat9300-01
@@ -8361,9 +8361,9 @@ meraki:
             - name: Unified Branch 109
               templates: [nw_setup, nw_management, app_ports, switch, small_branch_inventory, wan_dhcp_dhcp, wireless, app_settings, app_spoke, app_vlans, app_fw, app_ts, app_content, app_intrusion, app_mal, internet_policies, app_static_routes, group_policies]
               variables:
-                syslog_server: 3.4.5.6
+                syslog_server: 172.16.1.10
                 syslog_port: 514
-                netflow_server: 4.5.6.7
+                netflow_server: 172.16.1.11
                 netflow_port: 2055
                 appliance_01_name: Store109-appliance-01
                 access_switch_01_name: Store109-Cat9300-01
@@ -8438,9 +8438,9 @@ meraki:
             - name: Unified Branch 110
               templates: [nw_setup, nw_management, app_ports, switch, small_branch_inventory, wan_dhcp_dhcp, wireless, app_settings, app_spoke, app_vlans, app_fw, app_ts, app_content, app_intrusion, app_mal, internet_policies, app_static_routes, group_policies]
               variables:
-                syslog_server: 3.4.5.6
+                syslog_server: 172.16.1.10
                 syslog_port: 514
-                netflow_server: 4.5.6.7
+                netflow_server: 172.16.1.11
                 netflow_port: 2055
                 appliance_01_name: Store110-appliance-01
                 access_switch_01_name: Store110-Cat9300-01
@@ -8515,9 +8515,9 @@ meraki:
             - name: Unified Branch 111
               templates: [nw_setup, nw_management, app_ports, switch, small_branch_inventory, wan_dhcp_dhcp, wireless, app_settings, app_spoke, app_vlans, app_fw, app_ts, app_content, app_intrusion, app_mal, internet_policies, app_static_routes, group_policies]
               variables:
-                syslog_server: 3.4.5.6
+                syslog_server: 172.16.1.10
                 syslog_port: 514
-                netflow_server: 4.5.6.7
+                netflow_server: 172.16.1.11
                 netflow_port: 2055
                 appliance_01_name: Store111-appliance-01
                 access_switch_01_name: Store111-Cat9300-01
@@ -8592,9 +8592,9 @@ meraki:
             - name: Unified Branch 112
               templates: [nw_setup, nw_management, app_ports, switch, small_branch_inventory, wan_dhcp_dhcp, wireless, app_settings, app_spoke, app_vlans, app_fw, app_ts, app_content, app_intrusion, app_mal, internet_policies, app_static_routes, group_policies]
               variables:
-                syslog_server: 3.4.5.6
+                syslog_server: 172.16.1.10
                 syslog_port: 514
-                netflow_server: 4.5.6.7
+                netflow_server: 172.16.1.11
                 netflow_port: 2055
                 appliance_01_name: Store112-appliance-01
                 access_switch_01_name: Store112-Cat9300-01
@@ -8669,9 +8669,9 @@ meraki:
             - name: Unified Branch 113
               templates: [nw_setup, nw_management, app_ports, switch, small_branch_inventory, wan_dhcp_dhcp, wireless, app_settings, app_spoke, app_vlans, app_fw, app_ts, app_content, app_intrusion, app_mal, internet_policies, app_static_routes, group_policies]
               variables:
-                syslog_server: 3.4.5.6
+                syslog_server: 172.16.1.10
                 syslog_port: 514
-                netflow_server: 4.5.6.7
+                netflow_server: 172.16.1.11
                 netflow_port: 2055
                 appliance_01_name: Store113-appliance-01
                 access_switch_01_name: Store113-Cat9300-01
@@ -8746,9 +8746,9 @@ meraki:
             - name: Unified Branch 114
               templates: [nw_setup, nw_management, app_ports, switch, small_branch_inventory, wan_dhcp_dhcp, wireless, app_settings, app_spoke, app_vlans, app_fw, app_ts, app_content, app_intrusion, app_mal, internet_policies, app_static_routes, group_policies]
               variables:
-                syslog_server: 3.4.5.6
+                syslog_server: 172.16.1.10
                 syslog_port: 514
-                netflow_server: 4.5.6.7
+                netflow_server: 172.16.1.11
                 netflow_port: 2055
                 appliance_01_name: Store114-appliance-01
                 access_switch_01_name: Store114-Cat9300-01
@@ -8823,9 +8823,9 @@ meraki:
             - name: Unified Branch 115
               templates: [nw_setup, nw_management, app_ports, switch, small_branch_inventory, wan_dhcp_dhcp, wireless, app_settings, app_spoke, app_vlans, app_fw, app_ts, app_content, app_intrusion, app_mal, internet_policies, app_static_routes, group_policies]
               variables:
-                syslog_server: 3.4.5.6
+                syslog_server: 172.16.1.10
                 syslog_port: 514
-                netflow_server: 4.5.6.7
+                netflow_server: 172.16.1.11
                 netflow_port: 2055
                 appliance_01_name: Store115-appliance-01
                 access_switch_01_name: Store115-Cat9300-01
@@ -8900,9 +8900,9 @@ meraki:
             - name: Unified Branch 116
               templates: [nw_setup, nw_management, app_ports, switch, small_branch_inventory, wan_dhcp_dhcp, wireless, app_settings, app_spoke, app_vlans, app_fw, app_ts, app_content, app_intrusion, app_mal, internet_policies, app_static_routes, group_policies]
               variables:
-                syslog_server: 3.4.5.6
+                syslog_server: 172.16.1.10
                 syslog_port: 514
-                netflow_server: 4.5.6.7
+                netflow_server: 172.16.1.11
                 netflow_port: 2055
                 appliance_01_name: Store116-appliance-01
                 access_switch_01_name: Store116-Cat9300-01
@@ -8977,9 +8977,9 @@ meraki:
             - name: Unified Branch 117
               templates: [nw_setup, nw_management, app_ports, switch, small_branch_inventory, wan_dhcp_dhcp, wireless, app_settings, app_spoke, app_vlans, app_fw, app_ts, app_content, app_intrusion, app_mal, internet_policies, app_static_routes, group_policies]
               variables:
-                syslog_server: 3.4.5.6
+                syslog_server: 172.16.1.10
                 syslog_port: 514
-                netflow_server: 4.5.6.7
+                netflow_server: 172.16.1.11
                 netflow_port: 2055
                 appliance_01_name: Store117-appliance-01
                 access_switch_01_name: Store117-Cat9300-01
@@ -9054,9 +9054,9 @@ meraki:
             - name: Unified Branch 118
               templates: [nw_setup, nw_management, app_ports, switch, small_branch_inventory, wan_dhcp_dhcp, wireless, app_settings, app_spoke, app_vlans, app_fw, app_ts, app_content, app_intrusion, app_mal, internet_policies, app_static_routes, group_policies]
               variables:
-                syslog_server: 3.4.5.6
+                syslog_server: 172.16.1.10
                 syslog_port: 514
-                netflow_server: 4.5.6.7
+                netflow_server: 172.16.1.11
                 netflow_port: 2055
                 appliance_01_name: Store118-appliance-01
                 access_switch_01_name: Store118-Cat9300-01
@@ -9131,9 +9131,9 @@ meraki:
             - name: Unified Branch 119
               templates: [nw_setup, nw_management, app_ports, switch, small_branch_inventory, wan_dhcp_dhcp, wireless, app_settings, app_spoke, app_vlans, app_fw, app_ts, app_content, app_intrusion, app_mal, internet_policies, app_static_routes, group_policies]
               variables:
-                syslog_server: 3.4.5.6
+                syslog_server: 172.16.1.10
                 syslog_port: 514
-                netflow_server: 4.5.6.7
+                netflow_server: 172.16.1.11
                 netflow_port: 2055
                 appliance_01_name: Store119-appliance-01
                 access_switch_01_name: Store119-Cat9300-01
@@ -9208,9 +9208,9 @@ meraki:
             - name: Unified Branch 120
               templates: [nw_setup, nw_management, app_ports, switch, small_branch_inventory, wan_dhcp_dhcp, wireless, app_settings, app_spoke, app_vlans, app_fw, app_ts, app_content, app_intrusion, app_mal, internet_policies, app_static_routes, group_policies]
               variables:
-                syslog_server: 3.4.5.6
+                syslog_server: 172.16.1.10
                 syslog_port: 514
-                netflow_server: 4.5.6.7
+                netflow_server: 172.16.1.11
                 netflow_port: 2055
                 appliance_01_name: Store120-appliance-01
                 access_switch_01_name: Store120-Cat9300-01
@@ -9285,9 +9285,9 @@ meraki:
             - name: Unified Branch 121
               templates: [nw_setup, nw_management, app_ports, switch, small_branch_inventory, wan_dhcp_dhcp, wireless, app_settings, app_spoke, app_vlans, app_fw, app_ts, app_content, app_intrusion, app_mal, internet_policies, app_static_routes, group_policies]
               variables:
-                syslog_server: 3.4.5.6
+                syslog_server: 172.16.1.10
                 syslog_port: 514
-                netflow_server: 4.5.6.7
+                netflow_server: 172.16.1.11
                 netflow_port: 2055
                 appliance_01_name: Store121-appliance-01
                 access_switch_01_name: Store121-Cat9300-01
@@ -9362,9 +9362,9 @@ meraki:
             - name: Unified Branch 122
               templates: [nw_setup, nw_management, app_ports, switch, small_branch_inventory, wan_dhcp_dhcp, wireless, app_settings, app_spoke, app_vlans, app_fw, app_ts, app_content, app_intrusion, app_mal, internet_policies, app_static_routes, group_policies]
               variables:
-                syslog_server: 3.4.5.6
+                syslog_server: 172.16.1.10
                 syslog_port: 514
-                netflow_server: 4.5.6.7
+                netflow_server: 172.16.1.11
                 netflow_port: 2055
                 appliance_01_name: Store122-appliance-01
                 access_switch_01_name: Store122-Cat9300-01
@@ -9439,9 +9439,9 @@ meraki:
             - name: Unified Branch 123
               templates: [nw_setup, nw_management, app_ports, switch, small_branch_inventory, wan_dhcp_dhcp, wireless, app_settings, app_spoke, app_vlans, app_fw, app_ts, app_content, app_intrusion, app_mal, internet_policies, app_static_routes, group_policies]
               variables:
-                syslog_server: 3.4.5.6
+                syslog_server: 172.16.1.10
                 syslog_port: 514
-                netflow_server: 4.5.6.7
+                netflow_server: 172.16.1.11
                 netflow_port: 2055
                 appliance_01_name: Store123-appliance-01
                 access_switch_01_name: Store123-Cat9300-01
@@ -9516,9 +9516,9 @@ meraki:
             - name: Unified Branch 124
               templates: [nw_setup, nw_management, app_ports, switch, small_branch_inventory, wan_dhcp_dhcp, wireless, app_settings, app_spoke, app_vlans, app_fw, app_ts, app_content, app_intrusion, app_mal, internet_policies, app_static_routes, group_policies]
               variables:
-                syslog_server: 3.4.5.6
+                syslog_server: 172.16.1.10
                 syslog_port: 514
-                netflow_server: 4.5.6.7
+                netflow_server: 172.16.1.11
                 netflow_port: 2055
                 appliance_01_name: Store124-appliance-01
                 access_switch_01_name: Store124-Cat9300-01
@@ -9593,9 +9593,9 @@ meraki:
             - name: Unified Branch 125
               templates: [nw_setup, nw_management, app_ports, switch, small_branch_inventory, wan_dhcp_dhcp, wireless, app_settings, app_spoke, app_vlans, app_fw, app_ts, app_content, app_intrusion, app_mal, internet_policies, app_static_routes, group_policies]
               variables:
-                syslog_server: 3.4.5.6
+                syslog_server: 172.16.1.10
                 syslog_port: 514
-                netflow_server: 4.5.6.7
+                netflow_server: 172.16.1.11
                 netflow_port: 2055
                 appliance_01_name: Store125-appliance-01
                 access_switch_01_name: Store125-Cat9300-01
@@ -9670,9 +9670,9 @@ meraki:
             - name: Unified Branch 126
               templates: [nw_setup, nw_management, app_ports, switch, small_branch_inventory, wan_dhcp_dhcp, wireless, app_settings, app_spoke, app_vlans, app_fw, app_ts, app_content, app_intrusion, app_mal, internet_policies, app_static_routes, group_policies]
               variables:
-                syslog_server: 3.4.5.6
+                syslog_server: 172.16.1.10
                 syslog_port: 514
-                netflow_server: 4.5.6.7
+                netflow_server: 172.16.1.11
                 netflow_port: 2055
                 appliance_01_name: Store126-appliance-01
                 access_switch_01_name: Store126-Cat9300-01
@@ -9747,9 +9747,9 @@ meraki:
             - name: Unified Branch 127
               templates: [nw_setup, nw_management, app_ports, switch, small_branch_inventory, wan_dhcp_dhcp, wireless, app_settings, app_spoke, app_vlans, app_fw, app_ts, app_content, app_intrusion, app_mal, internet_policies, app_static_routes, group_policies]
               variables:
-                syslog_server: 3.4.5.6
+                syslog_server: 172.16.1.10
                 syslog_port: 514
-                netflow_server: 4.5.6.7
+                netflow_server: 172.16.1.11
                 netflow_port: 2055
                 appliance_01_name: Store127-appliance-01
                 access_switch_01_name: Store127-Cat9300-01
@@ -9824,9 +9824,9 @@ meraki:
             - name: Unified Branch 128
               templates: [nw_setup, nw_management, app_ports, switch, small_branch_inventory, wan_dhcp_dhcp, wireless, app_settings, app_spoke, app_vlans, app_fw, app_ts, app_content, app_intrusion, app_mal, internet_policies, app_static_routes, group_policies]
               variables:
-                syslog_server: 3.4.5.6
+                syslog_server: 172.16.1.10
                 syslog_port: 514
-                netflow_server: 4.5.6.7
+                netflow_server: 172.16.1.11
                 netflow_port: 2055
                 appliance_01_name: Store128-appliance-01
                 access_switch_01_name: Store128-Cat9300-01
@@ -9901,9 +9901,9 @@ meraki:
             - name: Unified Branch 129
               templates: [nw_setup, nw_management, app_ports, switch, small_branch_inventory, wan_dhcp_dhcp, wireless, app_settings, app_spoke, app_vlans, app_fw, app_ts, app_content, app_intrusion, app_mal, internet_policies, app_static_routes, group_policies]
               variables:
-                syslog_server: 3.4.5.6
+                syslog_server: 172.16.1.10
                 syslog_port: 514
-                netflow_server: 4.5.6.7
+                netflow_server: 172.16.1.11
                 netflow_port: 2055
                 appliance_01_name: Store129-appliance-01
                 access_switch_01_name: Store129-Cat9300-01
@@ -9978,9 +9978,9 @@ meraki:
             - name: Unified Branch 130
               templates: [nw_setup, nw_management, app_ports, switch, small_branch_inventory, wan_dhcp_dhcp, wireless, app_settings, app_spoke, app_vlans, app_fw, app_ts, app_content, app_intrusion, app_mal, internet_policies, app_static_routes, group_policies]
               variables:
-                syslog_server: 3.4.5.6
+                syslog_server: 172.16.1.10
                 syslog_port: 514
-                netflow_server: 4.5.6.7
+                netflow_server: 172.16.1.11
                 netflow_port: 2055
                 appliance_01_name: Store130-appliance-01
                 access_switch_01_name: Store130-Cat9300-01
@@ -10055,9 +10055,9 @@ meraki:
             - name: Unified Branch 131
               templates: [nw_setup, nw_management, app_ports, switch, small_branch_inventory, wan_dhcp_dhcp, wireless, app_settings, app_spoke, app_vlans, app_fw, app_ts, app_content, app_intrusion, app_mal, internet_policies, app_static_routes, group_policies]
               variables:
-                syslog_server: 3.4.5.6
+                syslog_server: 172.16.1.10
                 syslog_port: 514
-                netflow_server: 4.5.6.7
+                netflow_server: 172.16.1.11
                 netflow_port: 2055
                 appliance_01_name: Store131-appliance-01
                 access_switch_01_name: Store131-Cat9300-01
@@ -10132,9 +10132,9 @@ meraki:
             - name: Unified Branch 132
               templates: [nw_setup, nw_management, app_ports, switch, small_branch_inventory, wan_dhcp_dhcp, wireless, app_settings, app_spoke, app_vlans, app_fw, app_ts, app_content, app_intrusion, app_mal, internet_policies, app_static_routes, group_policies]
               variables:
-                syslog_server: 3.4.5.6
+                syslog_server: 172.16.1.10
                 syslog_port: 514
-                netflow_server: 4.5.6.7
+                netflow_server: 172.16.1.11
                 netflow_port: 2055
                 appliance_01_name: Store132-appliance-01
                 access_switch_01_name: Store132-Cat9300-01
@@ -10209,9 +10209,9 @@ meraki:
             - name: Unified Branch 133
               templates: [nw_setup, nw_management, app_ports, switch, small_branch_inventory, wan_dhcp_dhcp, wireless, app_settings, app_spoke, app_vlans, app_fw, app_ts, app_content, app_intrusion, app_mal, internet_policies, app_static_routes, group_policies]
               variables:
-                syslog_server: 3.4.5.6
+                syslog_server: 172.16.1.10
                 syslog_port: 514
-                netflow_server: 4.5.6.7
+                netflow_server: 172.16.1.11
                 netflow_port: 2055
                 appliance_01_name: Store133-appliance-01
                 access_switch_01_name: Store133-Cat9300-01
@@ -10286,9 +10286,9 @@ meraki:
             - name: Unified Branch 134
               templates: [nw_setup, nw_management, app_ports, switch, small_branch_inventory, wan_dhcp_dhcp, wireless, app_settings, app_spoke, app_vlans, app_fw, app_ts, app_content, app_intrusion, app_mal, internet_policies, app_static_routes, group_policies]
               variables:
-                syslog_server: 3.4.5.6
+                syslog_server: 172.16.1.10
                 syslog_port: 514
-                netflow_server: 4.5.6.7
+                netflow_server: 172.16.1.11
                 netflow_port: 2055
                 appliance_01_name: Store134-appliance-01
                 access_switch_01_name: Store134-Cat9300-01
@@ -10363,9 +10363,9 @@ meraki:
             - name: Unified Branch 135
               templates: [nw_setup, nw_management, app_ports, switch, small_branch_inventory, wan_dhcp_dhcp, wireless, app_settings, app_spoke, app_vlans, app_fw, app_ts, app_content, app_intrusion, app_mal, internet_policies, app_static_routes, group_policies]
               variables:
-                syslog_server: 3.4.5.6
+                syslog_server: 172.16.1.10
                 syslog_port: 514
-                netflow_server: 4.5.6.7
+                netflow_server: 172.16.1.11
                 netflow_port: 2055
                 appliance_01_name: Store135-appliance-01
                 access_switch_01_name: Store135-Cat9300-01
@@ -10440,9 +10440,9 @@ meraki:
             - name: Unified Branch 136
               templates: [nw_setup, nw_management, app_ports, switch, small_branch_inventory, wan_dhcp_dhcp, wireless, app_settings, app_spoke, app_vlans, app_fw, app_ts, app_content, app_intrusion, app_mal, internet_policies, app_static_routes, group_policies]
               variables:
-                syslog_server: 3.4.5.6
+                syslog_server: 172.16.1.10
                 syslog_port: 514
-                netflow_server: 4.5.6.7
+                netflow_server: 172.16.1.11
                 netflow_port: 2055
                 appliance_01_name: Store136-appliance-01
                 access_switch_01_name: Store136-Cat9300-01
@@ -10517,9 +10517,9 @@ meraki:
             - name: Unified Branch 137
               templates: [nw_setup, nw_management, app_ports, switch, small_branch_inventory, wan_dhcp_dhcp, wireless, app_settings, app_spoke, app_vlans, app_fw, app_ts, app_content, app_intrusion, app_mal, internet_policies, app_static_routes, group_policies]
               variables:
-                syslog_server: 3.4.5.6
+                syslog_server: 172.16.1.10
                 syslog_port: 514
-                netflow_server: 4.5.6.7
+                netflow_server: 172.16.1.11
                 netflow_port: 2055
                 appliance_01_name: Store137-appliance-01
                 access_switch_01_name: Store137-Cat9300-01
@@ -10594,9 +10594,9 @@ meraki:
             - name: Unified Branch 138
               templates: [nw_setup, nw_management, app_ports, switch, small_branch_inventory, wan_dhcp_dhcp, wireless, app_settings, app_spoke, app_vlans, app_fw, app_ts, app_content, app_intrusion, app_mal, internet_policies, app_static_routes, group_policies]
               variables:
-                syslog_server: 3.4.5.6
+                syslog_server: 172.16.1.10
                 syslog_port: 514
-                netflow_server: 4.5.6.7
+                netflow_server: 172.16.1.11
                 netflow_port: 2055
                 appliance_01_name: Store138-appliance-01
                 access_switch_01_name: Store138-Cat9300-01
@@ -10671,9 +10671,9 @@ meraki:
             - name: Unified Branch 139
               templates: [nw_setup, nw_management, app_ports, switch, small_branch_inventory, wan_dhcp_dhcp, wireless, app_settings, app_spoke, app_vlans, app_fw, app_ts, app_content, app_intrusion, app_mal, internet_policies, app_static_routes, group_policies]
               variables:
-                syslog_server: 3.4.5.6
+                syslog_server: 172.16.1.10
                 syslog_port: 514
-                netflow_server: 4.5.6.7
+                netflow_server: 172.16.1.11
                 netflow_port: 2055
                 appliance_01_name: Store139-appliance-01
                 access_switch_01_name: Store139-Cat9300-01
@@ -10748,9 +10748,9 @@ meraki:
             - name: Unified Branch 140
               templates: [nw_setup, nw_management, app_ports, switch, small_branch_inventory, wan_dhcp_dhcp, wireless, app_settings, app_spoke, app_vlans, app_fw, app_ts, app_content, app_intrusion, app_mal, internet_policies, app_static_routes, group_policies]
               variables:
-                syslog_server: 3.4.5.6
+                syslog_server: 172.16.1.10
                 syslog_port: 514
-                netflow_server: 4.5.6.7
+                netflow_server: 172.16.1.11
                 netflow_port: 2055
                 appliance_01_name: Store140-appliance-01
                 access_switch_01_name: Store140-Cat9300-01
@@ -10825,9 +10825,9 @@ meraki:
             - name: Unified Branch 141
               templates: [nw_setup, nw_management, app_ports, switch, small_branch_inventory, wan_dhcp_dhcp, wireless, app_settings, app_spoke, app_vlans, app_fw, app_ts, app_content, app_intrusion, app_mal, internet_policies, app_static_routes, group_policies]
               variables:
-                syslog_server: 3.4.5.6
+                syslog_server: 172.16.1.10
                 syslog_port: 514
-                netflow_server: 4.5.6.7
+                netflow_server: 172.16.1.11
                 netflow_port: 2055
                 appliance_01_name: Store141-appliance-01
                 access_switch_01_name: Store141-Cat9300-01
@@ -10902,9 +10902,9 @@ meraki:
             - name: Unified Branch 142
               templates: [nw_setup, nw_management, app_ports, switch, small_branch_inventory, wan_dhcp_dhcp, wireless, app_settings, app_spoke, app_vlans, app_fw, app_ts, app_content, app_intrusion, app_mal, internet_policies, app_static_routes, group_policies]
               variables:
-                syslog_server: 3.4.5.6
+                syslog_server: 172.16.1.10
                 syslog_port: 514
-                netflow_server: 4.5.6.7
+                netflow_server: 172.16.1.11
                 netflow_port: 2055
                 appliance_01_name: Store142-appliance-01
                 access_switch_01_name: Store142-Cat9300-01
@@ -10979,9 +10979,9 @@ meraki:
             - name: Unified Branch 143
               templates: [nw_setup, nw_management, app_ports, switch, small_branch_inventory, wan_dhcp_dhcp, wireless, app_settings, app_spoke, app_vlans, app_fw, app_ts, app_content, app_intrusion, app_mal, internet_policies, app_static_routes, group_policies]
               variables:
-                syslog_server: 3.4.5.6
+                syslog_server: 172.16.1.10
                 syslog_port: 514
-                netflow_server: 4.5.6.7
+                netflow_server: 172.16.1.11
                 netflow_port: 2055
                 appliance_01_name: Store143-appliance-01
                 access_switch_01_name: Store143-Cat9300-01
@@ -11056,9 +11056,9 @@ meraki:
             - name: Unified Branch 144
               templates: [nw_setup, nw_management, app_ports, switch, small_branch_inventory, wan_dhcp_dhcp, wireless, app_settings, app_spoke, app_vlans, app_fw, app_ts, app_content, app_intrusion, app_mal, internet_policies, app_static_routes, group_policies]
               variables:
-                syslog_server: 3.4.5.6
+                syslog_server: 172.16.1.10
                 syslog_port: 514
-                netflow_server: 4.5.6.7
+                netflow_server: 172.16.1.11
                 netflow_port: 2055
                 appliance_01_name: Store144-appliance-01
                 access_switch_01_name: Store144-Cat9300-01
@@ -11133,9 +11133,9 @@ meraki:
             - name: Unified Branch 145
               templates: [nw_setup, nw_management, app_ports, switch, small_branch_inventory, wan_dhcp_dhcp, wireless, app_settings, app_spoke, app_vlans, app_fw, app_ts, app_content, app_intrusion, app_mal, internet_policies, app_static_routes, group_policies]
               variables:
-                syslog_server: 3.4.5.6
+                syslog_server: 172.16.1.10
                 syslog_port: 514
-                netflow_server: 4.5.6.7
+                netflow_server: 172.16.1.11
                 netflow_port: 2055
                 appliance_01_name: Store145-appliance-01
                 access_switch_01_name: Store145-Cat9300-01
@@ -11210,9 +11210,9 @@ meraki:
             - name: Unified Branch 146
               templates: [nw_setup, nw_management, app_ports, switch, small_branch_inventory, wan_dhcp_dhcp, wireless, app_settings, app_spoke, app_vlans, app_fw, app_ts, app_content, app_intrusion, app_mal, internet_policies, app_static_routes, group_policies]
               variables:
-                syslog_server: 3.4.5.6
+                syslog_server: 172.16.1.10
                 syslog_port: 514
-                netflow_server: 4.5.6.7
+                netflow_server: 172.16.1.11
                 netflow_port: 2055
                 appliance_01_name: Store146-appliance-01
                 access_switch_01_name: Store146-Cat9300-01
@@ -11287,9 +11287,9 @@ meraki:
             - name: Unified Branch 147
               templates: [nw_setup, nw_management, app_ports, switch, small_branch_inventory, wan_dhcp_dhcp, wireless, app_settings, app_spoke, app_vlans, app_fw, app_ts, app_content, app_intrusion, app_mal, internet_policies, app_static_routes, group_policies]
               variables:
-                syslog_server: 3.4.5.6
+                syslog_server: 172.16.1.10
                 syslog_port: 514
-                netflow_server: 4.5.6.7
+                netflow_server: 172.16.1.11
                 netflow_port: 2055
                 appliance_01_name: Store147-appliance-01
                 access_switch_01_name: Store147-Cat9300-01
@@ -11364,9 +11364,9 @@ meraki:
             - name: Unified Branch 148
               templates: [nw_setup, nw_management, app_ports, switch, small_branch_inventory, wan_dhcp_dhcp, wireless, app_settings, app_spoke, app_vlans, app_fw, app_ts, app_content, app_intrusion, app_mal, internet_policies, app_static_routes, group_policies]
               variables:
-                syslog_server: 3.4.5.6
+                syslog_server: 172.16.1.10
                 syslog_port: 514
-                netflow_server: 4.5.6.7
+                netflow_server: 172.16.1.11
                 netflow_port: 2055
                 appliance_01_name: Store148-appliance-01
                 access_switch_01_name: Store148-Cat9300-01
@@ -11441,9 +11441,9 @@ meraki:
             - name: Unified Branch 149
               templates: [nw_setup, nw_management, app_ports, switch, small_branch_inventory, wan_dhcp_dhcp, wireless, app_settings, app_spoke, app_vlans, app_fw, app_ts, app_content, app_intrusion, app_mal, internet_policies, app_static_routes, group_policies]
               variables:
-                syslog_server: 3.4.5.6
+                syslog_server: 172.16.1.10
                 syslog_port: 514
-                netflow_server: 4.5.6.7
+                netflow_server: 172.16.1.11
                 netflow_port: 2055
                 appliance_01_name: Store149-appliance-01
                 access_switch_01_name: Store149-Cat9300-01
@@ -11518,9 +11518,9 @@ meraki:
             - name: Unified Branch 150
               templates: [nw_setup, nw_management, app_ports, switch, small_branch_inventory, wan_dhcp_dhcp, wireless, app_settings, app_spoke, app_vlans, app_fw, app_ts, app_content, app_intrusion, app_mal, internet_policies, app_static_routes, group_policies]
               variables:
-                syslog_server: 3.4.5.6
+                syslog_server: 172.16.1.10
                 syslog_port: 514
-                netflow_server: 4.5.6.7
+                netflow_server: 172.16.1.11
                 netflow_port: 2055
                 appliance_01_name: Store150-appliance-01
                 access_switch_01_name: Store150-Cat9300-01
@@ -11595,9 +11595,9 @@ meraki:
             - name: Unified Branch 151
               templates: [nw_setup, nw_management, app_ports, switch, small_branch_inventory, wan_dhcp_dhcp, wireless, app_settings, app_spoke, app_vlans, app_fw, app_ts, app_content, app_intrusion, app_mal, internet_policies, app_static_routes, group_policies]
               variables:
-                syslog_server: 3.4.5.6
+                syslog_server: 172.16.1.10
                 syslog_port: 514
-                netflow_server: 4.5.6.7
+                netflow_server: 172.16.1.11
                 netflow_port: 2055
                 appliance_01_name: Store151-appliance-01
                 access_switch_01_name: Store151-Cat9300-01
@@ -11672,9 +11672,9 @@ meraki:
             - name: Unified Branch 152
               templates: [nw_setup, nw_management, app_ports, switch, small_branch_inventory, wan_dhcp_dhcp, wireless, app_settings, app_spoke, app_vlans, app_fw, app_ts, app_content, app_intrusion, app_mal, internet_policies, app_static_routes, group_policies]
               variables:
-                syslog_server: 3.4.5.6
+                syslog_server: 172.16.1.10
                 syslog_port: 514
-                netflow_server: 4.5.6.7
+                netflow_server: 172.16.1.11
                 netflow_port: 2055
                 appliance_01_name: Store152-appliance-01
                 access_switch_01_name: Store152-Cat9300-01
@@ -11749,9 +11749,9 @@ meraki:
             - name: Unified Branch 153
               templates: [nw_setup, nw_management, app_ports, switch, small_branch_inventory, wan_dhcp_dhcp, wireless, app_settings, app_spoke, app_vlans, app_fw, app_ts, app_content, app_intrusion, app_mal, internet_policies, app_static_routes, group_policies]
               variables:
-                syslog_server: 3.4.5.6
+                syslog_server: 172.16.1.10
                 syslog_port: 514
-                netflow_server: 4.5.6.7
+                netflow_server: 172.16.1.11
                 netflow_port: 2055
                 appliance_01_name: Store153-appliance-01
                 access_switch_01_name: Store153-Cat9300-01
@@ -11826,9 +11826,9 @@ meraki:
             - name: Unified Branch 154
               templates: [nw_setup, nw_management, app_ports, switch, small_branch_inventory, wan_dhcp_dhcp, wireless, app_settings, app_spoke, app_vlans, app_fw, app_ts, app_content, app_intrusion, app_mal, internet_policies, app_static_routes, group_policies]
               variables:
-                syslog_server: 3.4.5.6
+                syslog_server: 172.16.1.10
                 syslog_port: 514
-                netflow_server: 4.5.6.7
+                netflow_server: 172.16.1.11
                 netflow_port: 2055
                 appliance_01_name: Store154-appliance-01
                 access_switch_01_name: Store154-Cat9300-01
@@ -11903,9 +11903,9 @@ meraki:
             - name: Unified Branch 155
               templates: [nw_setup, nw_management, app_ports, switch, small_branch_inventory, wan_dhcp_dhcp, wireless, app_settings, app_spoke, app_vlans, app_fw, app_ts, app_content, app_intrusion, app_mal, internet_policies, app_static_routes, group_policies]
               variables:
-                syslog_server: 3.4.5.6
+                syslog_server: 172.16.1.10
                 syslog_port: 514
-                netflow_server: 4.5.6.7
+                netflow_server: 172.16.1.11
                 netflow_port: 2055
                 appliance_01_name: Store155-appliance-01
                 access_switch_01_name: Store155-Cat9300-01
@@ -11980,9 +11980,9 @@ meraki:
             - name: Unified Branch 156
               templates: [nw_setup, nw_management, app_ports, switch, small_branch_inventory, wan_dhcp_dhcp, wireless, app_settings, app_spoke, app_vlans, app_fw, app_ts, app_content, app_intrusion, app_mal, internet_policies, app_static_routes, group_policies]
               variables:
-                syslog_server: 3.4.5.6
+                syslog_server: 172.16.1.10
                 syslog_port: 514
-                netflow_server: 4.5.6.7
+                netflow_server: 172.16.1.11
                 netflow_port: 2055
                 appliance_01_name: Store156-appliance-01
                 access_switch_01_name: Store156-Cat9300-01
@@ -12057,9 +12057,9 @@ meraki:
             - name: Unified Branch 157
               templates: [nw_setup, nw_management, app_ports, switch, small_branch_inventory, wan_dhcp_dhcp, wireless, app_settings, app_spoke, app_vlans, app_fw, app_ts, app_content, app_intrusion, app_mal, internet_policies, app_static_routes, group_policies]
               variables:
-                syslog_server: 3.4.5.6
+                syslog_server: 172.16.1.10
                 syslog_port: 514
-                netflow_server: 4.5.6.7
+                netflow_server: 172.16.1.11
                 netflow_port: 2055
                 appliance_01_name: Store157-appliance-01
                 access_switch_01_name: Store157-Cat9300-01
@@ -12134,9 +12134,9 @@ meraki:
             - name: Unified Branch 158
               templates: [nw_setup, nw_management, app_ports, switch, small_branch_inventory, wan_dhcp_dhcp, wireless, app_settings, app_spoke, app_vlans, app_fw, app_ts, app_content, app_intrusion, app_mal, internet_policies, app_static_routes, group_policies]
               variables:
-                syslog_server: 3.4.5.6
+                syslog_server: 172.16.1.10
                 syslog_port: 514
-                netflow_server: 4.5.6.7
+                netflow_server: 172.16.1.11
                 netflow_port: 2055
                 appliance_01_name: Store158-appliance-01
                 access_switch_01_name: Store158-Cat9300-01
@@ -12211,9 +12211,9 @@ meraki:
             - name: Unified Branch 159
               templates: [nw_setup, nw_management, app_ports, switch, small_branch_inventory, wan_dhcp_dhcp, wireless, app_settings, app_spoke, app_vlans, app_fw, app_ts, app_content, app_intrusion, app_mal, internet_policies, app_static_routes, group_policies]
               variables:
-                syslog_server: 3.4.5.6
+                syslog_server: 172.16.1.10
                 syslog_port: 514
-                netflow_server: 4.5.6.7
+                netflow_server: 172.16.1.11
                 netflow_port: 2055
                 appliance_01_name: Store159-appliance-01
                 access_switch_01_name: Store159-Cat9300-01
@@ -12288,9 +12288,9 @@ meraki:
             - name: Unified Branch 160
               templates: [nw_setup, nw_management, app_ports, switch, small_branch_inventory, wan_dhcp_dhcp, wireless, app_settings, app_spoke, app_vlans, app_fw, app_ts, app_content, app_intrusion, app_mal, internet_policies, app_static_routes, group_policies]
               variables:
-                syslog_server: 3.4.5.6
+                syslog_server: 172.16.1.10
                 syslog_port: 514
-                netflow_server: 4.5.6.7
+                netflow_server: 172.16.1.11
                 netflow_port: 2055
                 appliance_01_name: Store160-appliance-01
                 access_switch_01_name: Store160-Cat9300-01
@@ -12365,9 +12365,9 @@ meraki:
             - name: Unified Branch 161
               templates: [nw_setup, nw_management, app_ports, switch, small_branch_inventory, wan_dhcp_dhcp, wireless, app_settings, app_spoke, app_vlans, app_fw, app_ts, app_content, app_intrusion, app_mal, internet_policies, app_static_routes, group_policies]
               variables:
-                syslog_server: 3.4.5.6
+                syslog_server: 172.16.1.10
                 syslog_port: 514
-                netflow_server: 4.5.6.7
+                netflow_server: 172.16.1.11
                 netflow_port: 2055
                 appliance_01_name: Store161-appliance-01
                 access_switch_01_name: Store161-Cat9300-01
@@ -12442,9 +12442,9 @@ meraki:
             - name: Unified Branch 162
               templates: [nw_setup, nw_management, app_ports, switch, small_branch_inventory, wan_dhcp_dhcp, wireless, app_settings, app_spoke, app_vlans, app_fw, app_ts, app_content, app_intrusion, app_mal, internet_policies, app_static_routes, group_policies]
               variables:
-                syslog_server: 3.4.5.6
+                syslog_server: 172.16.1.10
                 syslog_port: 514
-                netflow_server: 4.5.6.7
+                netflow_server: 172.16.1.11
                 netflow_port: 2055
                 appliance_01_name: Store162-appliance-01
                 access_switch_01_name: Store162-Cat9300-01
@@ -12519,9 +12519,9 @@ meraki:
             - name: Unified Branch 163
               templates: [nw_setup, nw_management, app_ports, switch, small_branch_inventory, wan_dhcp_dhcp, wireless, app_settings, app_spoke, app_vlans, app_fw, app_ts, app_content, app_intrusion, app_mal, internet_policies, app_static_routes, group_policies]
               variables:
-                syslog_server: 3.4.5.6
+                syslog_server: 172.16.1.10
                 syslog_port: 514
-                netflow_server: 4.5.6.7
+                netflow_server: 172.16.1.11
                 netflow_port: 2055
                 appliance_01_name: Store163-appliance-01
                 access_switch_01_name: Store163-Cat9300-01
@@ -12596,9 +12596,9 @@ meraki:
             - name: Unified Branch 164
               templates: [nw_setup, nw_management, app_ports, switch, small_branch_inventory, wan_dhcp_dhcp, wireless, app_settings, app_spoke, app_vlans, app_fw, app_ts, app_content, app_intrusion, app_mal, internet_policies, app_static_routes, group_policies]
               variables:
-                syslog_server: 3.4.5.6
+                syslog_server: 172.16.1.10
                 syslog_port: 514
-                netflow_server: 4.5.6.7
+                netflow_server: 172.16.1.11
                 netflow_port: 2055
                 appliance_01_name: Store164-appliance-01
                 access_switch_01_name: Store164-Cat9300-01
@@ -12673,9 +12673,9 @@ meraki:
             - name: Unified Branch 165
               templates: [nw_setup, nw_management, app_ports, switch, small_branch_inventory, wan_dhcp_dhcp, wireless, app_settings, app_spoke, app_vlans, app_fw, app_ts, app_content, app_intrusion, app_mal, internet_policies, app_static_routes, group_policies]
               variables:
-                syslog_server: 3.4.5.6
+                syslog_server: 172.16.1.10
                 syslog_port: 514
-                netflow_server: 4.5.6.7
+                netflow_server: 172.16.1.11
                 netflow_port: 2055
                 appliance_01_name: Store165-appliance-01
                 access_switch_01_name: Store165-Cat9300-01
@@ -12750,9 +12750,9 @@ meraki:
             - name: Unified Branch 166
               templates: [nw_setup, nw_management, app_ports, switch, small_branch_inventory, wan_dhcp_dhcp, wireless, app_settings, app_spoke, app_vlans, app_fw, app_ts, app_content, app_intrusion, app_mal, internet_policies, app_static_routes, group_policies]
               variables:
-                syslog_server: 3.4.5.6
+                syslog_server: 172.16.1.10
                 syslog_port: 514
-                netflow_server: 4.5.6.7
+                netflow_server: 172.16.1.11
                 netflow_port: 2055
                 appliance_01_name: Store166-appliance-01
                 access_switch_01_name: Store166-Cat9300-01
@@ -12827,9 +12827,9 @@ meraki:
             - name: Unified Branch 167
               templates: [nw_setup, nw_management, app_ports, switch, small_branch_inventory, wan_dhcp_dhcp, wireless, app_settings, app_spoke, app_vlans, app_fw, app_ts, app_content, app_intrusion, app_mal, internet_policies, app_static_routes, group_policies]
               variables:
-                syslog_server: 3.4.5.6
+                syslog_server: 172.16.1.10
                 syslog_port: 514
-                netflow_server: 4.5.6.7
+                netflow_server: 172.16.1.11
                 netflow_port: 2055
                 appliance_01_name: Store167-appliance-01
                 access_switch_01_name: Store167-Cat9300-01
@@ -12904,9 +12904,9 @@ meraki:
             - name: Unified Branch 168
               templates: [nw_setup, nw_management, app_ports, switch, small_branch_inventory, wan_dhcp_dhcp, wireless, app_settings, app_spoke, app_vlans, app_fw, app_ts, app_content, app_intrusion, app_mal, internet_policies, app_static_routes, group_policies]
               variables:
-                syslog_server: 3.4.5.6
+                syslog_server: 172.16.1.10
                 syslog_port: 514
-                netflow_server: 4.5.6.7
+                netflow_server: 172.16.1.11
                 netflow_port: 2055
                 appliance_01_name: Store168-appliance-01
                 access_switch_01_name: Store168-Cat9300-01
@@ -12981,9 +12981,9 @@ meraki:
             - name: Unified Branch 169
               templates: [nw_setup, nw_management, app_ports, switch, small_branch_inventory, wan_dhcp_dhcp, wireless, app_settings, app_spoke, app_vlans, app_fw, app_ts, app_content, app_intrusion, app_mal, internet_policies, app_static_routes, group_policies]
               variables:
-                syslog_server: 3.4.5.6
+                syslog_server: 172.16.1.10
                 syslog_port: 514
-                netflow_server: 4.5.6.7
+                netflow_server: 172.16.1.11
                 netflow_port: 2055
                 appliance_01_name: Store169-appliance-01
                 access_switch_01_name: Store169-Cat9300-01
@@ -13058,9 +13058,9 @@ meraki:
             - name: Unified Branch 170
               templates: [nw_setup, nw_management, app_ports, switch, small_branch_inventory, wan_dhcp_dhcp, wireless, app_settings, app_spoke, app_vlans, app_fw, app_ts, app_content, app_intrusion, app_mal, internet_policies, app_static_routes, group_policies]
               variables:
-                syslog_server: 3.4.5.6
+                syslog_server: 172.16.1.10
                 syslog_port: 514
-                netflow_server: 4.5.6.7
+                netflow_server: 172.16.1.11
                 netflow_port: 2055
                 appliance_01_name: Store170-appliance-01
                 access_switch_01_name: Store170-Cat9300-01
@@ -13135,9 +13135,9 @@ meraki:
             - name: Unified Branch 171
               templates: [nw_setup, nw_management, app_ports, switch, small_branch_inventory, wan_dhcp_dhcp, wireless, app_settings, app_spoke, app_vlans, app_fw, app_ts, app_content, app_intrusion, app_mal, internet_policies, app_static_routes, group_policies]
               variables:
-                syslog_server: 3.4.5.6
+                syslog_server: 172.16.1.10
                 syslog_port: 514
-                netflow_server: 4.5.6.7
+                netflow_server: 172.16.1.11
                 netflow_port: 2055
                 appliance_01_name: Store171-appliance-01
                 access_switch_01_name: Store171-Cat9300-01
@@ -13212,9 +13212,9 @@ meraki:
             - name: Unified Branch 172
               templates: [nw_setup, nw_management, app_ports, switch, small_branch_inventory, wan_dhcp_dhcp, wireless, app_settings, app_spoke, app_vlans, app_fw, app_ts, app_content, app_intrusion, app_mal, internet_policies, app_static_routes, group_policies]
               variables:
-                syslog_server: 3.4.5.6
+                syslog_server: 172.16.1.10
                 syslog_port: 514
-                netflow_server: 4.5.6.7
+                netflow_server: 172.16.1.11
                 netflow_port: 2055
                 appliance_01_name: Store172-appliance-01
                 access_switch_01_name: Store172-Cat9300-01
@@ -13289,9 +13289,9 @@ meraki:
             - name: Unified Branch 173
               templates: [nw_setup, nw_management, app_ports, switch, small_branch_inventory, wan_dhcp_dhcp, wireless, app_settings, app_spoke, app_vlans, app_fw, app_ts, app_content, app_intrusion, app_mal, internet_policies, app_static_routes, group_policies]
               variables:
-                syslog_server: 3.4.5.6
+                syslog_server: 172.16.1.10
                 syslog_port: 514
-                netflow_server: 4.5.6.7
+                netflow_server: 172.16.1.11
                 netflow_port: 2055
                 appliance_01_name: Store173-appliance-01
                 access_switch_01_name: Store173-Cat9300-01
@@ -13366,9 +13366,9 @@ meraki:
             - name: Unified Branch 174
               templates: [nw_setup, nw_management, app_ports, switch, small_branch_inventory, wan_dhcp_dhcp, wireless, app_settings, app_spoke, app_vlans, app_fw, app_ts, app_content, app_intrusion, app_mal, internet_policies, app_static_routes, group_policies]
               variables:
-                syslog_server: 3.4.5.6
+                syslog_server: 172.16.1.10
                 syslog_port: 514
-                netflow_server: 4.5.6.7
+                netflow_server: 172.16.1.11
                 netflow_port: 2055
                 appliance_01_name: Store174-appliance-01
                 access_switch_01_name: Store174-Cat9300-01
@@ -13443,9 +13443,9 @@ meraki:
             - name: Unified Branch 175
               templates: [nw_setup, nw_management, app_ports, switch, small_branch_inventory, wan_dhcp_dhcp, wireless, app_settings, app_spoke, app_vlans, app_fw, app_ts, app_content, app_intrusion, app_mal, internet_policies, app_static_routes, group_policies]
               variables:
-                syslog_server: 3.4.5.6
+                syslog_server: 172.16.1.10
                 syslog_port: 514
-                netflow_server: 4.5.6.7
+                netflow_server: 172.16.1.11
                 netflow_port: 2055
                 appliance_01_name: Store175-appliance-01
                 access_switch_01_name: Store175-Cat9300-01
@@ -13520,9 +13520,9 @@ meraki:
             - name: Unified Branch 176
               templates: [nw_setup, nw_management, app_ports, switch, small_branch_inventory, wan_dhcp_dhcp, wireless, app_settings, app_spoke, app_vlans, app_fw, app_ts, app_content, app_intrusion, app_mal, internet_policies, app_static_routes, group_policies]
               variables:
-                syslog_server: 3.4.5.6
+                syslog_server: 172.16.1.10
                 syslog_port: 514
-                netflow_server: 4.5.6.7
+                netflow_server: 172.16.1.11
                 netflow_port: 2055
                 appliance_01_name: Store176-appliance-01
                 access_switch_01_name: Store176-Cat9300-01
@@ -13597,9 +13597,9 @@ meraki:
             - name: Unified Branch 177
               templates: [nw_setup, nw_management, app_ports, switch, small_branch_inventory, wan_dhcp_dhcp, wireless, app_settings, app_spoke, app_vlans, app_fw, app_ts, app_content, app_intrusion, app_mal, internet_policies, app_static_routes, group_policies]
               variables:
-                syslog_server: 3.4.5.6
+                syslog_server: 172.16.1.10
                 syslog_port: 514
-                netflow_server: 4.5.6.7
+                netflow_server: 172.16.1.11
                 netflow_port: 2055
                 appliance_01_name: Store177-appliance-01
                 access_switch_01_name: Store177-Cat9300-01
@@ -13674,9 +13674,9 @@ meraki:
             - name: Unified Branch 178
               templates: [nw_setup, nw_management, app_ports, switch, small_branch_inventory, wan_dhcp_dhcp, wireless, app_settings, app_spoke, app_vlans, app_fw, app_ts, app_content, app_intrusion, app_mal, internet_policies, app_static_routes, group_policies]
               variables:
-                syslog_server: 3.4.5.6
+                syslog_server: 172.16.1.10
                 syslog_port: 514
-                netflow_server: 4.5.6.7
+                netflow_server: 172.16.1.11
                 netflow_port: 2055
                 appliance_01_name: Store178-appliance-01
                 access_switch_01_name: Store178-Cat9300-01
@@ -13751,9 +13751,9 @@ meraki:
             - name: Unified Branch 179
               templates: [nw_setup, nw_management, app_ports, switch, small_branch_inventory, wan_dhcp_dhcp, wireless, app_settings, app_spoke, app_vlans, app_fw, app_ts, app_content, app_intrusion, app_mal, internet_policies, app_static_routes, group_policies]
               variables:
-                syslog_server: 3.4.5.6
+                syslog_server: 172.16.1.10
                 syslog_port: 514
-                netflow_server: 4.5.6.7
+                netflow_server: 172.16.1.11
                 netflow_port: 2055
                 appliance_01_name: Store179-appliance-01
                 access_switch_01_name: Store179-Cat9300-01
@@ -13828,9 +13828,9 @@ meraki:
             - name: Unified Branch 180
               templates: [nw_setup, nw_management, app_ports, switch, small_branch_inventory, wan_dhcp_dhcp, wireless, app_settings, app_spoke, app_vlans, app_fw, app_ts, app_content, app_intrusion, app_mal, internet_policies, app_static_routes, group_policies]
               variables:
-                syslog_server: 3.4.5.6
+                syslog_server: 172.16.1.10
                 syslog_port: 514
-                netflow_server: 4.5.6.7
+                netflow_server: 172.16.1.11
                 netflow_port: 2055
                 appliance_01_name: Store180-appliance-01
                 access_switch_01_name: Store180-Cat9300-01
@@ -13905,9 +13905,9 @@ meraki:
             - name: Unified Branch 181
               templates: [nw_setup, nw_management, app_ports, switch, small_branch_inventory, wan_dhcp_dhcp, wireless, app_settings, app_spoke, app_vlans, app_fw, app_ts, app_content, app_intrusion, app_mal, internet_policies, app_static_routes, group_policies]
               variables:
-                syslog_server: 3.4.5.6
+                syslog_server: 172.16.1.10
                 syslog_port: 514
-                netflow_server: 4.5.6.7
+                netflow_server: 172.16.1.11
                 netflow_port: 2055
                 appliance_01_name: Store181-appliance-01
                 access_switch_01_name: Store181-Cat9300-01
@@ -13982,9 +13982,9 @@ meraki:
             - name: Unified Branch 182
               templates: [nw_setup, nw_management, app_ports, switch, small_branch_inventory, wan_dhcp_dhcp, wireless, app_settings, app_spoke, app_vlans, app_fw, app_ts, app_content, app_intrusion, app_mal, internet_policies, app_static_routes, group_policies]
               variables:
-                syslog_server: 3.4.5.6
+                syslog_server: 172.16.1.10
                 syslog_port: 514
-                netflow_server: 4.5.6.7
+                netflow_server: 172.16.1.11
                 netflow_port: 2055
                 appliance_01_name: Store182-appliance-01
                 access_switch_01_name: Store182-Cat9300-01
@@ -14059,9 +14059,9 @@ meraki:
             - name: Unified Branch 183
               templates: [nw_setup, nw_management, app_ports, switch, small_branch_inventory, wan_dhcp_dhcp, wireless, app_settings, app_spoke, app_vlans, app_fw, app_ts, app_content, app_intrusion, app_mal, internet_policies, app_static_routes, group_policies]
               variables:
-                syslog_server: 3.4.5.6
+                syslog_server: 172.16.1.10
                 syslog_port: 514
-                netflow_server: 4.5.6.7
+                netflow_server: 172.16.1.11
                 netflow_port: 2055
                 appliance_01_name: Store183-appliance-01
                 access_switch_01_name: Store183-Cat9300-01
@@ -14136,9 +14136,9 @@ meraki:
             - name: Unified Branch 184
               templates: [nw_setup, nw_management, app_ports, switch, small_branch_inventory, wan_dhcp_dhcp, wireless, app_settings, app_spoke, app_vlans, app_fw, app_ts, app_content, app_intrusion, app_mal, internet_policies, app_static_routes, group_policies]
               variables:
-                syslog_server: 3.4.5.6
+                syslog_server: 172.16.1.10
                 syslog_port: 514
-                netflow_server: 4.5.6.7
+                netflow_server: 172.16.1.11
                 netflow_port: 2055
                 appliance_01_name: Store184-appliance-01
                 access_switch_01_name: Store184-Cat9300-01
@@ -14213,9 +14213,9 @@ meraki:
             - name: Unified Branch 185
               templates: [nw_setup, nw_management, app_ports, switch, small_branch_inventory, wan_dhcp_dhcp, wireless, app_settings, app_spoke, app_vlans, app_fw, app_ts, app_content, app_intrusion, app_mal, internet_policies, app_static_routes, group_policies]
               variables:
-                syslog_server: 3.4.5.6
+                syslog_server: 172.16.1.10
                 syslog_port: 514
-                netflow_server: 4.5.6.7
+                netflow_server: 172.16.1.11
                 netflow_port: 2055
                 appliance_01_name: Store185-appliance-01
                 access_switch_01_name: Store185-Cat9300-01
@@ -14290,9 +14290,9 @@ meraki:
             - name: Unified Branch 186
               templates: [nw_setup, nw_management, app_ports, switch, small_branch_inventory, wan_dhcp_dhcp, wireless, app_settings, app_spoke, app_vlans, app_fw, app_ts, app_content, app_intrusion, app_mal, internet_policies, app_static_routes, group_policies]
               variables:
-                syslog_server: 3.4.5.6
+                syslog_server: 172.16.1.10
                 syslog_port: 514
-                netflow_server: 4.5.6.7
+                netflow_server: 172.16.1.11
                 netflow_port: 2055
                 appliance_01_name: Store186-appliance-01
                 access_switch_01_name: Store186-Cat9300-01
@@ -14367,9 +14367,9 @@ meraki:
             - name: Unified Branch 187
               templates: [nw_setup, nw_management, app_ports, switch, small_branch_inventory, wan_dhcp_dhcp, wireless, app_settings, app_spoke, app_vlans, app_fw, app_ts, app_content, app_intrusion, app_mal, internet_policies, app_static_routes, group_policies]
               variables:
-                syslog_server: 3.4.5.6
+                syslog_server: 172.16.1.10
                 syslog_port: 514
-                netflow_server: 4.5.6.7
+                netflow_server: 172.16.1.11
                 netflow_port: 2055
                 appliance_01_name: Store187-appliance-01
                 access_switch_01_name: Store187-Cat9300-01
@@ -14444,9 +14444,9 @@ meraki:
             - name: Unified Branch 188
               templates: [nw_setup, nw_management, app_ports, switch, small_branch_inventory, wan_dhcp_dhcp, wireless, app_settings, app_spoke, app_vlans, app_fw, app_ts, app_content, app_intrusion, app_mal, internet_policies, app_static_routes, group_policies]
               variables:
-                syslog_server: 3.4.5.6
+                syslog_server: 172.16.1.10
                 syslog_port: 514
-                netflow_server: 4.5.6.7
+                netflow_server: 172.16.1.11
                 netflow_port: 2055
                 appliance_01_name: Store188-appliance-01
                 access_switch_01_name: Store188-Cat9300-01
@@ -14521,9 +14521,9 @@ meraki:
             - name: Unified Branch 189
               templates: [nw_setup, nw_management, app_ports, switch, small_branch_inventory, wan_dhcp_dhcp, wireless, app_settings, app_spoke, app_vlans, app_fw, app_ts, app_content, app_intrusion, app_mal, internet_policies, app_static_routes, group_policies]
               variables:
-                syslog_server: 3.4.5.6
+                syslog_server: 172.16.1.10
                 syslog_port: 514
-                netflow_server: 4.5.6.7
+                netflow_server: 172.16.1.11
                 netflow_port: 2055
                 appliance_01_name: Store189-appliance-01
                 access_switch_01_name: Store189-Cat9300-01
@@ -14598,9 +14598,9 @@ meraki:
             - name: Unified Branch 190
               templates: [nw_setup, nw_management, app_ports, switch, small_branch_inventory, wan_dhcp_dhcp, wireless, app_settings, app_spoke, app_vlans, app_fw, app_ts, app_content, app_intrusion, app_mal, internet_policies, app_static_routes, group_policies]
               variables:
-                syslog_server: 3.4.5.6
+                syslog_server: 172.16.1.10
                 syslog_port: 514
-                netflow_server: 4.5.6.7
+                netflow_server: 172.16.1.11
                 netflow_port: 2055
                 appliance_01_name: Store190-appliance-01
                 access_switch_01_name: Store190-Cat9300-01
@@ -14675,9 +14675,9 @@ meraki:
             - name: Unified Branch 191
               templates: [nw_setup, nw_management, app_ports, switch, small_branch_inventory, wan_dhcp_dhcp, wireless, app_settings, app_spoke, app_vlans, app_fw, app_ts, app_content, app_intrusion, app_mal, internet_policies, app_static_routes, group_policies]
               variables:
-                syslog_server: 3.4.5.6
+                syslog_server: 172.16.1.10
                 syslog_port: 514
-                netflow_server: 4.5.6.7
+                netflow_server: 172.16.1.11
                 netflow_port: 2055
                 appliance_01_name: Store191-appliance-01
                 access_switch_01_name: Store191-Cat9300-01
@@ -14752,9 +14752,9 @@ meraki:
             - name: Unified Branch 192
               templates: [nw_setup, nw_management, app_ports, switch, small_branch_inventory, wan_dhcp_dhcp, wireless, app_settings, app_spoke, app_vlans, app_fw, app_ts, app_content, app_intrusion, app_mal, internet_policies, app_static_routes, group_policies]
               variables:
-                syslog_server: 3.4.5.6
+                syslog_server: 172.16.1.10
                 syslog_port: 514
-                netflow_server: 4.5.6.7
+                netflow_server: 172.16.1.11
                 netflow_port: 2055
                 appliance_01_name: Store192-appliance-01
                 access_switch_01_name: Store192-Cat9300-01
@@ -14829,9 +14829,9 @@ meraki:
             - name: Unified Branch 193
               templates: [nw_setup, nw_management, app_ports, switch, small_branch_inventory, wan_dhcp_dhcp, wireless, app_settings, app_spoke, app_vlans, app_fw, app_ts, app_content, app_intrusion, app_mal, internet_policies, app_static_routes, group_policies]
               variables:
-                syslog_server: 3.4.5.6
+                syslog_server: 172.16.1.10
                 syslog_port: 514
-                netflow_server: 4.5.6.7
+                netflow_server: 172.16.1.11
                 netflow_port: 2055
                 appliance_01_name: Store193-appliance-01
                 access_switch_01_name: Store193-Cat9300-01
@@ -14906,9 +14906,9 @@ meraki:
             - name: Unified Branch 194
               templates: [nw_setup, nw_management, app_ports, switch, small_branch_inventory, wan_dhcp_dhcp, wireless, app_settings, app_spoke, app_vlans, app_fw, app_ts, app_content, app_intrusion, app_mal, internet_policies, app_static_routes, group_policies]
               variables:
-                syslog_server: 3.4.5.6
+                syslog_server: 172.16.1.10
                 syslog_port: 514
-                netflow_server: 4.5.6.7
+                netflow_server: 172.16.1.11
                 netflow_port: 2055
                 appliance_01_name: Store194-appliance-01
                 access_switch_01_name: Store194-Cat9300-01
@@ -14983,9 +14983,9 @@ meraki:
             - name: Unified Branch 195
               templates: [nw_setup, nw_management, app_ports, switch, small_branch_inventory, wan_dhcp_dhcp, wireless, app_settings, app_spoke, app_vlans, app_fw, app_ts, app_content, app_intrusion, app_mal, internet_policies, app_static_routes, group_policies]
               variables:
-                syslog_server: 3.4.5.6
+                syslog_server: 172.16.1.10
                 syslog_port: 514
-                netflow_server: 4.5.6.7
+                netflow_server: 172.16.1.11
                 netflow_port: 2055
                 appliance_01_name: Store195-appliance-01
                 access_switch_01_name: Store195-Cat9300-01
@@ -15060,9 +15060,9 @@ meraki:
             - name: Unified Branch 196
               templates: [nw_setup, nw_management, app_ports, switch, small_branch_inventory, wan_dhcp_dhcp, wireless, app_settings, app_spoke, app_vlans, app_fw, app_ts, app_content, app_intrusion, app_mal, internet_policies, app_static_routes, group_policies]
               variables:
-                syslog_server: 3.4.5.6
+                syslog_server: 172.16.1.10
                 syslog_port: 514
-                netflow_server: 4.5.6.7
+                netflow_server: 172.16.1.11
                 netflow_port: 2055
                 appliance_01_name: Store196-appliance-01
                 access_switch_01_name: Store196-Cat9300-01
@@ -15137,9 +15137,9 @@ meraki:
             - name: Unified Branch 197
               templates: [nw_setup, nw_management, app_ports, switch, small_branch_inventory, wan_dhcp_dhcp, wireless, app_settings, app_spoke, app_vlans, app_fw, app_ts, app_content, app_intrusion, app_mal, internet_policies, app_static_routes, group_policies]
               variables:
-                syslog_server: 3.4.5.6
+                syslog_server: 172.16.1.10
                 syslog_port: 514
-                netflow_server: 4.5.6.7
+                netflow_server: 172.16.1.11
                 netflow_port: 2055
                 appliance_01_name: Store197-appliance-01
                 access_switch_01_name: Store197-Cat9300-01
@@ -15214,9 +15214,9 @@ meraki:
             - name: Unified Branch 198
               templates: [nw_setup, nw_management, app_ports, switch, small_branch_inventory, wan_dhcp_dhcp, wireless, app_settings, app_spoke, app_vlans, app_fw, app_ts, app_content, app_intrusion, app_mal, internet_policies, app_static_routes, group_policies]
               variables:
-                syslog_server: 3.4.5.6
+                syslog_server: 172.16.1.10
                 syslog_port: 514
-                netflow_server: 4.5.6.7
+                netflow_server: 172.16.1.11
                 netflow_port: 2055
                 appliance_01_name: Store198-appliance-01
                 access_switch_01_name: Store198-Cat9300-01
@@ -15291,9 +15291,9 @@ meraki:
             - name: Unified Branch 199
               templates: [nw_setup, nw_management, app_ports, switch, small_branch_inventory, wan_dhcp_dhcp, wireless, app_settings, app_spoke, app_vlans, app_fw, app_ts, app_content, app_intrusion, app_mal, internet_policies, app_static_routes, group_policies]
               variables:
-                syslog_server: 3.4.5.6
+                syslog_server: 172.16.1.10
                 syslog_port: 514
-                netflow_server: 4.5.6.7
+                netflow_server: 172.16.1.11
                 netflow_port: 2055
                 appliance_01_name: Store199-appliance-01
                 access_switch_01_name: Store199-Cat9300-01
@@ -15368,9 +15368,9 @@ meraki:
             - name: Unified Branch 200
               templates: [nw_setup, nw_management, app_ports, switch, small_branch_inventory, wan_dhcp_dhcp, wireless, app_settings, app_spoke, app_vlans, app_fw, app_ts, app_content, app_intrusion, app_mal, internet_policies, app_static_routes, group_policies]
               variables:
-                syslog_server: 3.4.5.6
+                syslog_server: 172.16.1.10
                 syslog_port: 514
-                netflow_server: 4.5.6.7
+                netflow_server: 172.16.1.11
                 netflow_port: 2055
                 appliance_01_name: Store200-appliance-01
                 access_switch_01_name: Store200-Cat9300-01
@@ -15445,9 +15445,9 @@ meraki:
             - name: Unified Branch 201
               templates: [nw_setup, nw_management, app_ports, switch, small_branch_inventory, wan_dhcp_dhcp, wireless, app_settings, app_spoke, app_vlans, app_fw, app_ts, app_content, app_intrusion, app_mal, internet_policies, app_static_routes, group_policies]
               variables:
-                syslog_server: 3.4.5.6
+                syslog_server: 172.16.1.10
                 syslog_port: 514
-                netflow_server: 4.5.6.7
+                netflow_server: 172.16.1.11
                 netflow_port: 2055
                 appliance_01_name: Store201-appliance-01
                 access_switch_01_name: Store201-Cat9300-01
@@ -15522,9 +15522,9 @@ meraki:
             - name: Unified Branch 202
               templates: [nw_setup, nw_management, app_ports, switch, small_branch_inventory, wan_dhcp_dhcp, wireless, app_settings, app_spoke, app_vlans, app_fw, app_ts, app_content, app_intrusion, app_mal, internet_policies, app_static_routes, group_policies]
               variables:
-                syslog_server: 3.4.5.6
+                syslog_server: 172.16.1.10
                 syslog_port: 514
-                netflow_server: 4.5.6.7
+                netflow_server: 172.16.1.11
                 netflow_port: 2055
                 appliance_01_name: Store202-appliance-01
                 access_switch_01_name: Store202-Cat9300-01
@@ -15599,9 +15599,9 @@ meraki:
             - name: Unified Branch 203
               templates: [nw_setup, nw_management, app_ports, switch, small_branch_inventory, wan_dhcp_dhcp, wireless, app_settings, app_spoke, app_vlans, app_fw, app_ts, app_content, app_intrusion, app_mal, internet_policies, app_static_routes, group_policies]
               variables:
-                syslog_server: 3.4.5.6
+                syslog_server: 172.16.1.10
                 syslog_port: 514
-                netflow_server: 4.5.6.7
+                netflow_server: 172.16.1.11
                 netflow_port: 2055
                 appliance_01_name: Store203-appliance-01
                 access_switch_01_name: Store203-Cat9300-01
@@ -15676,9 +15676,9 @@ meraki:
             - name: Unified Branch 204
               templates: [nw_setup, nw_management, app_ports, switch, small_branch_inventory, wan_dhcp_dhcp, wireless, app_settings, app_spoke, app_vlans, app_fw, app_ts, app_content, app_intrusion, app_mal, internet_policies, app_static_routes, group_policies]
               variables:
-                syslog_server: 3.4.5.6
+                syslog_server: 172.16.1.10
                 syslog_port: 514
-                netflow_server: 4.5.6.7
+                netflow_server: 172.16.1.11
                 netflow_port: 2055
                 appliance_01_name: Store204-appliance-01
                 access_switch_01_name: Store204-Cat9300-01
@@ -15753,9 +15753,9 @@ meraki:
             - name: Unified Branch 205
               templates: [nw_setup, nw_management, app_ports, switch, small_branch_inventory, wan_dhcp_dhcp, wireless, app_settings, app_spoke, app_vlans, app_fw, app_ts, app_content, app_intrusion, app_mal, internet_policies, app_static_routes, group_policies]
               variables:
-                syslog_server: 3.4.5.6
+                syslog_server: 172.16.1.10
                 syslog_port: 514
-                netflow_server: 4.5.6.7
+                netflow_server: 172.16.1.11
                 netflow_port: 2055
                 appliance_01_name: Store205-appliance-01
                 access_switch_01_name: Store205-Cat9300-01
@@ -15830,9 +15830,9 @@ meraki:
             - name: Unified Branch 206
               templates: [nw_setup, nw_management, app_ports, switch, small_branch_inventory, wan_dhcp_dhcp, wireless, app_settings, app_spoke, app_vlans, app_fw, app_ts, app_content, app_intrusion, app_mal, internet_policies, app_static_routes, group_policies]
               variables:
-                syslog_server: 3.4.5.6
+                syslog_server: 172.16.1.10
                 syslog_port: 514
-                netflow_server: 4.5.6.7
+                netflow_server: 172.16.1.11
                 netflow_port: 2055
                 appliance_01_name: Store206-appliance-01
                 access_switch_01_name: Store206-Cat9300-01
@@ -15907,9 +15907,9 @@ meraki:
             - name: Unified Branch 207
               templates: [nw_setup, nw_management, app_ports, switch, small_branch_inventory, wan_dhcp_dhcp, wireless, app_settings, app_spoke, app_vlans, app_fw, app_ts, app_content, app_intrusion, app_mal, internet_policies, app_static_routes, group_policies]
               variables:
-                syslog_server: 3.4.5.6
+                syslog_server: 172.16.1.10
                 syslog_port: 514
-                netflow_server: 4.5.6.7
+                netflow_server: 172.16.1.11
                 netflow_port: 2055
                 appliance_01_name: Store207-appliance-01
                 access_switch_01_name: Store207-Cat9300-01
@@ -15984,9 +15984,9 @@ meraki:
             - name: Unified Branch 208
               templates: [nw_setup, nw_management, app_ports, switch, small_branch_inventory, wan_dhcp_dhcp, wireless, app_settings, app_spoke, app_vlans, app_fw, app_ts, app_content, app_intrusion, app_mal, internet_policies, app_static_routes, group_policies]
               variables:
-                syslog_server: 3.4.5.6
+                syslog_server: 172.16.1.10
                 syslog_port: 514
-                netflow_server: 4.5.6.7
+                netflow_server: 172.16.1.11
                 netflow_port: 2055
                 appliance_01_name: Store208-appliance-01
                 access_switch_01_name: Store208-Cat9300-01
@@ -16061,9 +16061,9 @@ meraki:
             - name: Unified Branch 209
               templates: [nw_setup, nw_management, app_ports, switch, small_branch_inventory, wan_dhcp_dhcp, wireless, app_settings, app_spoke, app_vlans, app_fw, app_ts, app_content, app_intrusion, app_mal, internet_policies, app_static_routes, group_policies]
               variables:
-                syslog_server: 3.4.5.6
+                syslog_server: 172.16.1.10
                 syslog_port: 514
-                netflow_server: 4.5.6.7
+                netflow_server: 172.16.1.11
                 netflow_port: 2055
                 appliance_01_name: Store209-appliance-01
                 access_switch_01_name: Store209-Cat9300-01
@@ -16138,9 +16138,9 @@ meraki:
             - name: Unified Branch 210
               templates: [nw_setup, nw_management, app_ports, switch, small_branch_inventory, wan_dhcp_dhcp, wireless, app_settings, app_spoke, app_vlans, app_fw, app_ts, app_content, app_intrusion, app_mal, internet_policies, app_static_routes, group_policies]
               variables:
-                syslog_server: 3.4.5.6
+                syslog_server: 172.16.1.10
                 syslog_port: 514
-                netflow_server: 4.5.6.7
+                netflow_server: 172.16.1.11
                 netflow_port: 2055
                 appliance_01_name: Store210-appliance-01
                 access_switch_01_name: Store210-Cat9300-01
