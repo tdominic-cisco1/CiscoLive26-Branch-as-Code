@@ -16211,6 +16211,169 @@ meraki:
                 ap_1_mac: aa:bb:cc:00:d2:03
                 fixed_ip_ap2: 10.210.255.94
                 ap_2_mac: aa:bb:cc:00:d2:04
+            - name: Detroit Manufacturing Plant
+              templates: [nw_setup, nw_management, app_ports, switch, small_branch_inventory, wan_dhcp_dhcp, wireless, app_settings, app_spoke, app_vlans, app_fw, app_ts, app_content, app_intrusion, app_mal, internet_policies, app_static_routes, group_policies]
+              variables:
+                syslog_server: 172.16.1.10
+                syslog_port: 514
+                netflow_server: 172.16.1.11
+                netflow_port: 2055
+                appliance_01_name: DET-MFG-appliance-01
+                access_switch_01_name: DET-MFG-Cat9300-01
+                access_switch_02_name: DET-MFG-Cat9300-02
+                access_stack_01_name: Access-Stack-01
+                ap_01_name: DET-MFG-ap-01
+                ap_02_name: DET-MFG-ap-02
+                appliance_01_serial: Q2MN-DETM-0001
+                access_switch_01_serial: FOC2748X001
+                access_switch_02_serial: FOC2748X002
+                ap_01_serial: Q2PD-DETM-AP01
+                ap_02_serial: Q2PD-DETM-AP02
+                lat: 42.3314
+                lng: -83.0458
+                wan1_enabled: true
+                wan2_enabled: true
+                address: "Detroit, MI"
+                vlan10_subnet: 10.211.10.0/24
+                vlan10_appliance_ip: 10.211.10.1
+                vlan20_subnet: 10.211.20.0/24
+                vlan20_appliance_ip: 10.211.20.1
+                vlan30_subnet: 10.211.30.0/24
+                vlan30_appliance_ip: 10.211.30.1
+                vlan40_subnet: 10.211.40.0/24
+                vlan40_appliance_ip: 10.211.40.1
+                vlan50_subnet: 10.211.50.0/24
+                vlan50_appliance_ip: 10.211.50.1
+                vlan70_subnet: 10.211.70.0/24
+                vlan70_appliance_ip: 10.211.70.1
+                vlan999_appliance_ip: 10.211.255.1
+                vlan999_subnet: 10.211.255.0/24
+                hub_network_name: Unified Hub
+                data_wireless_ssid_name: Data
+                data_vlan_group_policy: Employees
+                voice_vlan_group_policy: Voice
+                iot_vlan_group_policy: Iot
+                data_ssid_schedules_enabled: true
+                guest_wireless_ssid_name: Guest
+                guest_wireless_client_bw_down: 0
+                guest_wireless_client_bw_up: 0
+                guest_wireless_ssid_bw_down: 0
+                guest_wireless_ssid_bw_up: 0
+                guest_ssid_schedules_enabled: true
+                guest_ssid_welcome_message: Unauthorized access is prohibited.
+                radius_accounting_server1_host: 172.16.2.1
+                radius_accounting_server1_port: 1813
+                radius_accounting_server2_host: 172.16.2.2
+                radius_server1_host: 172.16.2.1
+                radius_server1_port: 1812
+                radius_server2_host: 172.16.2.2
+                static_route1_subnet: 10.101.10.0/24
+                static_route1_gw: 10.211.10.2
+                static_route2_subnet: 10.101.20.0/24
+                static_route2_gw: 10.211.20.2
+                splash_reply_to_email_address: noc@acme-mfg.com
+                switch_mtu_size: 9176
+                time_zone: America/Detroit
+                network_notes: "Detroit Manufacturing Plant - AI inferencing edge site. Machine vision, worker safety analytics, OT telemetry. Managed via Branch as Code."
+                wan_limit_down: 0
+                wan_limit_up: 0
+                wan1_limit_down: 500000
+                wan1_limit_up: 500000
+                wan2_limit_down: 500000
+                wan2_limit_up: 500000
+                corp_dhcp_server1: 10.1.1.2
+                corp_dhcp_server2: 10.1.1.3
+                fixed_ip_sw1: 10.211.255.91
+                switch_1_mac: aa:bb:cc:01:d3:01
+                fixed_ip_sw2: 10.211.255.92
+                switch_2_mac: aa:bb:cc:01:d3:02
+                fixed_ip_ap1: 10.211.255.93
+                ap_1_mac: aa:bb:cc:01:d3:03
+                fixed_ip_ap2: 10.211.255.94
+                ap_2_mac: aa:bb:cc:01:d3:04
+
+            - name: Memphis Warehouse
+              templates: [nw_setup, nw_management, app_ports, switch, small_branch_inventory, wan_dhcp_dhcp, wireless, app_settings, app_spoke, app_vlans, app_fw, app_ts, app_content, app_intrusion, app_mal, internet_policies, app_static_routes, group_policies]
+              variables:
+                syslog_server: 172.16.1.10
+                syslog_port: 514
+                netflow_server: 172.16.1.11
+                netflow_port: 2055
+                appliance_01_name: MEM-WH-appliance-01
+                access_switch_01_name: MEM-WH-Cat9300-01
+                access_switch_02_name: MEM-WH-Cat9300-02
+                access_stack_01_name: Access-Stack-01
+                ap_01_name: MEM-WH-ap-01
+                ap_02_name: MEM-WH-ap-02
+                appliance_01_serial: Q2MN-MEMW-0001
+                access_switch_01_serial: FOC2748X011
+                access_switch_02_serial: FOC2748X012
+                ap_01_serial: Q2PD-MEMW-AP01
+                ap_02_serial: Q2PD-MEMW-AP02
+                lat: 35.1495
+                lng: -90.0490
+                wan1_enabled: true
+                wan2_enabled: true
+                address: "Memphis, TN"
+                vlan10_subnet: 10.212.10.0/24
+                vlan10_appliance_ip: 10.212.10.1
+                vlan20_subnet: 10.212.20.0/24
+                vlan20_appliance_ip: 10.212.20.1
+                vlan30_subnet: 10.212.30.0/24
+                vlan30_appliance_ip: 10.212.30.1
+                vlan40_subnet: 10.212.40.0/24
+                vlan40_appliance_ip: 10.212.40.1
+                vlan50_subnet: 10.212.50.0/24
+                vlan50_appliance_ip: 10.212.50.1
+                vlan60_subnet: 10.212.60.0/24
+                vlan60_appliance_ip: 10.212.60.1
+                vlan70_subnet: 10.212.70.0/24
+                vlan70_appliance_ip: 10.212.70.1
+                vlan999_appliance_ip: 10.212.255.1
+                vlan999_subnet: 10.212.255.0/24
+                hub_network_name: Unified Hub
+                data_wireless_ssid_name: Data
+                data_vlan_group_policy: Employees
+                voice_vlan_group_policy: Voice
+                iot_vlan_group_policy: Iot
+                data_ssid_schedules_enabled: true
+                guest_wireless_ssid_name: Guest
+                guest_wireless_client_bw_down: 0
+                guest_wireless_client_bw_up: 0
+                guest_wireless_ssid_bw_down: 0
+                guest_wireless_ssid_bw_up: 0
+                guest_ssid_schedules_enabled: true
+                guest_ssid_welcome_message: Unauthorized access is prohibited.
+                radius_accounting_server1_host: 172.16.2.1
+                radius_accounting_server1_port: 1813
+                radius_accounting_server2_host: 172.16.2.2
+                radius_server1_host: 172.16.2.1
+                radius_server1_port: 1812
+                radius_server2_host: 172.16.2.2
+                static_route1_subnet: 10.101.10.0/24
+                static_route1_gw: 10.212.10.2
+                static_route2_subnet: 10.101.20.0/24
+                static_route2_gw: 10.212.20.2
+                splash_reply_to_email_address: noc@acme-mfg.com
+                switch_mtu_size: 9176
+                time_zone: America/Chicago
+                network_notes: "Memphis Warehouse - AI inferencing edge site. Dock camera analytics, forklift telemetry, inventory tracking. Managed via Branch as Code."
+                wan_limit_down: 0
+                wan_limit_up: 0
+                wan1_limit_down: 500000
+                wan1_limit_up: 500000
+                wan2_limit_down: 500000
+                wan2_limit_up: 500000
+                corp_dhcp_server1: 10.1.1.2
+                corp_dhcp_server2: 10.1.1.3
+                fixed_ip_sw1: 10.212.255.91
+                switch_1_mac: aa:bb:cc:01:d4:01
+                fixed_ip_sw2: 10.212.255.92
+                switch_2_mac: aa:bb:cc:01:d4:02
+                fixed_ip_ap1: 10.212.255.93
+                ap_1_mac: aa:bb:cc:01:d4:03
+                fixed_ip_ap2: 10.212.255.94
+                ap_2_mac: aa:bb:cc:01:d4:04
             # Defines/creates the hub network named "Unified Hub".
             #
             # Managed is set to false - this makes the module aware of it for lookups without trying to create it.
